@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Deep Learning Model (`@webwriter/deep-learning-model@2.1.2`)
-[License: MIT](LICENSE) · Version 2.1.2 · `npm install @webwriter/deep-learning-model`
+# Deep Learning Model (`@webwriter/deep-learning-model@2.2.0`)
+[License: MIT](LICENSE) · Version 2.2.0 · `npm install @webwriter/deep-learning-model`
 
 Explore and configure deep learning models through interactive visualizations.
 <!-- webwriter:metadata:end -->
