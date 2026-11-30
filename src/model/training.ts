@@ -10,6 +10,14 @@ export function uint8ToHex(uint8: Uint8Array) {
   return Array.from(uint8, b => b.toString(16).padStart(2, '0')).join('');
 }
 
+/** The JSON text of a stored checkpoint: the text as training writes it, or a base64 data URL of it (`data:application/json;base64,…`). */
+export function checkpointText(stored: string): string {
+  const header = /^data:[^,]*;base64,/i.exec(stored);
+  if (!header) return stored;
+  const binary = atob(stored.slice(header[0].length));
+  return new TextDecoder().decode(Uint8Array.from(binary, char => char.charCodeAt(0)));
+}
+
 export function hexToUint8(hex: string) {
   if (hex.length % 2 !== 0) {
     throw new Error("Invalid hex string");

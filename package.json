@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/deep-learning-model",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "description": "Explore and configure deep learning models through interactive visualizations.",
   "repository": "https://github.com/webwriter-app/deep-learning-model",
   "keywords": [
@@ -213,6 +213,7 @@
     "./preview/th": "./assets/preview-th.mp4",
     "./editing-config.json": "./editing-config.json",
     "./custom-elements.json": "./custom-elements.json",
+    "./schemas/*": "./schemas/*",
     "./tests/data-block.*": {
       "source": "./tests/data-block.test.ts",
       "default": "./dist/tests/data-block.*"

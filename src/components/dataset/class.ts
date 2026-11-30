@@ -134,7 +134,7 @@ export default class ClassTransformation extends FeatureTransformation {
         })(), html`${msg("Visualizing Difference...")}`)}`;
     }
 
-    public getSettingElement(changeCallback: (settings: FeatureSettings) => void, _editMode: string, msg: MsgFn = sourceMsg): TemplateResult {
+    public getSettingElement(changeCallback: (settings: FeatureSettings) => void, editMode: string, msg: MsgFn = sourceMsg): TemplateResult {
         let that = this;
         function typechange(e: Event) {
             let element = e.target as SlSelect;
@@ -143,7 +143,7 @@ export default class ClassTransformation extends FeatureTransformation {
             changeCallback(that.settings);
         }
         return html`
-            <sl-select label=${msg("Type")} @sl-change=${typechange} value=${this.settings.type}>
+            <sl-select label=${msg("Type")} @sl-change=${typechange} value=${this.settings.type} ?disabled=${editMode == "read"}>
                 <sl-option value="one-hot">${msg("One Class per Sample")}</sl-option>
                 <sl-option value="multi-hot">${msg("Multiple Classes per Sample")}</sl-option>
             </sl-select>`

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/npm/@webwriter/deep-learning-model@2/schemas/dataset.schema.json",
+  "title": "Dataset",
+  "description": "The data block of <webwriter-feature-engineering>: the samples and the encoding of each column.",
+  "type": "object",
+  "properties": {
+    "samples": {
+      "type": ["array", "null"],
+      "minItems": 1,
+      "description": "The rows: objects of column name to value; the first row's keys are the columns. null: students load a file. Values: Number Encoding, a JSON number or its text such as \"5.1\" (no units, commas or leading zeros); Class Encoding, any text, or for multi-hot a JSON array or its text; Image Encoding, a PNG as base64 text or a base64 data URL (\"data:image/png;base64,…\"); Ignore, anything.",
+      "items": {"type": "object"}
+    },
+    "fieldProps": {
+      "type": "object",
+      "description": "The encoding of each column by column name; every column needs an entry.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "enum": ["Number Encoding", "Class Encoding", "Image Encoding", "Ignore"],
+            "description": "Number: one value, the column's smallest to largest value scaled onto 0–1; the values must not all be equal. Class: one entry per distinct value, sorted as text. Image: width × height × channels values from 0 to 1. Ignore: not available to layers. A column its encoding cannot read is left out, and layers that use it become invalid."
+          },
+          "settings": {
+            "type": ["object", "null"],
+            "description": "Missing keys take their defaults; Ignore takes null.",
+            "properties": {
+              "type": {"enum": ["linear", "exp", "quad", "one-hot", "multi-hot"], "description": "Number: the curve applied to the 0–1 value, \"linear\" (default), or \"exp\" (logarithmic) or \"quad\" (square root), which spread small values apart for a column with a few very large values; any range works with all three. Class: \"one-hot\" (one class per row) or \"multi-hot\" (a list per row; the default when a value is a list)."},
+              "width": {"type": "integer", "minimum": 0, "description": "Image: width in pixels the images are scaled to; 0 or missing: the first image's."},
+              "height": {"type": "integer", "minimum": 0, "description": "Image: height in pixels; 0 or missing: the first image's."},
+              "transform": {"enum": ["identity", "grayscale"], "description": "Image: \"identity\" (default) keeps 3 color channels, \"grayscale\" gives 1."},
+              "shema": {"enum": ["binary", "base64"], "description": "Image: shown as the import format; no effect."}
+            }
+          }
+        },
+        "allOf": [
+          {"if": {"properties": {"type": {"const": "Number Encoding"}}}, "then": {"properties": {"settings": {"properties": {"type": {"enum": ["linear", "exp", "quad"]}}}}}},
+          {"if": {"properties": {"type": {"const": "Class Encoding"}}}, "then": {"properties": {"settings": {"properties": {"type": {"enum": ["one-hot", "multi-hot"]}}}}}}
+        ]
+      }
+    }
+  },
+  "dependentRequired": {"samples": ["fieldProps"]},
+  "examples": [{
+    "samples": [{"kg": "4", "pet": "cat"}, {"kg": "30", "pet": "dog"}, {"kg": "12", "pet": "dog"}],
+    "fieldProps": {"kg": {"type": "Number Encoding", "settings": {"type": "linear"}}, "pet": {"type": "Class Encoding", "settings": {"type": "one-hot"}}}
+  }]
+}

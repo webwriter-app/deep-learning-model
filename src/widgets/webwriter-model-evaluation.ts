@@ -36,7 +36,13 @@ async function waitFor(condition: () => unknown, interval = 10) {
 }
 
 /**
- * A widget that allows evaluating a trained model using various tests.
+ * The evaluation step of a deep learning lesson: shows how a trained model does on the test samples (about 10 % of the
+ * dataset) as a loss distribution or as the worst-predicted samples. `featurewidgetid` names the
+ * `<webwriter-feature-engineering>`, `modelwidgetid` the `<webwriter-model-training>`. It needs a checkpoint from
+ * training.
+ *
+ * @attr {string} selectedmodelname - The checkpoint to evaluate: "best" (default), saved at each new lowest validation
+ * loss, or "epoch-N", saved when a training run ended at epoch N. Students can switch it in the widget.
  *
  * @part test - The result of the selected test.
  */
@@ -105,17 +111,19 @@ export class WebwriterModelEvaluation extends LitElementWw {
     public readonly msg = this.localize.msg;
 
     /**
-     * The id of the feature engineering widget to use as feature source.
+     * The `id` of the `<webwriter-feature-engineering>` widget whose dataset this widget uses.
      */
     @property({ type: String, attribute: true, reflect: true })
     accessor featureWidgetId: string;
 
     /**
-     * The id of the model training widget to use as model source.
+     * The `id` of the `<webwriter-model-training>` widget whose checkpoints are evaluated, not the id of the
+     * `<webwriter-model-designing>` widget.
      */
     @property({ type: String, attribute: true, reflect: true })
     accessor modelWidgetId: string;
 
+    /** The checkpoint in use, documented as the `selectedmodelname` attribute of the class. */
     @property({ type: String, attribute: true, reflect: true })
     private accessor selectedModelName: string;
 

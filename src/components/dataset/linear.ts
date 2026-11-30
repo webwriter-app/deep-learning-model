@@ -97,7 +97,7 @@ export default class LinearTransformation extends FeatureTransformation {
         })(), html`${msg("Visualizing Difference...")}`)}`;
     }
 
-    public getSettingElement(changeCallback: (settings: FeatureSettings) => void, _editMode: string, msg: MsgFn = sourceMsg): TemplateResult {
+    public getSettingElement(changeCallback: (settings: FeatureSettings) => void, editMode: string, msg: MsgFn = sourceMsg): TemplateResult {
         let that = this;
         function typechange(e: Event) {
             let element = e.target as SlSelect;
@@ -106,7 +106,7 @@ export default class LinearTransformation extends FeatureTransformation {
             changeCallback(that.settings);
         }
         return html`
-            <sl-select label=${msg("Value Scale")} @sl-change=${typechange} value=${this.settings.type}>
+            <sl-select label=${msg("Value Scale")} @sl-change=${typechange} value=${this.settings.type} ?disabled=${editMode == "read"}>
                 <sl-option value="linear">${msg("Linear")}</sl-option>
                 <sl-option value="exp">${msg("Exponential")}</sl-option>
                 <sl-option value="quad">${msg("Quadratic")}</sl-option>

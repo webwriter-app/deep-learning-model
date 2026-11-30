@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/npm/@webwriter/deep-learning-model@2/schemas/checkpoints.schema.json",
+  "title": "Training checkpoints",
+  "description": "The data block of <webwriter-model-training>: the checkpoints that training saved. Reset deletes them all.",
+  "type": "object",
+  "properties": {
+    "modelVersions": {
+      "type": "object",
+      "description": "Checkpoints by name, which prediction and evaluation load: \"best\", saved whenever the validation loss reaches a new low since the widget loaded, and \"epoch-N\", saved when a training run ends at epoch N.",
+      "additionalProperties": {
+        "type": "string",
+        "description": "A TensorFlow.js model as JSON text, {\"modelTopology\":…,\"weightSpecs\":[…],\"weightData\":\"<weights as hex>\"}, or that text as a base64 data URL (\"data:application/json;base64,…\")."
+      }
+    }
+  }
+}

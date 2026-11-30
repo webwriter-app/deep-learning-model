@@ -24,7 +24,7 @@ import type * as TF from "@tensorflow/tfjs";
 import getTF from "../model/tflib";
 import { analyze, featureSizes, importLayers, type LayerState } from "../model/network";
 import { connectNetwork } from "../model/network-build";
-import { historyTable, hexToUint8, lastValue, pickCheckpoint, uint8ToHex } from "../model/training";
+import { checkpointText, historyTable, hexToUint8, lastValue, pickCheckpoint, uint8ToHex } from "../model/training";
 import { tableElement } from "../components/table-element";
 import { tableToCsv, type Table } from "../model/dataset/table";
 
@@ -32,15 +32,18 @@ type Labelled = { msg: MsgFn };
 
 const tf = await getTF();
 /**
- * A widget to train models designed in the model designing widget using datasets created in the feature engineering widget.
- * 
- * Signals: `history` is the table of the metrics per epoch (columns "epoch", "Training Loss", "Validation Loss" and the
- * other selected metrics), empty until the first epoch ends and after a reset. `loss` is the latest validation loss
- * as a number, or null. Another widget connects to them with an effect attribute such as `data-from="#training[history]"`.
+ * The training step of a deep learning lesson: students pick optimizer, learning rate, batch size and epochs, train in
+ * the browser and watch the loss curves. `featurewidgetid` names the `<webwriter-feature-engineering>`, `modelwidgetid`
+ * the `<webwriter-model-designing>`. Training writes checkpoints to the data block for the prediction and evaluation
+ * widgets; leave the block out when authoring.
  *
- * Conversions: the history leaves as a `table` or as `text/csv`; the best checkpoint (else the latest) leaves as
- * `application/json` with the TensorFlow.js model topology, weight specs and the weights as hex text.
- * The history is not stored in the document, so the exports hold what was trained since the widget loaded.
+ * The hyperparameters are not stored: each visit starts with Adam, learning rate 0.002, batch size 128 and 20 epochs.
+ * Training refuses a design with an invalid layer or with more parameters than its `maxmodelparameters`.
+ *
+ * Conversions: the history leaves as a `table` or `text/csv`, the best checkpoint (else the latest) as
+ * `application/json`.
+ *
+ * @data {schemas/checkpoints.schema.json} - The checkpoints that training saved.
  *
  * @event finished - Fired when the training process has finished.
  * @event epoch - Fired after each epoch during training.
@@ -87,6 +90,16 @@ export class WebwriterModelTraining extends LitElementWw {
         cache: {type: Boolean, label: (widget: Labelled) => widget.msg("Cache training samples")},
     }
 
+    static signals = {
+        /**
+         * The metrics per epoch, one row each: columns "epoch", "Training Loss", "Validation Loss" and the other
+         * metrics. Empty before the first epoch and after a reset; not stored, so it covers training since the widget loaded.
+         */
+        history: {shape: "table", label: "Training history"},
+        /** The validation loss of the latest epoch, or null before the first one. */
+        loss: {shape: "number", label: "Validation loss"},
+    }
+
     static convertTo = {
         table: "toTable",
         "text/csv": "exportHistory",
@@ -100,28 +113,35 @@ export class WebwriterModelTraining extends LitElementWw {
     #data = jsonData<{modelVersions: Record<string, string>}>(this, {defaults: {modelVersions: {}}, changed: () => this.notifyModelVersions()});
 
     /**
-     * The feature engineering widget to use as data source for training the model.
+     * The `id` of the `<webwriter-feature-engineering>` widget whose dataset this widget uses.
      */
     @property({ type: String, attribute: true, reflect: true })
     accessor featureWidgetId: string;
 
     /**
-     * The model design widget to use as model source for training.
+     * The `id` of the `<webwriter-model-designing>` widget whose design is trained.
      */
     @property({ type: String, attribute: true, reflect: true })
     accessor modelWidgetId: string;
 
     /**
-     * If true, the transformed training samples will be cached for faster training.
+     * Boolean attribute: present, the transformed samples stay in memory after the first epoch, which trains faster but
+     * uses more memory. Absent by default.
      */
     @property({ type: Boolean, attribute: true, reflect: true })
     accessor cache: boolean;
 
-    /** The prefered tfjs backend */
+    /**
+     * Where TensorFlow.js trains: "webgl" (default) on the graphics card, "cpu" on the processor. When training on
+     * "webgl" fails, the widget switches to "cpu".
+     */
     @property({ type: String, attribute: true, reflect: true })
     accessor currentBackend: "webgl" | "cpu" = "webgl";
 
-    /** "edit" means that students can use the widget to train a model while "hidden" means the widget will be invisible to student but the trained models can be used by other widgets. */
+    /**
+     * "edit": students train the model here. "hidden": a one-line note replaces it; the checkpoints already in its data block
+     * still serve the prediction and evaluation widgets, so train it in the editor first.
+     */
     @property({ type: String, attribute: true, reflect: true, useDefault: true })
     accessor editMode: "edit"|"hidden" = "edit";
 
@@ -243,7 +263,7 @@ export class WebwriterModelTraining extends LitElementWw {
     /** The best checkpoint as JSON, or null without a checkpoint. */
     exportModel() {
         const name = pickCheckpoint(this.getAvailableModels());
-        return name == null ? null : new File([this.modelVersions[name]], `model-${name}.json`, {type: "application/json"});
+        return name == null ? null : new File([checkpointText(this.modelVersions[name])], `model-${name}.json`, {type: "application/json"});
     }
 
     private notifyModelVersions() {
@@ -323,7 +343,7 @@ export class WebwriterModelTraining extends LitElementWw {
     public async getModel(name: string): Promise<TF.LayersModel | null> {
         if (this.modelVersions == null || this.modelVersions[name] == null)
             return null;
-        const jsonObj = JSON.parse(this.modelVersions[name]);
+        const jsonObj = JSON.parse(checkpointText(this.modelVersions[name]));
         const modelWeights = hexToUint8(jsonObj.weightData);
         return tf.loadLayersModel({
             load: async () => ({

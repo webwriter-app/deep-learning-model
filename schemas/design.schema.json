@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/npm/@webwriter/deep-learning-model@2/schemas/design.schema.json",
+  "title": "Model design",
+  "description": "The data block of <webwriter-model-designing>: the layers of the network. Without it the canvas starts empty. The widget writes the layers sorted by id and renumbered from 1, with valid and dim recomputed.",
+  "type": "object",
+  "properties": {
+    "design": {
+      "type": "array",
+      "description": "The layers. Entries without a known type are ignored.",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1, "description": "Unique number of the layer; connections name it."},
+          "type": {
+            "enum": ["input", "output", "fcl", "conv", "transposeconv", "activation", "dropout", "noise", "flatten", "reshape", "concat", "add", "attention"],
+            "description": "input: one column, no input port. output: trains its input against a column; the input must have the column's size. fcl: linear (dense) layer. conv, transposeconv: 2D convolution (padding same) on an image shape; conv divides width and height by the stride, rounding up, transposeconv multiplies them. noise: Gaussian noise. concat: joins inputs along the last axis. add: sums inputs of equal shape. attention: ports query, key, value."
+          },
+          "posX": {"type": "number", "description": "Canvas position in pixels; space layers about 200 apart, left to right. Default 0."},
+          "posY": {"type": "number", "description": "Canvas position in pixels. Default 0."},
+          "inputConnections": {
+            "type": "object",
+            "description": "What feeds each input port, by port name: input_1, input_2, ….",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["node"],
+              "properties": {
+                "node": {"type": ["string", "integer"], "description": "The id of the source layer, such as \"1\"."},
+                "input": {"type": "string", "description": "\"output_1\", the source's output port."}
+              }
+            }
+          },
+          "select": {"type": "string", "description": "input, output: the name of a dataset column that is not Ignore."},
+          "loss": {"enum": ["BCE", "MSE", "MAE", "Huber", "Difference", "WL", "CosDist"], "description": "output: loss function, default \"MSE\". Use BCE after Softmax for a class column with any number of classes (there is no categorical cross-entropy), MSE for a number column. Never use WL: it weights the labels by the predictions instead of comparing them, so the model does not learn the column."},
+          "dim": {"type": ["integer", "string", "array"], "description": "fcl: number of nodes, 1–500, default 50. Other types: the computed output shape, which may be left out."},
+          "kernel": {"type": ["string", "integer"], "description": "conv, transposeconv: kernel size \"1\"–\"9\", default \"3\"."},
+          "stride": {"type": ["string", "integer"], "description": "conv, transposeconv: stride \"1\"–\"7\", default \"2\"."},
+          "numkernels": {"type": ["string", "integer"], "description": "conv: number of kernels \"1\"–\"10\"; transposeconv \"1\"–\"20\". Default \"4\"."},
+          "act": {"enum": ["Identity", "relu", "tanh", "sigmoid", "Softmax", "normalize"], "description": "activation: the function, default \"relu\"; normalize is layer normalization."},
+          "rate": {"type": ["number", "string"], "description": "dropout: share of values dropped in training, 0–1, default 0.1."},
+          "strength": {"type": ["string", "number"], "description": "noise: standard deviation, 0–1, default \"0.2\"."},
+          "shape": {"type": "array", "items": {"type": ["string", "integer"]}, "description": "reshape: three dimensions, default [\"1\",\"1\",\"1\"]; \"0\" drops one. The product must equal the input's number of values."},
+          "valid": {"type": "boolean", "description": "Computed on saving and ignored on reading, so it may be left out: false when the layer does not fit its input or has more than maxlayerparameters parameters."}
+        }
+      }
+    }
+  }
+}
