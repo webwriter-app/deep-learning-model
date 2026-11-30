@@ -5,6 +5,9 @@ import { getMochaConfig } from "@webwriter/build/test";
 import "../src/widgets/webwriter-feature-engineering";
 import "../src/widgets/webwriter-model-training";
 import "../src/widgets/webwriter-model-designing";
+import ImageTransformation from "../src/components/dataset/image";
+import getTF from "../src/model/tflib";
+import { uint8ToHex } from "../src/model/training";
 import { block, blocks, dataOf, modes, mounting, until, wait } from "./helpers";
 
 mocha.setup(getMochaConfig());
@@ -57,6 +60,20 @@ for (const mode of modes) {
         await wait(300);
         assert.isNull(plain.samples, "no samples");
         assert.equal(blocks(plain)[0].textContent, "{broken", "block untouched");
+      });
+      it("read mode locks the number scale and the class type, feat mode leaves them open", async function () {
+        const encoded = { a: { type: "Number Encoding", settings: null }, b: { type: "Class Encoding", settings: null } };
+        for (const editmode of ["feat", "read"]) {
+          const widget = m.mark(`<webwriter-feature-engineering editmode="${editmode}">${block({ samples, fieldProps: encoded })}</webwriter-feature-engineering>`);
+          for (const [column, label] of [["a", "Value Scale"], ["b", "Type"]]) {
+            await until(() => widget.samples?.length === 2, "samples");
+            widget.activeHeader = column;
+            widget.requestUpdate();
+            await until(() => widget.shadowRoot?.querySelector(".settings sl-select")?.label === label, `the setting of column ${column}`);
+            assert.equal(widget.shadowRoot.querySelector(".settings sl-select").disabled, editmode === "read", `${label} in ${editmode} mode`);
+          }
+          widget.remove();
+        }
       });
     });
 
@@ -113,5 +130,53 @@ for (const mode of modes) {
     });
   });
 }
+
+describe("data URLs in data blocks", function () {
+  this.timeout(40000);
+  const m = mounting("read");
+  before(async function () {
+    m.start();
+    await customElements.whenDefined("webwriter-model-training");
+  });
+  after(() => m.stop());
+
+  it("reads an image sample as a base64 data URL like its base64 text", async function () {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 3, height: 2 });
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, 3, 2);
+    context.fillStyle = "#000";
+    context.fillRect(1, 0, 1, 2);
+    const url = canvas.toDataURL("image/png");
+    const base64 = url.slice(url.indexOf(",") + 1);
+    const image = new ImageTransformation([url], { width: 3, height: 2, transform: "grayscale" });
+    const [plain, fromUrl] = await Promise.all([image.transform(base64), image.transform(url)]);
+    assert.deepEqual(fromUrl.arraySync(), plain.arraySync(), "tensor");
+    assert.equal(image.renderOriginalValue(url), image.renderOriginalValue(base64), "shown bytes");
+    const loaded = image.getRawImage(url);
+    await new Promise((resolve, reject) => { loaded.onload = resolve; loaded.onerror = reject; });
+    assert.equal(loaded.naturalWidth, 3, "image width");
+  });
+
+  it("loads a checkpoint stored as a base64 data URL like its JSON text, and exports the JSON text", async function () {
+    const tf = await getTF();
+    await tf.setBackend("cpu");
+    const model = tf.sequential({ layers: [tf.layers.dense({ units: 2, inputShape: [3] })] });
+    let text = "";
+    await model.save(tf.io.withSaveHandler(async (artifacts) => {
+      text = JSON.stringify({ modelTopology: artifacts.modelTopology, weightSpecs: artifacts.weightSpecs, weightData: uint8ToHex(new Uint8Array(artifacts.weightData as ArrayBuffer)) });
+      return {} as any;
+    }));
+    const url = "data:application/json;base64," + btoa(String.fromCharCode(...new TextEncoder().encode(text)));
+    const training = m.mark(`<webwriter-model-training>${block({ modelVersions: { best: url, "epoch-1": text } })}</webwriter-model-training>`);
+    await until(() => training.getAvailableModels?.().length === 2, "model versions");
+    const weights = model.getWeights().map((weight) => weight.arraySync());
+    for (const name of ["best", "epoch-1"]) {
+      const loaded = await training.getModel(name);
+      assert.deepEqual(loaded.getWeights().map((weight: any) => weight.arraySync()), weights, name);
+    }
+    assert.equal(await training.exportModel().text(), text, "exported checkpoint");
+  });
+});
 
 mocha.run();

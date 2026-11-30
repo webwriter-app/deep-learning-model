@@ -46,13 +46,14 @@ type FieldProp = {
 }
 
 /**
- * A widget that allows feature engineering on a dataset
+ * The dataset step of a deep learning lesson: a table of samples and how each column becomes a tensor (number, class
+ * or image encoding, or ignored). The designing, training, prediction and evaluation widgets name it by its `id`.
+ * Without a data block, students load a CSV, JSON or Parquet file.
  *
- * Conversions: a `table` (first row is the header) and the files `.csv` (`text/csv`) and `.json` (an array of objects)
- * replace the dataset; the dataset leaves as a `table` or as `text/csv`. Imports reset the feature settings of the
- * columns to "Ignore", and exports carry only the samples, not the settings. Every value becomes text. The Model
- * Designing widget also takes a `.json` file (a list of layers); each import validates its file and rejects the shape of
- * the other, so a wrongly routed file changes nothing.
+ * Conversions: a `table` (first row is the header) or a `.csv` or `.json` file (an array of objects) replaces the
+ * dataset and sets every column to "Ignore"; the samples leave as a `table` or `text/csv`.
+ *
+ * @data {schemas/dataset.schema.json} - The samples and the encoding of each column.
  *
  * @event change - Fired when the dataset changes. Detail contains { dataset: Dataset, tensorDataset: TransformedDataset }
  *
@@ -203,17 +204,24 @@ export class WebwriterFeatureEngineering extends LitElementWw {
   });
 
   /**
-   * The number of samples used for the dataset
+   * How many samples form the dataset: the first N rows of `samples`, shuffled anew on each load and split about 70 %
+   * training, 20 % validation, 10 % test. A whole number of at least 1; default 1000.
    */
   @property({ type: Number, attribute: true, reflect: true })
   accessor limit: number = 1000;
 
   /**
-   * What students will be able to edit in the explorable. Ranging from "edit" = everything, "feat" = only feature settings, "read" = read only, to "hidden" = invisible to the students.
+   * What students may change. "edit": everything. "feat": only encoding settings (scale, class type, image size,
+   * grayscale). "read": nothing; the table is shown. "hidden": nothing; a note replaces the table, so lesson text
+   * should not ask students to look at the samples. The data is used in every mode.
    */
   @property({ type: String, attribute: true, reflect: true })
   accessor editMode: "edit"|"feat"|"read"|"hidden" = "edit";
 
+  /**
+   * Set by the widget once TensorFlow.js has loaded.
+   * @internal
+   */
   @property({ type: Boolean })
   protected accessor isInitiated = false;
 

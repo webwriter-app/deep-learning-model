@@ -42,9 +42,15 @@ async function waitFor(condition: () => unknown, interval = 10) {
 }
 
 /**
- * A widget to run inference using a trained model and features created in the feature engineering widget.
+ * The try-out step of a deep learning lesson: students set their own inputs (draw an image, pick a class, move a
+ * number slider within the dataset's range) or take a random sample and see the prediction. `featurewidgetid` names
+ * the `<webwriter-feature-engineering>`, `modelwidgetid` the `<webwriter-model-training>`. It needs a checkpoint from
+ * training.
  *
- * The drawing area takes pen, touch and mouse. "Show Random Test Sample" fills the inputs from the test data without a pointer.
+ * The drawing area takes pen, touch and mouse. "Show Random Test Sample" fills the inputs from a random sample without a pointer.
+ *
+ * @attr {string} selectedmodelname - The checkpoint to use: "best" (default), saved at each new lowest validation loss,
+ * or "epoch-N", saved when a training run ended at epoch N. Students can switch it in the widget.
  *
  * @part inputs - The input fields of the model.
  * @part outputs - The predicted outputs of the model.
@@ -137,17 +143,19 @@ export class WebwriterModelPrediction extends LitElementWw {
     public readonly msg = this.localize.msg;
 
     /**
-     * The id of the feature engineering widget to use as input.
+     * The `id` of the `<webwriter-feature-engineering>` widget whose dataset this widget uses.
      */
     @property({ type: String, attribute: true, reflect: true })
     accessor featureWidgetId: string;
 
     /**
-     * The id of the model training widget to use as model source.
+     * The `id` of the `<webwriter-model-training>` widget whose checkpoints are used, not the id of the
+     * `<webwriter-model-designing>` widget.
      */
     @property({ type: String, attribute: true, reflect: true })
     accessor modelWidgetId: string;
 
+    /** The checkpoint in use, documented as the `selectedmodelname` attribute of the class. */
     @property({ type: String, attribute: true, reflect: true })
     private accessor selectedModelName: string;
 

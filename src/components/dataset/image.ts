@@ -10,6 +10,11 @@ import type * as TF from "@tensorflow/tfjs";
 import getTF from "../../model/tflib";
 const tf = await getTF();
 
+/** The base64 text of an image value: the value itself, or the payload of a base64 data URL such as `data:image/png;base64,…`. */
+export function base64Payload(value: string): string {
+    return value.replace(/^\s*data:[^,]*;base64,/i, "");
+}
+
 /**
 * This is the transformation from string values to an image
 */
@@ -75,7 +80,7 @@ export default class ImageTransformation extends FeatureTransformation {
                 value = JSON.parse(value) as number[];
                 bytes = new Uint8Array(value);
             } else {
-                const binaryString = atob(value);
+                const binaryString = atob(base64Payload(value));
                 bytes = new Uint8Array(binaryString.length);
                 for (let i = 0; i < binaryString.length; i++) {
                     bytes[i] = binaryString.charCodeAt(i);
@@ -217,7 +222,7 @@ export default class ImageTransformation extends FeatureTransformation {
                 const parsedValue = JSON.parse(value) as number[];
                 bytes = new Uint8Array(parsedValue);
             } else {
-                const binaryString = atob(value);
+                const binaryString = atob(base64Payload(value));
                 bytes = new Uint8Array(binaryString.length);
                 for (let i = 0; i < binaryString.length; i++) {
                     bytes[i] = binaryString.charCodeAt(i);
@@ -272,7 +277,7 @@ export default class ImageTransformation extends FeatureTransformation {
                 return value;
             } else {
                 // New format: base64 string
-                const binaryString = atob(value);
+                const binaryString = atob(base64Payload(value));
                 const bytes = new Uint8Array(binaryString.length);
                 for (let i = 0; i < binaryString.length; i++) {
                     bytes[i] = binaryString.charCodeAt(i);

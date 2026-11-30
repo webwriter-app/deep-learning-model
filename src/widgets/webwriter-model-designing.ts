@@ -23,13 +23,16 @@ import { WebwriterFeatureEngineering } from "./webwriter-feature-engineering";
 type Labelled = { msg: MsgFn };
 
 /**
- * A widget to design AI models using a visual editor.
+ * The model step of a deep learning lesson: students build a neural network from layers and wire them on a canvas.
+ * `featurewidgetid` names the `<webwriter-feature-engineering>` whose encoded columns the input and output layers
+ * select. Each input layer takes one column (join several with a "concat" layer); the layer before an output must give
+ * that column's size (the number of classes, or 1 for a number). An invalid layer blocks training.
  *
- * Layers are nodes that take focus: arrow keys move the selected layer, Enter on a port starts a connection, and Delete
- * removes the selection. On a touch screen a tap on a port picks a connection up and a tap on another port ends it.
+ * Arrow keys move the selected layer, Enter on a port starts a connection, Delete removes the selection; on a touch
+ * screen, tap a port and then another. Conversions: the design leaves and enters as a `.json` file
+ * (`application/json`) that replaces the whole design.
  *
- * Conversions: the design leaves and enters as a `.json` file (`application/json`) with the layers, their settings,
- * positions and connections. The file replaces the whole design; it keeps no zoom or selection.
+ * @data {schemas/design.schema.json} - The layers, their settings, positions and connections.
  *
  * @part editor - The canvas with the layers and their connections.
  */
@@ -190,25 +193,29 @@ export class WebwriterModelDesigning extends LitElementWw {
     #shortcuts = new Shortcuts(this);
 
     /**
-     * Stores the reference id of the widget where the dataset is used from
+     * The `id` of the `<webwriter-feature-engineering>` widget whose dataset this widget uses.
      */
     @property({ type: String, attribute: true, reflect: true })
     accessor featureWidgetId: string;
 
     /**
-     * What students will be able to edit in the explorable. Ranging from "edit" = everything, "layer" = only layer settings, "read" = read only, to "hidden" = invisible to the students.
+     * What students may change. "edit": everything. "layer": only layer settings (sizes, activation, loss), not the
+     * layers, their wiring or input/output columns; a size that no longer fits the output blocks training until it is
+     * fixed. "read": view only. "hidden": a one-line note replaces it.
      */
     @property({ type: String, attribute: true, reflect: true })
     accessor editMode: "edit"|"layer"|"read"|"hidden" = "edit";
 
     /**
-     * The maximum number of total parameters allowed for training the model. Only checked by the training widget.
+     * The most trainable parameters the whole model may have; the training widget refuses a larger model. A whole number,
+     * default 100000.
      */
     @property({ type: Number, attribute: true, reflect: true })
     accessor maxModelParameters: number = 100000;
 
     /**
-     * The maximum number of parameters allowed per layer to allow training the model.
+     * The most trainable parameters one layer may have; a larger layer is invalid and blocks training. Linear: inputs ×
+     * nodes + nodes. Convolution: kernel² × channels × kernels + kernels. Default 10000.
      */
     @property({ type: Number, attribute: true, reflect: true })
     accessor maxLayerParameters: number = 10000;
