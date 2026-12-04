@@ -57,7 +57,7 @@
   <file id="./snippets/MNIST-Image-to-Number" original="./snippets/MNIST-Image-to-Number">
     <unit id="label">
       <segment>
-        <source>MNIST-Image To-Number</source>
+        <source>MNIST: Image to Digit</source>
         <target>MNIST: känn igen siffror i bilder</target>
       </segment>
     </unit>
