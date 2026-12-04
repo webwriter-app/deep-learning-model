@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/deep-learning-model",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Explore and configure deep learning models through interactive visualizations.",
   "repository": "https://github.com/webwriter-app/deep-learning-model",
   "keywords": [
