@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Te datoteke ni bilo mogoče prebrati. Poskusite znova ali izberite drugo datoteko.`,
       's018f0f27bee12bb9': `Število operacij:`,
 's02bee65dc3f21363': `Združevanje`,
 's06471a3c2aed9b4b': `Vnosno polje`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Hitrost treninga:`,
 's1703372e9470522b': `Dodajte oblikovalni sloj`,
 's17ce2eafdc840624': `Porazdelitev izgub`,
+'s1aa67bb9543c2e97': `Skrij to`,
 's1b7f4af051183fee': `Prednostni računski pogon`,
 's1bb08bff53933452': `Model različica`,
 's1c3cbd3cbaee4368': `Dodajte sloj I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimenzija ${0}`,
 's3aba710c340e1059': `Ni na voljo podatkov o značilnostih`,
 's3c0b025716311430': `Največje število parametrov plasti`,
-'s412b62989fc26d3a': `Pokaži izbor`,
 's446eb2b422b286af': `Zagon`,
 's49730f3d5751a433': `Nalaganje...`,
 's4f5eeeb48a97ea9a': `Izguba`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Stolpci značilnosti podatkovnega niza:`,
 's66a5898632280fe2': `Funkcija izgube`,
 's6715c7a212ee37fe': `Podatki nimajo vrstic.`,
-'s679b3c0fcb1bdadf': `Skrij gradnik`,
 's6b0e650acd025eff': `Niz Base64`,
 's6c02f2ec8c3f52a4': `Natančnost`,
 's6c5b5757b7756775': `Pogled na center`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Velikost jedra`,
 'se13c154abb1c1cff': `Dodaj kombinirani sloj`,
 'se1c4d8107171ecb2': str`Napoved: ${0} − oznaka: ${1} = razlika: ${2}`,
-'se2b0409cadbd0a9e': `Izberi izvorni element`,
 'se2b49a41b39653fc': `Lestvica vrednosti`,
 'se6c8329ea1c50858': `Samo nastavitve značilk`,
 'se7a532063ef7b740': `Linearni`,

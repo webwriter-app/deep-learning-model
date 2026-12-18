@@ -391,6 +391,14 @@
 <trans-unit id="s9f72fa206c8b32e0"><source>Expected a JSON array of objects.</source><target>Cần một mảng JSON gồm các đối tượng.</target></trans-unit>
 <trans-unit id="sa6570e7053d51656"><source>The file holds no model layers.</source><target>Tệp không có lớp mô hình.</target></trans-unit>
 <trans-unit id="s4f7691c326912146"><source>Training Metrics</source><target>Chỉ số huấn luyện</target></trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Ẩn mục này</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Không thể đọc tệp này. Hãy thử lại hoặc chọn tệp khác.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

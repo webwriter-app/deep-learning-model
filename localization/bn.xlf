@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>প্রশিক্ষণ মেট্রিক্স</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>এটি লুকান</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>এই ফাইলটি পড়া যায়নি। আবার চেষ্টা করুন অথবা অন্য ফাইল বেছে নিন।</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

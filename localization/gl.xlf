@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>Métricas de adestramento</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Agochar isto</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Non se puido ler o ficheiro. Téntao de novo ou escolle outro ficheiro.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

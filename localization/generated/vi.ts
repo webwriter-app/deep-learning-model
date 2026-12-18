@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Không thể đọc tệp này. Hãy thử lại hoặc chọn tệp khác.`,
       's018f0f27bee12bb9': `Số phép toán:`,
 's02bee65dc3f21363': `Nối`,
 's06471a3c2aed9b4b': `Trường đầu vào`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Tốc độ huấn luyện:`,
 's1703372e9470522b': `Thêm lớp định hình`,
 's17ce2eafdc840624': `Phân phối tổn thất`,
+'s1aa67bb9543c2e97': `Ẩn mục này`,
 's1b7f4af051183fee': `Máy chủ phụ trợ ưu tiên`,
 's1bb08bff53933452': `Phiên bản mô hình`,
 's1c3cbd3cbaee4368': `Thêm lớp I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Chiều thứ ${0}`,
 's3aba710c340e1059': `Không có dữ liệu đặc trưng`,
 's3c0b025716311430': `Số tham số lớp tối đa`,
-'s412b62989fc26d3a': `Hiện vùng chọn`,
 's446eb2b422b286af': `Động lượng`,
 's49730f3d5751a433': `Đang tải...`,
 's4f5eeeb48a97ea9a': `Tổn thất`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Các cột đặc trưng của tập dữ liệu:`,
 's66a5898632280fe2': `Hàm tổn thất`,
 's6715c7a212ee37fe': `Dữ liệu không có hàng.`,
-'s679b3c0fcb1bdadf': `Ẩn tiện ích`,
 's6b0e650acd025eff': `Chuỗi Base64`,
 's6c02f2ec8c3f52a4': `Độ chính xác`,
 's6c5b5757b7756775': `Đưa khung nhìn về giữa`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Kích thước kernel`,
 'se13c154abb1c1cff': `Thêm lớp kết hợp`,
 'se1c4d8107171ecb2': str`Dự đoán: ${0} - Nhãn: ${1} = Độ lệch: ${2}`,
-'se2b0409cadbd0a9e': `Chọn phần tử nguồn`,
 'se2b49a41b39653fc': `Thang giá trị`,
 'se6c8329ea1c50858': `Chỉ cài đặt đặc trưng`,
 'se7a532063ef7b740': `Tuyến tính`,

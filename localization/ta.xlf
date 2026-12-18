@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>பயிற்சி அளவீடுகள்</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>இதை மறை</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>இந்தக் கோப்பைப் படிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது வேறு கோப்பைத் தேர்ந்தெடுக்கவும்.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

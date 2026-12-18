@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Deep Learning Model (`@webwriter/deep-learning-model@2.2.0`)
-[License: MIT](LICENSE) · Version 2.2.0 · `npm install @webwriter/deep-learning-model`
+# Deep Learning Model (`@webwriter/deep-learning-model@2.3.0`)
+[License: MIT](LICENSE) · Version 2.3.0 · `npm install @webwriter/deep-learning-model`
 
 Explore and configure deep learning models through interactive visualizations.
 <!-- webwriter:metadata:end -->
@@ -246,15 +246,15 @@ dataset and sets every column to "Ignore"; the samples leave as a `table` or `te
 **Methods:**
 - `loadTable(fragment)`: Takes the first table of the fragment: the first row is the header. Declines a table without usable data.
 - `toTable()`: The dataset as a table with the samples, or null without a dataset.
-- `importCsv(file)`: Reads a CSV file with a header row and returns the function that replaces the dataset.
-- `importJson(file)`: Reads a JSON file with an array of objects and returns the function that replaces the dataset.
+- `importCsv([file])`: Reads a CSV file with a header row and returns the function that replaces the dataset.
+- `importJson([file])`: Reads a JSON file with an array of objects and returns the function that replaces the dataset.
 - `exportCsv()`: The samples as CSV, or null without a dataset.
 - `getDataset()`: Returns the current dataset in both raw and tensor form
 - `isReady()`: Checks whether the dataset is ready to be used
 
 **Other methods:** `deleteDataset()`
 
-**Editing config:** `label: Feature Engineering` · `importFormats: .csv, text/csv, .json` · `exportFormats: text/csv`
+**Editing config:** `label: Feature Engineering`
 
 ## `WebwriterModelDesigning` (`<webwriter-model-designing>`)
 
@@ -457,11 +457,11 @@ screen, tap a port and then another. Conversions: the design leaves and enters a
 - `zoomIn()`: Zoom the canvas in
 - `zoomOut()`: Zoom the canvas out
 - `zoomReset()`: Reset the zoom of the canvas
-- `importDesign(file)`: Reads a JSON file with the layers of a design and returns the function that replaces the design.
+- `importDesign([file])`: Reads a JSON file with the layers of a design and returns the function that replaces the design.
 - `exportDesign()`: The design as JSON: the layers with their settings and connections, or null for an empty design.
 - `getModel()`: Exports the current model design
 
-**Editing config:** `label: Model Designing` · `importFormats: .json` · `exportFormats: application/json`
+**Editing config:** `label: Model Designing`
 
 ## `WebwriterModelTraining` (`<webwriter-model-training>`)
 
@@ -516,9 +516,6 @@ Conversions: the history leaves as a `table` or `text/csv`, the best checkpoint 
 - `history` (table): The metrics per epoch, one row each: columns "epoch", "Training Loss", "Validation Loss" and the other metrics. Empty before the first epoch and after a reset; not stored, so it covers training since the widget loaded.
 - `loss` (number): The validation loss of the latest epoch, or null before the first one.
 
-**Properties:**
-- `signals`: Published for other widgets: the metrics per epoch and the latest validation loss.
-
 **Events:**
 - `finished`: Fired when the training process has finished.
 - `epoch`: Fired after each epoch during training.
@@ -537,7 +534,7 @@ Conversions: the history leaves as a `table` or `text/csv`, the best checkpoint 
 - `training()`: Runs the tf training loop and keeps the UI up-to-date
 - `saveCurrentModel(name)`: Saves the current model as a checkpoint for other widgets to use later.
 
-**Editing config:** `label: Model Training` · `exportFormats: text/csv, application/json`
+**Editing config:** `label: Model Training`
 
 ## `WebwriterModelPrediction` (`<webwriter-model-prediction>`)
 
@@ -578,9 +575,6 @@ training.
 **CSS parts:**
 - `test`: The result of the selected test.
 
-**Methods:**
-- `getModelSelect()`: Renders the model select field allowing the user to change the model checkpoint that is used for testing.
-
 **Editing config:** `label: Model Evaluation`
 
 ## Shared attributes
@@ -594,7 +588,7 @@ Shared by `<webwriter-model-designing>`, `<webwriter-model-training>`, `<webwrit
 Markup from the package's snippets: the most complete example of each widget variant, and one from each snippet. `…` marks a data URL shortened to its media type. Copy the structure and attribute encoding, then replace the content.
 
 <details>
-<summary>MNIST-Image To-Number: <code>&lt;webwriter-feature-engineering&gt;</code></summary>
+<summary>MNIST: Image to Digit: <code>&lt;webwriter-feature-engineering&gt;</code></summary>
 
 ```html
 <webwriter-feature-engineering id="ww-af019619-7412-4925-b401-01e39c653d76" limit="80" editmode="edit"><script type="application/json" slot="data">{"samples":[{"image_bytes":"data:image/png;base64,…","label":"7"},{"image_bytes":"data:image/png;base64,…","label":"2"},{"image_bytes":"data:image/png;base64,…","label":"1"},{"image_bytes":"data:image/png;base64,…","label":"0"},{"image_bytes":"data:image/png;base64,…","label":"4"},{"image_bytes":"data:image/png;base64,…","label":"1"},{"image_bytes":"data:image/png;base64,…","label":"4"},{"image_bytes":"data:image/png;base64,…","label":"9"},{"image_bytes":"data:image/png;base64,…","label":"5"},{"image_bytes":"data:image/png;base64,…","label":"9"},{"image_bytes":"data:image/png;base64,…","label":"0"},{"image_bytes":"data:image/png;base64,…","label":"6"},{"image_bytes":"data:image/png;base64,…","label":"9"},{"image_bytes":"data:image/png;base64,…","label":"0"},{"image_bytes":"data:image/png;base64,…","label":"1"},{"image_bytes":"data:image/png;base64,…","label":"5"},{"image_bytes":"data:image/png;base64,…","label":"9"},{"image_bytes":"data:image/png;base64,…","label":"7"},{"image_bytes":"data:image/png;base64,…","label":"3"},{"image_bytes":"data:image/png;base64,…","label":"4"},{"image_bytes":"data:image/png;base64,…","label":"9"},{"image_bytes":"data:image/png;base64,…","label":"6"},{"image_bytes":"data:image/png;base64,…","label":"6"},{"image_bytes":"data:image/png;base64,…","label":"5"},{"image_bytes":"data:image/png;base64,…","label":"4"},{"image_bytes":"data:image/png;base64,…","label":"0"},{"image_bytes":"data:image/png;base64,…","label":"7"},{"image_bytes":"data:image/png;base64,…","label":"4"},{"image_bytes":"data:image/png;base64,…","label":"0"},{"image_bytes":"data:image/png;base64,…","label":"1"},{"image_bytes":"data:image/png;base64,…","label":"3"},{"image_bytes":"data:image/png;base64,…","label":"1"},{"image_bytes":"data:image/png;base64,…","label":"3"},{"image_bytes":"data:image/png;base64,…","label":"4"},{"image_bytes":"data:image/png;base64,…","label":"7"},{"image_bytes":"data:image/png;base64,…","label":"2"},{"image_bytes":"data:image/png;base64,…","label":"7"},{"image_bytes":"data:image/png;base64,…","label":"1"},{"image_bytes":"data:image/png;base64,…","label":"2"},{"image_bytes":"data:image/png;base64,…","label":"1"},{"image_bytes":"data:image/png;base64,…","label":"1"},{"image_bytes":"data:image/png;base64,…","label":"7"},{"image_bytes":"data:image/png;base64,…","label":"4"},{"image_bytes":"data:image/png;base64,…","label":"2"},{"image_bytes":"data:image/png;base64,…","label":"3"},{"image_bytes":"data:image/png;base64,…","label":"5"},{"image_bytes":"data:image/png;base64,…","label":"2"},{"image_bytes":"data:image/png;base64,…","label":"4"},{"image_bytes":"data:image/png;base64,…","label":"6"},{"image_bytes":"data:image/png;base64,…","label":"3"},{"image_bytes":"data:image/png;base64,…","label":"5"},{"image_bytes":"data:image/png;base64,…","label":"5"},{"image_bytes":"data:image/png;base64,…","label":"6"},{"image_bytes":"data:image/png;base64,…","label":"0"},{"image_bytes":"data:image/png;base64,…","label":"9"},{"image_bytes":"data:image/png;base64,…","label":"5"},{"image_bytes":"data:image/png;base64,…","label":"7"},{"image_bytes":"data:image/png;base64,…","label":"8"},{"image_bytes":"data:image/png;base64,…","label":"9"},{"image_bytes":"data:image/png;base64,…","label":"3"},{"image_bytes":"data:image/png;base64,…","label":"7"},{"image_bytes":"data:image/png;base64,…","label":"6"},{"image_bytes":"data:image/png;base64,…","label":"3"},{"image_bytes":"data:image/png;base64,…","label":"0"},{"image_bytes":"data:image/png;base64,…","label":"0"},{"image_bytes":"data:image/png;base64,…","label":"2"},{"image_bytes":"data:image/png;base64,…","label":"9"},{"image_bytes":"data:image/png;base64,…","label":"3"},{"image_bytes":"data:image/png;base64,…","label":"2"},{"image_bytes":"data:image/png;base64,…","label":"6"},{"image_bytes":"data:image/png;base64,…","label":"2"},{"image_bytes":"data:image/png;base64,…","label":"8"},{"image_bytes":"data:image/png;base64,…","label":"6"},{"image_bytes":"data:image/png;base64,…","label":"5"},{"image_bytes":"data:image/png;base64,…","label":"8"},{"image_bytes":"data:image/png;base64,…","label":"8"},{"image_bytes":"data:image/png;base64,…","label":"8"},{"image_bytes":"data:image/png;base64,…","label":"8"},{"image_bytes":"data:image/png;base64,…","label":"8"},{"image_bytes":"data:image/png;base64,…","label":"8"}],"fieldProps":{"image_bytes":{"type":"Image Encoding","settings":{"shema":"binary","width":28,"height":28,"transform":"grayscale"}},"label":{"type":"Class Encoding","settings":{"type":"one-hot"}}}}</script></webwriter-feature-engineering>
@@ -603,7 +597,7 @@ Markup from the package's snippets: the most complete example of each widget var
 </details>
 
 <details>
-<summary>MNIST-Image To-Number: <code>&lt;webwriter-model-designing&gt;</code></summary>
+<summary>MNIST: Image to Digit: <code>&lt;webwriter-model-designing&gt;</code></summary>
 
 ```html
 <webwriter-model-designing id="ww-13d7e5a6-741f-4895-b05c-5d0be2e395e9" featurewidgetid="ww-af019619-7412-4925-b401-01e39c653d76" editmode="edit" maxmodelparameters="100000" maxlayerparameters="10000"><script type="application/json" slot="data">{"design":[{"id":1,"posX":11,"posY":84,"inputConnections":{},"type":"input","valid":true,"select":"image_bytes"},{"id":2,"posX":241,"posY":84,"inputConnections":{"input_1":{"node":"1","input":"output_1"}},"type":"conv","valid":true,"kernel":"9","stride":"3","numkernels":"4"},{"id":3,"posX":436,"posY":84,"inputConnections":{"input_1":{"node":"2","input":"output_1"}},"type":"activation","valid":true,"dim":[10,10,4],"act":"tanh"},{"id":4,"posX":849,"posY":83,"inputConnections":{"input_1":{"node":"5","input":"output_1"}},"type":"fcl","valid":true,"dim":10},{"id":5,"posX":668,"posY":83,"inputConnections":{"input_1":{"node":"3","input":"output_1"}},"type":"flatten","valid":true,"dim":[400]},{"id":6,"posX":1037,"posY":81,"inputConnections":{"input_1":{"node":"4","input":"output_1"}},"type":"activation","valid":true,"dim":[10],"act":"Softmax"},{"id":7,"posX":1281,"posY":83,"inputConnections":{"input_1":{"node":"6","input":"output_1"}},"type":"output","valid":true,"select":"label","loss":"BCE"}]}</script></webwriter-model-designing>
@@ -612,7 +606,7 @@ Markup from the package's snippets: the most complete example of each widget var
 </details>
 
 <details>
-<summary>MNIST-Image To-Number: <code>&lt;webwriter-model-training&gt;</code></summary>
+<summary>MNIST: Image to Digit: <code>&lt;webwriter-model-training&gt;</code></summary>
 
 ```html
 <webwriter-model-training id="ww-3eaac6cf-0c62-4cee-afa6-78725cf76be2" featurewidgetid="ww-af019619-7412-4925-b401-01e39c653d76" modelwidgetid="ww-13d7e5a6-741f-4895-b05c-5d0be2e395e9" editmode="edit"><script type="application/json" slot="data">{"modelVersions":{"best":"data:application/json;base64,…"}}</script></webwriter-model-training>
@@ -621,7 +615,7 @@ Markup from the package's snippets: the most complete example of each widget var
 </details>
 
 <details>
-<summary>MNIST-Image To-Number: <code>&lt;webwriter-model-prediction&gt;</code></summary>
+<summary>MNIST: Image to Digit: <code>&lt;webwriter-model-prediction&gt;</code></summary>
 
 ```html
 <webwriter-model-prediction id="ww-9e11563f-c360-497d-8ca8-bb3409a9e9d4" selectedmodelname="best" featurewidgetid="ww-af019619-7412-4925-b401-01e39c653d76" modelwidgetid="ww-3eaac6cf-0c62-4cee-afa6-78725cf76be2"></webwriter-model-prediction>
@@ -630,7 +624,7 @@ Markup from the package's snippets: the most complete example of each widget var
 </details>
 
 <details>
-<summary>MNIST-Image To-Number: <code>&lt;webwriter-model-evaluation&gt;</code></summary>
+<summary>MNIST: Image to Digit: <code>&lt;webwriter-model-evaluation&gt;</code></summary>
 
 ```html
 <webwriter-model-evaluation id="ww-9d5df6b7-ffe4-498e-86ff-0e633f477961" selectedmodelname="best" featurewidgetid="ww-af019619-7412-4925-b401-01e39c653d76" modelwidgetid="ww-3eaac6cf-0c62-4cee-afa6-78725cf76be2"></webwriter-model-evaluation>
@@ -639,10 +633,10 @@ Markup from the package's snippets: the most complete example of each widget var
 </details>
 
 ## Snippets
-Examples and templates that WebWriter inserts as they are: MNIST-Image To-Number (`@webwriter/deep-learning-model/snippets/MNIST-Image-to-Number.html`).
+Examples and templates that WebWriter inserts as they are: MNIST: Image to Digit (`@webwriter/deep-learning-model/snippets/MNIST-Image-to-Number.html`).
 
 *Attributes configure a widget in HTML; properties, methods and events are its JavaScript API. Signals are values a widget publishes; a widget with an id publishes them as `#id[signal]`, which another widget's effect attribute reads. Editing config describes how [WebWriter](https://webwriter.app) treats the widget.*
 <!-- webwriter:reference:end -->
 
 ---
-*Generated with @webwriter/build@1.16.0*
+*Generated with @webwriter/build@2.0.0*

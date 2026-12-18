@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `File ini tidak dapat dibaca. Silakan coba lagi atau pilih file lain.`,
       's018f0f27bee12bb9': `Jumlah Operasi:`,
 's02bee65dc3f21363': `Penggabungan`,
 's06471a3c2aed9b4b': `Kolom input`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Kecepatan Pelatihan:`,
 's1703372e9470522b': `Tambahkan Lapisan Bentuk`,
 's17ce2eafdc840624': `Distribusi Kerugian`,
+'s1aa67bb9543c2e97': `Sembunyikan ini`,
 's1b7f4af051183fee': `Backend pilihan`,
 's1bb08bff53933452': `Versi model`,
 's1c3cbd3cbaee4368': `Tambahkan Lapisan I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`${0} dimensi ke-th`,
 's3aba710c340e1059': `Tidak ada data fitur yang tersedia.`,
 's3c0b025716311430': `Jumlah maksimum parameter lapisan`,
-'s412b62989fc26d3a': `Tampilkan pilihan`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Muat...`,
 's4f5eeeb48a97ea9a': `Kerugian`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Kolom Fitur Dataset:`,
 's66a5898632280fe2': `Fungsi Kerugian`,
 's6715c7a212ee37fe': `Data tidak memiliki baris.`,
-'s679b3c0fcb1bdadf': `Sembunyikan widget`,
 's6b0e650acd025eff': `String Base64`,
 's6c02f2ec8c3f52a4': `Ketepatan`,
 's6c5b5757b7756775': `Pemandangan Pusat`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Ukuran Kernel`,
 'se13c154abb1c1cff': `Tambahkan Lapisan Kombinasi`,
 'se1c4d8107171ecb2': str`Prediksi: ${0} - Label: ${1} = Delta: ${2}`,
-'se2b0409cadbd0a9e': `Pilih Elemen Sumber`,
 'se2b49a41b39653fc': `Skala Nilai`,
 'se6c8329ea1c50858': `Hanya pengaturan fitur`,
 'se7a532063ef7b740': `Linier`,

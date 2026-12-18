@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Níorbh fhéidir an comhad a léamh. Bain triail eile as nó roghnaigh comhad eile.`,
       's018f0f27bee12bb9': `Líon na n-oibríochtaí:`,
 's02bee65dc3f21363': `Comhchaitéiniú`,
 's06471a3c2aed9b4b': `Réimse ionchuir`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Luas na hoiliúna:`,
 's1703372e9470522b': `Cuir ciseal múnlaithe leis`,
 's17ce2eafdc840624': `Dáileadh an chaillteanais`,
+'s1aa67bb9543c2e97': `Folaigh é seo`,
 's1b7f4af051183fee': `Inneall ríofa is fearr leat`,
 's1bb08bff53933452': `Leagan na samhla`,
 's1c3cbd3cbaee4368': `Cuir ciseal ionchuir nó aschuir leis`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Toise ${0}`,
 's3aba710c340e1059': `Níl sonraí gnéithe ar fáil`,
 's3c0b025716311430': `Uasmhéid pharaiméadair an chisil`,
-'s412b62989fc26d3a': `Taispeáin an rogha`,
 's446eb2b422b286af': `Móiminteam`,
 's49730f3d5751a433': `Á lódáil…`,
 's4f5eeeb48a97ea9a': `Caillteanas`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Colúin ghnéithe an tacair sonraí:`,
 's66a5898632280fe2': `Feidhm chaillteanais`,
 's6715c7a212ee37fe': `Níl aon ró sna sonraí.`,
-'s679b3c0fcb1bdadf': `Folaigh an ghiuirléid`,
 's6b0e650acd025eff': `Teaghrán Base64`,
 's6c02f2ec8c3f52a4': `Cruinneas`,
 's6c5b5757b7756775': `Láraigh an t-amharc`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Méid an eithne`,
 'se13c154abb1c1cff': `Cuir ciseal comhcheangail leis`,
 'se1c4d8107171ecb2': str`Tuar: ${0} − lipéad: ${1} = difríocht: ${2}`,
-'se2b0409cadbd0a9e': `Roghnaigh eilimint foinse`,
 'se2b49a41b39653fc': `Scála luachanna`,
 'se6c8329ea1c50858': `Socruithe gnéithe amháin`,
 'se7a532063ef7b740': `Líneach`,

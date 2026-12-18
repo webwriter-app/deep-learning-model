@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Bu dosya okunamadı. Lütfen tekrar deneyin veya farklı bir dosya seçin.`,
       's018f0f27bee12bb9': `İşlem Sayısı:`,
 's02bee65dc3f21363': `Birleştirme`,
 's06471a3c2aed9b4b': `Giriş alanı`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Eğitim Hızı:`,
 's1703372e9470522b': `Şekillendirme Katmanı Ekle`,
 's17ce2eafdc840624': `Kayıp Dağılımı`,
+'s1aa67bb9543c2e97': `Bunu gizle`,
 's1b7f4af051183fee': `Tercih edilen hesaplama altyapısı`,
 's1bb08bff53933452': `Model versiyonu`,
 's1c3cbd3cbaee4368': `G/Ç Katmanı Ekle`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`${0}. boyut`,
 's3aba710c340e1059': `Özellik verisi mevcut değil`,
 's3c0b025716311430': `En çok katman parametresi`,
-'s412b62989fc26d3a': `Seçimi göster`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Yükleniyor...`,
 's4f5eeeb48a97ea9a': `Kayıp`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Veri Kümesi Özellik Sütunları:`,
 's66a5898632280fe2': `Kayıp Fonksiyonu`,
 's6715c7a212ee37fe': `Verilerde satır yok.`,
-'s679b3c0fcb1bdadf': `Bileşeni gizle`,
 's6b0e650acd025eff': `Base64 Dizesi`,
 's6c02f2ec8c3f52a4': `Doğruluk`,
 's6c5b5757b7756775': `Merkez Görünümü`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Çekirdek Boyutu`,
 'se13c154abb1c1cff': `Kombinasyon Katmanı Ekle`,
 'se1c4d8107171ecb2': str`Tahmin: ${0} − etiket: ${1} = fark: ${2}`,
-'se2b0409cadbd0a9e': `Kaynak Öğesini Seç`,
 'se2b49a41b39653fc': `Değer Ölçeği`,
 'se6c8329ea1c50858': `Yalnızca öznitelik ayarları`,
 'se7a532063ef7b740': `Doğrusal`,

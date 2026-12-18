@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Fail ini tidak dapat dibaca. Cuba lagi atau pilih fail lain.`,
       's018f0f27bee12bb9': `Bilangan operasi:`,
 's02bee65dc3f21363': `Cantuman`,
 's06471a3c2aed9b4b': `Medan input`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Kelajuan latihan:`,
 's1703372e9470522b': `Tambah lapisan pembentuk`,
 's17ce2eafdc840624': `Taburan kerugian`,
+'s1aa67bb9543c2e97': `Sembunyikan ini`,
 's1b7f4af051183fee': `Bahagian belakang pilihan`,
 's1bb08bff53933452': `Versi model`,
 's1c3cbd3cbaee4368': `Tambah lapisan I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensi ke-${0}`,
 's3aba710c340e1059': `Data ciri tidak tersedia`,
 's3c0b025716311430': `Bilangan maksimum parameter lapisan`,
-'s412b62989fc26d3a': `Tunjukkan pilihan`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Sedang dimuatkan...`,
 's4f5eeeb48a97ea9a': `Kerugian`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Lajur ciri set data:`,
 's66a5898632280fe2': `Fungsi kerugian`,
 's6715c7a212ee37fe': `Data tiada baris.`,
-'s679b3c0fcb1bdadf': `Sembunyikan widget`,
 's6b0e650acd025eff': `Rentetan Base64`,
 's6c02f2ec8c3f52a4': `Ketepatan`,
 's6c5b5757b7756775': `Pusatkan paparan`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Saiz kernel`,
 'se13c154abb1c1cff': `Tambah lapisan gabungan`,
 'se1c4d8107171ecb2': str`Ramalan: ${0} - Label: ${1} = Perbezaan: ${2}`,
-'se2b0409cadbd0a9e': `Pilih elemen sumber`,
 'se2b49a41b39653fc': `Skala nilai`,
 'se6c8329ea1c50858': `Tetapan ciri sahaja`,
 'se7a532063ef7b740': `Linear`,

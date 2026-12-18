@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Tento súbor sa nepodarilo prečítať. Skúste to znovu alebo vyberte iný súbor.`,
       's018f0f27bee12bb9': `Počet operácií:`,
 's02bee65dc3f21363': `Zlučovanie`,
 's06471a3c2aed9b4b': `Vstupné pole`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Rýchlosť tréningu:`,
 's1703372e9470522b': `Pridať tvarovaciu vrstvu`,
 's17ce2eafdc840624': `Rozdelenie strát`,
+'s1aa67bb9543c2e97': `Skryť`,
 's1b7f4af051183fee': `Preferované výpočtové prostredie`,
 's1bb08bff53933452': `Verzia modelu`,
 's1c3cbd3cbaee4368': `Pridať vrstvu I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Rozmer ${0}`,
 's3aba710c340e1059': `Žiadne údaje o funkciách nie sú k dispozícii`,
 's3c0b025716311430': `Maximálny počet parametrov vrstvy`,
-'s412b62989fc26d3a': `Zobraziť výber`,
 's446eb2b422b286af': `Hybnosť`,
 's49730f3d5751a433': `Načítava sa...`,
 's4f5eeeb48a97ea9a': `Strata`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Stĺpce vlastností dátového súboru:`,
 's66a5898632280fe2': `Funkcia straty`,
 's6715c7a212ee37fe': `Údaje nemajú riadky.`,
-'s679b3c0fcb1bdadf': `Skryť miniaplikáciu`,
 's6b0e650acd025eff': `Reťazec Base64`,
 's6c02f2ec8c3f52a4': `Presnosť`,
 's6c5b5757b7756775': `Pohľad na stred`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Veľkosť jadra`,
 'se13c154abb1c1cff': `Pridať kombinovanú vrstvu`,
 'se1c4d8107171ecb2': str`Predikcia: ${0} − štítok: ${1} = rozdiel: ${2}`,
-'se2b0409cadbd0a9e': `Vyberte zdrojový prvok`,
 'se2b49a41b39653fc': `Hodnotová stupnica`,
 'se6c8329ea1c50858': `Iba nastavenia príznakov`,
 'se7a532063ef7b740': `Lineárny`,

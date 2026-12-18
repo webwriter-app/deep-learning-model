@@ -20,38 +20,16 @@
             {
               "kind": "field",
               "name": "options",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ editMode: { type: \"select\" as const, label: (widget: Labelled) => widget.msg(\"Edit permissions\"), options: [ {value: \"edit\", label: (widget: Labelled) => widget.msg(\"Edit everything\")}, {value: \"read\", label: (widget: Labelled) => widget.msg(\"Read only\")}, {value: \"feat\", label: (widget: Labelled) => widget.msg(\"Feature settings only\")}, {value: \"hidden\", label: (widget: Labelled) => widget.msg(\"Hide widget\")}, ], }, }"
+              "readonly": true
             },
             {
               "kind": "field",
-              "name": "actions",
+              "name": "conversions",
               "type": {
                 "text": "object"
               },
               "static": true,
-              "default": "{ deleteDataset: { label: (widget: Labelled) => widget.msg(\"Delete dataset\"), confirm: (widget: Labelled) => widget.msg(\"Delete this dataset?\"), intent: \"danger\" as const, }, }"
-            },
-            {
-              "kind": "field",
-              "name": "convertFrom",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ table: \"loadTable\", \".csv\": \"importCsv\", \"text/csv\": \"importCsv\", \".json\": \"importJson\", }"
-            },
-            {
-              "kind": "field",
-              "name": "convertTo",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ table: \"toTable\", \"text/csv\": \"exportCsv\", }"
+              "default": "{ table: { from: \"loadTable\", to: \"toTable\" } }"
             },
             {
               "kind": "field",
@@ -117,9 +95,9 @@
               "name": "importCsv",
               "parameters": [
                 {
-                  "name": "file",
+                  "name": "[file]",
                   "type": {
-                    "text": "File"
+                    "text": "File[]"
                   }
                 }
               ],
@@ -130,9 +108,9 @@
               "name": "importJson",
               "parameters": [
                 {
-                  "name": "file",
+                  "name": "[file]",
                   "type": {
-                    "text": "File"
+                    "text": "File[]"
                   }
                 }
               ],
@@ -409,39 +387,7 @@
             {
               "kind": "field",
               "name": "options",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ featureWidgetId: {type: \"reference\" as const, selector: \"webwriter-feature-engineering\", label: (widget: Labelled) => widget.msg(\"Feature source\")}, editMode: { type: \"select\" as const, label: (widget: Labelled) => widget.msg(\"Edit permissions\"), options: [ {value: \"edit\", label: (widget: Labelled) => widget.msg(\"Edit everything\")}, {value: \"read\", label: (widget: Labelled) => widget.msg(\"Read only\")}, {value: \"layer\", label: (widget: Labelled) => widget.msg(\"Layer properties only\")}, {value: \"hidden\", label: (widget: Labelled) => widget.msg(\"Hide widget\")}, ], }, maxModelParameters: {type: Number, min: 1, max: 1000000, step: 100, label: (widget: Labelled) => widget.msg(\"Max model parameters\")}, maxLayerParameters: {type: Number, min: 1, max: 100000, step: 10, label: (widget: Labelled) => widget.msg(\"Max layer parameters\")}, }"
-            },
-            {
-              "kind": "field",
-              "name": "actions",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ deleteSelection: {label: (widget: Labelled) => widget.msg(\"Delete selected\"), shortcut: [\"Delete\"], hidden: true}, }",
-              "description": "Delete removes the selected layer or connection. It has no button in the editor's drawer."
-            },
-            {
-              "kind": "field",
-              "name": "convertFrom",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ \".json\": \"importDesign\", }"
-            },
-            {
-              "kind": "field",
-              "name": "convertTo",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ \"application/json\": \"exportDesign\", }"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -542,9 +488,9 @@
               "name": "importDesign",
               "parameters": [
                 {
-                  "name": "file",
+                  "name": "[file]",
                   "type": {
-                    "text": "File"
+                    "text": "File[]"
                   }
                 }
               ],
@@ -813,11 +759,7 @@
             {
               "kind": "field",
               "name": "options",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ featureWidgetId: {type: \"reference\" as const, selector: \"webwriter-feature-engineering\", label: (widget: Labelled) => widget.msg(\"Feature source\")}, modelWidgetId: {type: \"reference\" as const, selector: \"webwriter-model-training\", label: (widget: Labelled) => widget.msg(\"Model source\")}, }"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -849,11 +791,6 @@
               "description": "The `id` of the `<webwriter-model-training>` widget whose checkpoints are evaluated, not the id of the\n`<webwriter-model-designing>` widget.",
               "attribute": "modelwidgetid",
               "reflects": true
-            },
-            {
-              "kind": "method",
-              "name": "getModelSelect",
-              "description": "Renders the model select field allowing the user to change the model checkpoint that is used for testing."
             }
           ],
           "attributes": [
@@ -930,11 +867,7 @@
             {
               "kind": "field",
               "name": "options",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ featureWidgetId: {type: \"reference\" as const, selector: \"webwriter-feature-engineering\", label: (widget: Labelled) => widget.msg(\"Feature source\")}, modelWidgetId: {type: \"reference\" as const, selector: \"webwriter-model-training\", label: (widget: Labelled) => widget.msg(\"Model source\")}, }"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -1038,20 +971,16 @@
             {
               "kind": "field",
               "name": "options",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ featureWidgetId: {type: \"reference\" as const, selector: \"webwriter-feature-engineering\", label: (widget: Labelled) => widget.msg(\"Feature source\")}, modelWidgetId: {type: \"reference\" as const, selector: \"webwriter-model-designing\", label: (widget: Labelled) => widget.msg(\"Design source\")}, editMode: { type: \"select\" as const, label: (widget: Labelled) => widget.msg(\"Edit permissions\"), options: [ {value: \"edit\", label: (widget: Labelled) => widget.msg(\"Edit everything\")}, {value: \"hidden\", label: (widget: Labelled) => widget.msg(\"Hide widget\")}, ], }, currentBackend: { type: \"select\" as const, label: (widget: Labelled) => widget.msg(\"Preferred backend\"), options: [ {value: \"cpu\", label: (widget: Labelled) => widget.msg(\"CPU\")}, {value: \"webgl\", label: (widget: Labelled) => widget.msg(\"WebGL (GPU)\")}, ], }, cache: {type: Boolean, label: (widget: Labelled) => widget.msg(\"Cache training samples\")}, }"
+              "readonly": true
             },
             {
               "kind": "field",
-              "name": "convertTo",
+              "name": "conversions",
               "type": {
                 "text": "object"
               },
               "static": true,
-              "default": "{ table: \"toTable\", \"text/csv\": \"exportHistory\", \"application/json\": \"exportModel\", }"
+              "default": "{ table: { to: \"toTable\" } }"
             },
             {
               "kind": "field",
@@ -1115,16 +1044,6 @@
               "description": "\"edit\": students train the model here. \"hidden\": a one-line note replaces it; the checkpoints already in its data block\nstill serve the prediction and evaluation widgets, so train it in the editor first.",
               "attribute": "editmode",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "readonly": true,
-              "default": "{ history: computed(() => this.#history.get()), loss: computed(() => lastValue(this.#history.get(), \"Validation Loss\")), }",
-              "description": "Published for other widgets: the metrics per epoch and the latest validation loss."
             },
             {
               "kind": "field",

@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>Entrenamendu-neurriak</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Ezkutatu hau</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Ezin izan da fitxategia irakurri. Saiatu berriro edo aukeratu beste fitxategi bat.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

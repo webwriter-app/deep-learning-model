@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Denne fil kunne ikke læses. Prøv igen, eller vælg en anden fil.`,
       's018f0f27bee12bb9': `Antal operationer:`,
 's02bee65dc3f21363': `Sammenkædning`,
 's06471a3c2aed9b4b': `Indtastningsfelt`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Træningshastighed:`,
 's1703372e9470522b': `Tilføj formningslag`,
 's17ce2eafdc840624': `Tabfordeling`,
+'s1aa67bb9543c2e97': `Skjul dette`,
 's1b7f4af051183fee': `Foretrukket backend`,
 's1bb08bff53933452': `Modelversion`,
 's1c3cbd3cbaee4368': `Tilføj I/O-lag`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimension ${0}`,
 's3aba710c340e1059': `Ingen funktionsdata tilgængelige`,
 's3c0b025716311430': `Maks. lagparametre`,
-'s412b62989fc26d3a': `Vis valg`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Indlæser...`,
 's4f5eeeb48a97ea9a': `Tab`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Dataset-funktioner:`,
 's66a5898632280fe2': `Tabsfunktion`,
 's6715c7a212ee37fe': `Dataene har ingen rækker.`,
-'s679b3c0fcb1bdadf': `Skjul widget`,
 's6b0e650acd025eff': `Base64-streng`,
 's6c02f2ec8c3f52a4': `Nøjagtighed`,
 's6c5b5757b7756775': `Centerudsigt`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Kernelstørrelse`,
 'se13c154abb1c1cff': `Tilføj kombinationslag`,
 'se1c4d8107171ecb2': str`Forudsigelse: ${0} − etiket: ${1} = forskel: ${2}`,
-'se2b0409cadbd0a9e': `Vælg kildeelement`,
 'se2b49a41b39653fc': `Værdiskala`,
 'se6c8329ea1c50858': `Kun egenskabsindstillinger`,
 'se7a532063ef7b740': `Lineær`,

@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>පුහුණු මිනුම්</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>මෙය සඟවන්න</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>මෙම ගොනුව කියවිය නොහැකි විය. නැවත උත්සාහ කරන්න හෝ වෙනත් ගොනුවක් තෝරන්න.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

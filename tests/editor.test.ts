@@ -63,6 +63,8 @@ for (const mode of modes) {
       assert.equal(modeled.shadowRoot.querySelector("#numberNodes").textContent, "1", "operations");
       const labels = [...editor().shadowRoot.querySelectorAll(".port")].map((port: any) => port.textContent.trim());
       assert.deepEqual(labels, ["4", "4", "5", "5"], "port labels");
+      for (const port of editor().shadowRoot.querySelectorAll(".port.output"))
+        assert.include(port.getAttribute("aria-label"), port.textContent.trim());
       assert.isFalse(nodes().some((node) => node.classList.contains("invalid")), "all layers valid");
       modeled.sizes = { a: [4], b: [6] };
       await until(() => nodes()[2].classList.contains("invalid"), "output layer invalid for the wrong size");
@@ -77,8 +79,11 @@ for (const mode of modes) {
 
     it("a drag of a node is one transaction and moves it", async function () {
       const events: string[] = [];
-      modeled.addEventListener("ww-transactionstart", () => events.push("start"));
-      modeled.addEventListener("ww-transactionend", () => events.push("end"));
+      modeled.addEventListener("ww-transaction", (event: Event) => {
+        events.push("start");
+        const { signal } = (event as CustomEvent<{ signal: AbortSignal }>).detail;
+        signal.addEventListener("abort", () => events.push("end"), { once: true });
+      });
       const target = nodes()[1].querySelector(".content p");
       const box = target.getBoundingClientRect();
       const at = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
@@ -94,11 +99,11 @@ for (const mode of modes) {
       assert.isAbove(stored()[1].posX, 400 + 20, "moved to the right");
     });
 
-    it("a transaction is opened on the widget, not on the editor inside it", async function () {
+    it("a transaction originates on the widget host", async function () {
       const origins: Element[] = [];
       const inner: Element[] = [];
-      modeled.addEventListener("ww-transactionstart", (event: Event) => origins.push(event.target as Element));
-      editor().addEventListener("ww-transactionstart", (event: Event) => inner.push(event.target as Element));
+      modeled.addEventListener("ww-transaction", (event: Event) => origins.push(event.composedPath()[0] as Element));
+      editor().addEventListener("ww-transaction", (event: Event) => inner.push(event.composedPath()[0] as Element));
       const target = nodes()[2].querySelector(".content p");
       const startX = stored()[2].posX;
       const box = target.getBoundingClientRect();

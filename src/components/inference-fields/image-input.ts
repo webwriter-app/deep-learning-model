@@ -1,177 +1,132 @@
 import { widgetMsg } from "@webwriter/lit/localize";
 import SlButton from "@shoelace-style/shoelace/dist/components/button/button.component.js";
-import { css, html } from 'lit';
-import { property } from 'lit/decorators.js';
-import { InputElement } from './inference-interfaces';
-
+import { css, html } from "lit";
+import { property, query } from "lit/decorators.js";
 import type * as TF from "@tensorflow/tfjs";
 import getTF from "../../model/tflib";
+import { imagePixels } from "../dataset/image-pixels";
+import { InputElement } from "./inference-interfaces";
+
 const tf = await getTF();
+type Point = { x: number; y: number };
 
 export class DrawingCanvas extends InputElement {
-    private readonly msg = widgetMsg(this);
-    static scopedElements = {
-        "sl-button": SlButton
-    }
-    
+  private readonly msg = widgetMsg(this);
+  static scopedElements = { "sl-button": SlButton };
+
   @property({ type: Number }) accessor width = 20;
   @property({ type: Number }) accessor height = 20;
-
-  private canvas?: HTMLCanvasElement;
-  private ctx?: CanvasRenderingContext2D;
-  private isDrawing = false;
-  private points: { x: number; y: number }[] = [];
+  @property({ type: Number }) accessor channels = 1;
+  @query("canvas") accessor canvas: HTMLCanvasElement;
+  private stroke?: Point & { pointerId: number };
+  private revision = 0;
 
   static styles = css`
     :host {
-      position: relative;
-      display: inline-block;
+      display: inline-grid;
+      justify-items: start;
+      gap: .25rem;
+      min-width: 0;
+      max-width: 100%;
     }
     canvas {
+      box-sizing: border-box;
+      max-width: 100%;
+      height: auto;
       background: white;
-      border: 1px solid #ccc;
+      border: 1px solid var(--sl-color-neutral-500);
       touch-action: none;
-      image-rendering: pixelated; /* Makes low-res canvas look better */
+      image-rendering: pixelated;
     }
-    sl-button {
-      position: absolute;
-      top: 0px;
-      left: 0px;
-    }
-    @media print {
-      sl-button {
-        display: none;
-      }
-    }
+    @media print { sl-button { display: none; } }
   `;
 
-  updated() {
-    if (this.canvas) {
-      const w = this.width;
-      const h = this.height;
-
-      // Internal resolution
-      this.canvas.width = w;
-      this.canvas.height = h;
-
-      // Visual size (CSS) — scaled to at least 200px
-      const scale = Math.max(200 / w, 200 / h);
-      this.canvas.style.width = `${w * scale}px`;
-      this.canvas.style.height = `${h * scale}px`;
-
-      this.ctx = this.canvas.getContext('2d', { willReadFrequently: true })!;
-      this.ctx.lineCap = 'round';
-      this.ctx.lineJoin = 'round';
-      this.ctx.lineWidth = 2;
-      this.ctx.strokeStyle = 'black';
-    }
+  disconnectedCallback() {
+    this.stroke = undefined;
+    this.revision++;
+    super.disconnectedCallback();
   }
 
-  firstUpdated() {
-    this.canvas = this.shadowRoot!.querySelector('canvas')!;
-    this.addEventListeners();
-    this.updated(); // apply dimensions
+  private context() {
+    return this.canvas.getContext("2d", { willReadFrequently: true })!;
   }
 
-  private addEventListeners() {
-    const getCanvasCoords = (clientX: number, clientY: number) => {
-      const rect = this.canvas!.getBoundingClientRect();
-      const scaleX = this.canvas!.width / rect.width;
-      const scaleY = this.canvas!.height / rect.height;
-      return {
-        x: (clientX - rect.left) * scaleX,
-        y: (clientY - rect.top) * scaleY,
-      };
+  private position(event: PointerEvent): Point {
+    const rect = this.canvas.getBoundingClientRect();
+    return {
+      x: (event.clientX - rect.left) * this.width / rect.width,
+      y: (event.clientY - rect.top) * this.height / rect.height,
     };
-
-    const start = (x: number, y: number) => {
-      this.isDrawing = true;
-      this.points = [{ x, y }];
-    };
-    const move = (x: number, y: number) => {
-      if (!this.isDrawing) return;
-      this.points.push({ x, y });
-      this.redraw();
-    };
-    const end = () => {
-      this.isDrawing = false;
-      this.points = [];
-    };
-
-    const canvas = this.canvas!;
-    const draw = (e: PointerEvent) => {
-      const { x, y } = getCanvasCoords(e.clientX, e.clientY);
-      move(x, y);
-    };
-    // Pointer events carry mouse, touch and pen. The capture keeps a stroke going when the pointer leaves the canvas.
-    canvas.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      try { canvas.setPointerCapture(e.pointerId); } catch { /* a pointer that is gone needs no capture */ }
-      const { x, y } = getCanvasCoords(e.clientX, e.clientY);
-      start(x, y);
-    });
-    canvas.addEventListener('pointermove', draw);
-    canvas.addEventListener('pointerup', end);
-    canvas.addEventListener('pointercancel', end);
   }
 
-  private redraw() {
-    if (!this.ctx || this.points.length < 2) return;
-    const ctx = this.ctx;
-    const [p1, p2] = this.points.slice(-2);
+  private start(event: PointerEvent) {
+    if (this.stroke || event.button !== 0) return;
+    try { this.canvas.setPointerCapture(event.pointerId); } catch { /* The pointer can already be released. */ }
+    this.revision++;
+    this.stroke = { pointerId: event.pointerId, ...this.position(event) };
+    const ctx = this.context();
     ctx.beginPath();
-    ctx.moveTo(p1.x, p1.y);
-    ctx.lineTo(p2.x, p2.y);
+    ctx.arc(this.stroke.x, this.stroke.y, 1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  private move(event: PointerEvent) {
+    if (this.stroke?.pointerId !== event.pointerId) return;
+    const next = this.position(event);
+    const ctx = this.context();
+    ctx.beginPath();
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+    ctx.moveTo(this.stroke.x, this.stroke.y);
+    ctx.lineTo(next.x, next.y);
     ctx.stroke();
+    this.stroke = { ...next, pointerId: event.pointerId };
   }
 
-  public clear() {
-    this.ctx!.fillStyle = "#ffffff";
-    this.ctx?.fillRect(0, 0, this.canvas!.width, this.canvas!.height);
+  private end(event: PointerEvent) {
+    if (this.stroke?.pointerId === event.pointerId) this.stroke = undefined;
   }
 
-  public async getTensor(): Promise<TF.Tensor<TF.Rank>> {
-    const imgData = this.ctx!.getImageData(0, 0, this.canvas!.width, this.canvas!.height);
-    const grayData = new Float32Array(this.canvas!.width * this.canvas!.height);
-    for (let i = 0; i < grayData.length; i++) {
-      const r = imgData.data[i * 4];
-      const g = imgData.data[i * 4 + 1];
-      const b = imgData.data[i * 4 + 2];
-      const avg = (r + g + b) / 3;
-      grayData[i] = (255 - avg) / 255;
-    }
-    return tf.tensor(grayData, [this.canvas!.width, this.canvas!.height, 1]);
+  clear() {
+    this.revision++;
+    this.stroke = undefined;
+    this.context().clearRect(0, 0, this.width, this.height);
   }
 
-  public async setTensor(tensor: TF.Tensor) {
-    const [h, w, c] = tensor.shape;
-
-    if (c !== 1) {
-      throw new Error('Tensor must have shape [height, width, 1]');
+  async getTensor(): Promise<TF.Tensor3D> {
+    const { width, height, channels } = this;
+    const { data } = this.context().getImageData(0, 0, width, height);
+    const values = new Float32Array(width * height * channels);
+    for (let i = 0; i < width * height; i++) {
+      const alpha = data[i * 4 + 3] / 255;
+      if (channels === 1) {
+        // Transparent pixels are blank, and black strokes have an ink density of one.
+        values[i] = alpha * (1 - (data[i * 4] + data[i * 4 + 1] + data[i * 4 + 2]) / (3 * 255));
+      } else {
+        for (let c = 0; c < 3; c++) values[i * channels + c] = alpha * data[i * 4 + c] / 255 + (1 - alpha);
+      }
     }
+    return tf.tensor3d(values, [height, width, channels]);
+  }
 
-    if (!this.canvas || !this.ctx) return;
-
-    // Update internal resolution and re-render canvas
-    this.width = w;
-    this.height = h;
-    await this.updateComplete; // Wait for Lit to apply changes
-
-    const imageData = this.ctx.createImageData(w, h);
-    const data = await tensor.data();
-
-    for (let i = 0; i < w * h; i++) {
-      const v = 255 - Math.floor(data[i] * 255); // invert normalization
-      imageData.data[i * 4 + 0] = v;
-      imageData.data[i * 4 + 1] = v;
-      imageData.data[i * 4 + 2] = v;
-      imageData.data[i * 4 + 3] = 255;
-    }
-
-    this.ctx.putImageData(imageData, 0, 0);
+  async setTensor(tensor: TF.Tensor) {
+    const pixels = imagePixels(tensor, true);
+    const revision = ++this.revision;
+    this.stroke = undefined;
+    this.width = pixels.width;
+    this.height = pixels.height;
+    this.channels = tensor.shape.at(-1) === 1 ? 1 : 3;
+    await this.updateComplete;
+    if (revision === this.revision) this.context().putImageData(pixels, 0, 0);
   }
 
   render() {
-    return html`<canvas></canvas><sl-button @click=${this.clear}>${this.msg("Clear")}</sl-button>`;
+    // Bind only intrinsic dimensions so changing the locale never clears a drawing.
+    const size = 200 * this.width / Math.max(this.width, this.height, 1);
+    return html`<canvas role="img" aria-label=${this.id.replace(/^in_/, "") || this.msg("Input")}
+        width=${this.width} height=${this.height} style=${`width: ${size}px`}
+        @pointerdown=${this.start} @pointermove=${this.move} @pointerup=${this.end}
+        @pointercancel=${this.end} @lostpointercapture=${this.end}></canvas>
+      <sl-button size="small" @click=${this.clear}>${this.msg("Clear")}</sl-button>`;
   }
 }

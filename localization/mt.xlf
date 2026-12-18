@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>Metriċi tat-taħriġ</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Aħbi dan</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Il-fajl ma setax jinqara. Erġa’ pprova jew agħżel fajl ieħor.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

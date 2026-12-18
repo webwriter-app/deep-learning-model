@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Diese Datei konnte nicht gelesen werden. Bitte versuchen Sie es erneut oder wählen Sie eine andere Datei.`,
       's018f0f27bee12bb9': `Anzahl der Operationen:`,
 's02bee65dc3f21363': `Verkettung`,
 's06471a3c2aed9b4b': `Eingabefeld`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Trainingsgeschwindigkeit:`,
 's1703372e9470522b': `Formungsebene hinzufügen`,
 's17ce2eafdc840624': `Verlustverteilung`,
+'s1aa67bb9543c2e97': `Ausblenden`,
 's1b7f4af051183fee': `Bevorzugtes Backend`,
 's1bb08bff53933452': `Modellversion`,
 's1c3cbd3cbaee4368': `I/O-Schicht hinzufügen`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimension ${0}`,
 's3aba710c340e1059': `Keine Feature-Daten verfügbar`,
 's3c0b025716311430': `Maximale Ebenenparameter`,
-'s412b62989fc26d3a': `Auswahl anzeigen`,
 's446eb2b422b286af': `Dynamik`,
 's49730f3d5751a433': `Wird geladen...`,
 's4f5eeeb48a97ea9a': `Verlust`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Datensatz-Merkmalsspalten:`,
 's66a5898632280fe2': `Verlustfunktion`,
 's6715c7a212ee37fe': `Die Daten enthalten keine Zeilen.`,
-'s679b3c0fcb1bdadf': `Widget ausblenden`,
 's6b0e650acd025eff': `Base64-Zeichenfolge`,
 's6c02f2ec8c3f52a4': `Genauigkeit`,
 's6c5b5757b7756775': `Ansicht zentrieren`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Kernelgröße`,
 'se13c154abb1c1cff': `Kombinationsschicht hinzufügen`,
 'se1c4d8107171ecb2': str`Vorhersage: ${0} − Zielwert: ${1} = Differenz: ${2}`,
-'se2b0409cadbd0a9e': `Quellelement auswählen`,
 'se2b49a41b39653fc': `Werteskala`,
 'se6c8329ea1c50858': `Nur Merkmalseinstellungen`,
 'se7a532063ef7b740': `Linear`,

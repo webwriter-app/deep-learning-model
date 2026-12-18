@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `No s’ha pogut llegir el fitxer. Torna-ho a provar o tria un altre fitxer.`,
       's018f0f27bee12bb9': `Nombre d’operacions:`,
 's02bee65dc3f21363': `Concatenació`,
 's06471a3c2aed9b4b': `Camp d’entrada`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Velocitat d’entrenament:`,
 's1703372e9470522b': `Afegeix una capa de canvi de forma`,
 's17ce2eafdc840624': `Distribució de la pèrdua`,
+'s1aa67bb9543c2e97': `Amaga això`,
 's1b7f4af051183fee': `Motor de càlcul preferit`,
 's1bb08bff53933452': `Versió del model`,
 's1c3cbd3cbaee4368': `Afegeix una capa d’entrada o eixida`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensió ${0}`,
 's3aba710c340e1059': `No hi ha dades de les característiques`,
 's3c0b025716311430': `Màxim de paràmetres de la capa`,
-'s412b62989fc26d3a': `Mostra la selecció`,
 's446eb2b422b286af': `Moment`,
 's49730f3d5751a433': `S’està carregant…`,
 's4f5eeeb48a97ea9a': `Pèrdua`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Columnes de característiques del conjunt de dades:`,
 's66a5898632280fe2': `Funció de pèrdua`,
 's6715c7a212ee37fe': `Les dades no tenen files.`,
-'s679b3c0fcb1bdadf': `Oculta el giny`,
 's6b0e650acd025eff': `Cadena Base64`,
 's6c02f2ec8c3f52a4': `Exactitud`,
 's6c5b5757b7756775': `Centra la vista`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Mida del nucli`,
 'se13c154abb1c1cff': `Afegeix una capa de combinació`,
 'se1c4d8107171ecb2': str`Predicció: ${0} − etiqueta: ${1} = diferència: ${2}`,
-'se2b0409cadbd0a9e': `Selecciona l’element d’origen`,
 'se2b49a41b39653fc': `Escala de valors`,
 'se6c8329ea1c50858': `Només la configuració de les característiques`,
 'se7a532063ef7b740': `Lineal`,

@@ -125,13 +125,11 @@ export default class ClassTransformation extends FeatureTransformation {
         throw new Error("Unknown class encoding type");
     }
 
-    public renderPredictionDifference(pred:TF.Tensor1D, label:TF.Tensor1D, msg: MsgFn = sourceMsg) {
-        return html`${until((async () => {
-            let predClass = await this.inverse(pred);
-            let labelClass = await this.inverse(label);
-            const relation = predClass != labelClass ? "≠" : "="
-            return html`${msg(str`Prediction: ${predClass} ${relation} Label: ${labelClass}`)}`;
-        })(), html`${msg("Visualizing Difference...")}`)}`;
+    public async renderPredictionDifference(pred:TF.Tensor1D, label:TF.Tensor1D, msg: MsgFn = sourceMsg) {
+        let predClass = await this.inverse(pred);
+        let labelClass = await this.inverse(label);
+        const relation = predClass != labelClass ? "≠" : "="
+        return html`${msg(str`Prediction: ${predClass} ${relation} Label: ${labelClass}`)}`;
     }
 
     public getSettingElement(changeCallback: (settings: FeatureSettings) => void, editMode: string, msg: MsgFn = sourceMsg): TemplateResult {

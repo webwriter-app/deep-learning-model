@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Acest fișier nu a putut fi citit. Vă rugăm să încercați din nou sau să alegeți un alt fișier.`,
       's018f0f27bee12bb9': `Număr de operațiuni:`,
 's02bee65dc3f21363': `Concateneare`,
 's06471a3c2aed9b4b': `Câmp de introducere`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Viteza de antrenament:`,
 's1703372e9470522b': `Adăugați stratul de modelare`,
 's17ce2eafdc840624': `Distribuirea pierderilor`,
+'s1aa67bb9543c2e97': `Ascunde acest element`,
 's1b7f4af051183fee': `Motor de calcul preferat`,
 's1bb08bff53933452': `Versiunea modelului`,
 's1c3cbd3cbaee4368': `Adăugați stratul I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensiunea ${0}`,
 's3aba710c340e1059': `Nu sunt disponibile date caracteristice.`,
 's3c0b025716311430': `Număr maxim de parametri ai stratului`,
-'s412b62989fc26d3a': `Afișare selecție`,
 's446eb2b422b286af': `Impuls`,
 's49730f3d5751a433': `Se încarcă...`,
 's4f5eeeb48a97ea9a': `Pierdere`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Coloane caracteristice ale setului de date:`,
 's66a5898632280fe2': `Funcția de pierdere`,
 's6715c7a212ee37fe': `Datele nu au rânduri.`,
-'s679b3c0fcb1bdadf': `Ascunde widgetul`,
 's6b0e650acd025eff': `Șir Base64`,
 's6c02f2ec8c3f52a4': `Precizie`,
 's6c5b5757b7756775': `Vedere centrală`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Dimensiunea nucleului`,
 'se13c154abb1c1cff': `Adăugați strat combinat`,
 'se1c4d8107171ecb2': str`Predicție: ${0} − etichetă: ${1} = diferență: ${2}`,
-'se2b0409cadbd0a9e': `Selectați elementul sursă`,
 'se2b49a41b39653fc': `Scala valorică`,
 'se6c8329ea1c50858': `Doar setările caracteristicilor`,
 'se7a532063ef7b740': `Liniar`,

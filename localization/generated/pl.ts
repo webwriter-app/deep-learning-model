@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Nie można odczytać tego pliku. Spróbuj ponownie lub wybierz inny plik.`,
       's018f0f27bee12bb9': `Liczba operacji:`,
 's02bee65dc3f21363': `Łączenie`,
 's06471a3c2aed9b4b': `Pole wprowadzania danych`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Prędkość treningowa:`,
 's1703372e9470522b': `Dodaj warstwę kształtującą`,
 's17ce2eafdc840624': `Rozkład strat`,
+'s1aa67bb9543c2e97': `Ukryj to`,
 's1b7f4af051183fee': `Preferowany mechanizm obliczeniowy`,
 's1bb08bff53933452': `Wersja modelu`,
 's1c3cbd3cbaee4368': `Dodaj warstwę wejścia/wyjścia`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Wymiar ${0}`,
 's3aba710c340e1059': `Brak dostępnych danych dotyczących funkcji`,
 's3c0b025716311430': `Maksymalna liczba parametrów warstwy`,
-'s412b62989fc26d3a': `Pokaż wybór`,
 's446eb2b422b286af': `Pęd`,
 's49730f3d5751a433': `Ładowanie...`,
 's4f5eeeb48a97ea9a': `Strata`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Kolumny funkcji zestawu danych:`,
 's66a5898632280fe2': `Funkcja straty`,
 's6715c7a212ee37fe': `Dane nie mają wierszy.`,
-'s679b3c0fcb1bdadf': `Ukryj widżet`,
 's6b0e650acd025eff': `Ciąg znaków Base64`,
 's6c02f2ec8c3f52a4': `Dokładność`,
 's6c5b5757b7756775': `Widok środkowy`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Rozmiar jądra`,
 'se13c154abb1c1cff': `Dodaj warstwę kombinacyjną`,
 'se1c4d8107171ecb2': str`Przewidywanie: ${0} − etykieta: ${1} = różnica: ${2}`,
-'se2b0409cadbd0a9e': `Wybierz element źródłowy`,
 'se2b49a41b39653fc': `Skala wartości`,
 'se6c8329ea1c50858': `Tylko ustawienia cech`,
 'se7a532063ef7b740': `Liniowy`,

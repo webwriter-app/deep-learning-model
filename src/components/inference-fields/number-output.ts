@@ -4,8 +4,7 @@ import LinearTransformation from '../dataset/linear';
 import { OutputElement } from './inference-interfaces';
 
 import type * as TF from "@tensorflow/tfjs";
-import getTF from "../../model/tflib";
-const tf = await getTF();
+
 
 export class NumberOutput extends OutputElement {
     static scopedElements = {
@@ -15,22 +14,14 @@ export class NumberOutput extends OutputElement {
   static styles = css`
     :host {
       position: relative;
-      display: inline-block;
+      display: inline-grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.5em;
+      align-items: center;
       width: 100%;
     }
-    table {
-        width: 100%;
-    }
-    .class {
-        width: 30px;
-    }
-    canvas {
-      background: white;
-      border: 1px solid #ccc;
-      touch-action: none;
-      image-rendering: pixelated; /* Makes low-res canvas look better */
-    }
     sl-range {
+        min-width: 0;
         --track-color-active: var(--sl-color-primary-600);
         --track-color-inactive: var(--sl-color-primary-100);
     }
@@ -39,12 +30,8 @@ export class NumberOutput extends OutputElement {
   private input: TemplateResult;
 
   public async setTensor(tensor: TF.Tensor, transform: LinearTransformation) {
-    let that = this;
-    let probs = tf.tidy(() => {
-        return tensor.squeeze();
-    })
-    let value = parseFloat(await transform.inverse(probs as TF.Tensor1D));
-    that.input = html`<table><tr><td>${value.toFixed(3)}</td><td><sl-range min=${transform.aggrigatedInformation.min} max=${transform.aggrigatedInformation.max} value=${value} disabled></sl-range></td></tr></table>`
+    const value = Number(await transform.inverse(tensor));
+    this.input = html`${value.toFixed(3)}<sl-range aria-label=${this.id.replace(/^out_/, "")} min=${transform.aggrigatedInformation.min} max=${transform.aggrigatedInformation.max} value=${value} disabled></sl-range>`
     this.requestUpdate();
   }
 

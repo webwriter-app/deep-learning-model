@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Nid oedd modd darllen y ffeil. Rhowch gynnig arall arni neu dewiswch ffeil arall.`,
       's018f0f27bee12bb9': `Nifer y gweithrediadau:`,
 's02bee65dc3f21363': `Cydgatenadu`,
 's06471a3c2aed9b4b': `Maes mewnbwn`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Cyflymder hyfforddi:`,
 's1703372e9470522b': `Ychwanegu haen siapio`,
 's17ce2eafdc840624': `Dosbarthiad y golled`,
+'s1aa67bb9543c2e97': `Cuddio hwn`,
 's1b7f4af051183fee': `Peiriant cyfrifo dewisol`,
 's1bb08bff53933452': `Fersiwn y model`,
 's1c3cbd3cbaee4368': `Ychwanegu haen mewnbwn neu allbwn`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensiwn ${0}`,
 's3aba710c340e1059': `Nid oes data nodweddion ar gael`,
 's3c0b025716311430': `Uchafswm paramedrau’r haen`,
-'s412b62989fc26d3a': `Dangos y dewis`,
 's446eb2b422b286af': `Momentwm`,
 's49730f3d5751a433': `Yn llwytho…`,
 's4f5eeeb48a97ea9a': `Colled`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Colofnau nodweddion y set ddata:`,
 's66a5898632280fe2': `Ffwythiant colled`,
 's6715c7a212ee37fe': `Nid oes rhesi yn y data.`,
-'s679b3c0fcb1bdadf': `Cuddio’r teclyn`,
 's6b0e650acd025eff': `Llinyn Base64`,
 's6c02f2ec8c3f52a4': `Cywirdeb`,
 's6c5b5757b7756775': `Canoli’r olwg`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Maint y cnewyllyn`,
 'se13c154abb1c1cff': `Ychwanegu haen gyfuno`,
 'se1c4d8107171ecb2': str`Rhagfynegiad: ${0} − label: ${1} = gwahaniaeth: ${2}`,
-'se2b0409cadbd0a9e': `Dewis elfen ffynhonnell`,
 'se2b49a41b39653fc': `Graddfa gwerthoedd`,
 'se6c8329ea1c50858': `Gosodiadau nodweddion yn unig`,
 'se7a532063ef7b740': `Llinol`,

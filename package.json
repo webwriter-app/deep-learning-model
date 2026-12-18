@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/deep-learning-model",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Explore and configure deep learning models through interactive visualizations.",
   "repository": "https://github.com/webwriter-app/deep-learning-model",
   "keywords": [
@@ -22,9 +22,6 @@
     "widget-themeable",
     "widget-printable",
     "widget-stateful",
-    "widget-configurable",
-    "widget-reactive",
-    "widget-testable",
     "widget-supports-dynamic-loading",
     "widget-supports-shared-dependencies",
     "deep learning",
@@ -145,8 +142,8 @@
     "@shoelace-style/shoelace": "^2.20.1",
     "@tabler/icons": "^3.53.0",
     "@tensorflow/tfjs": "^4.22.0",
-    "@webwriter/lit": "^3.4.0",
-    "@webwriter/widget": "^1.6.0",
+    "@webwriter/lit": "^4.0.0",
+    "@webwriter/widget": "^2.0.0",
     "chart.js": "^4.6.2",
     "hyparquet": "^1.33.2",
     "lit": "^3.3.3",
@@ -157,7 +154,7 @@
     "@lit/localize-tools": "^0.8.2",
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
-    "@webwriter/build": "^1.15.0",
+    "@webwriter/build": "^2.0.0",
     "chai": "^6.3.0",
     "mocha": "^12.0.3",
     "typescript": "^7.0.2"

@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Impossibile leggere questo file. Riprova o scegli un altro file.`,
       's018f0f27bee12bb9': `Numero di operazioni:`,
 's02bee65dc3f21363': `Concatenazione`,
 's06471a3c2aed9b4b': `Campo di immissione`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Velocità di allenamento:`,
 's1703372e9470522b': `Aggiungi livello di modellazione`,
 's17ce2eafdc840624': `Distribuzione delle perdite`,
+'s1aa67bb9543c2e97': `Nascondi`,
 's1b7f4af051183fee': `Backend preferito`,
 's1bb08bff53933452': `Versione del modello`,
 's1c3cbd3cbaee4368': `Aggiungi livello I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensione ${0}`,
 's3aba710c340e1059': `Nessun dato disponibile`,
 's3c0b025716311430': `Numero massimo di parametri del livello`,
-'s412b62989fc26d3a': `Mostra selezione`,
 's446eb2b422b286af': `Slancio`,
 's49730f3d5751a433': `Caricamento in corso...`,
 's4f5eeeb48a97ea9a': `Perdita`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Colonne delle caratteristiche del set di dati:`,
 's66a5898632280fe2': `Funzione di perdita`,
 's6715c7a212ee37fe': `I dati non hanno righe.`,
-'s679b3c0fcb1bdadf': `Nascondi il widget`,
 's6b0e650acd025eff': `Stringa Base64`,
 's6c02f2ec8c3f52a4': `Precisione`,
 's6c5b5757b7756775': `Vista centrale`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Dimensione del kernel`,
 'se13c154abb1c1cff': `Aggiungi livello combinatorio`,
 'se1c4d8107171ecb2': str`Previsione: ${0} − etichetta: ${1} = differenza: ${2}`,
-'se2b0409cadbd0a9e': `Seleziona elemento sorgente`,
 'se2b49a41b39653fc': `Scala dei valori`,
 'se6c8329ea1c50858': `Solo impostazioni delle caratteristiche`,
 'se7a532063ef7b740': `Lineare`,

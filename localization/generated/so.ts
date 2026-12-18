@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faylka lama akhrin karin. Mar kale isku day ama dooro fayl kale.`,
       's018f0f27bee12bb9': `Tirada hawlgallada:`,
 's02bee65dc3f21363': `Isku-xidh`,
 's06471a3c2aed9b4b': `Meesha gelinta`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Xawaaraha tababarka:`,
 's1703372e9470522b': `Ku dar lakab qaabayn`,
 's17ce2eafdc840624': `Qaybsanaanta khasaaraha`,
+'s1aa67bb9543c2e97': `Qari kan`,
 's1b7f4af051183fee': `Matoorka la doorbido`,
 's1bb08bff53933452': `Nooca moodeelka`,
 's1c3cbd3cbaee4368': `Ku dar lakabka I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Cabbirka ${0}aad`,
 's3aba710c340e1059': `Xog astaamo lama hayo`,
 's3c0b025716311430': `Tirada ugu badan ee halbeegyada lakabka`,
-'s412b62989fc26d3a': `Muuji doorashada`,
 's446eb2b422b286af': `Dardargelin`,
 's49730f3d5751a433': `Waa la rarayaa...`,
 's4f5eeeb48a97ea9a': `Khasaaro`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Tiirarka astaamaha xogta:`,
 's66a5898632280fe2': `Hawl khasaaro`,
 's6715c7a212ee37fe': `Xogtu ma laha safaf.`,
-'s679b3c0fcb1bdadf': `Qari widget-ka`,
 's6b0e650acd025eff': `Xarig Base64`,
 's6c02f2ec8c3f52a4': `Saxnaan`,
 's6c5b5757b7756775': `Dhex dhig muuqaalka`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Cabbirka kernel-ka`,
 'se13c154abb1c1cff': `Ku dar lakab isku-dar ah`,
 'se1c4d8107171ecb2': str`Saadaal: ${0} - Calaamad: ${1} = Farqi: ${2}`,
-'se2b0409cadbd0a9e': `Dooro qaybta isha`,
 'se2b49a41b39653fc': `Miisaanka qiimaha`,
 'se6c8329ea1c50858': `Dejinta astaamaha keliya`,
 'se7a532063ef7b740': `Toosan`,

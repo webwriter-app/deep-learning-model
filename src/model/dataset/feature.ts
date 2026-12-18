@@ -94,7 +94,7 @@ export abstract class FeatureTransformation {
     /**
      * Returns an html element that will be displayed. Can be a simple text or an image etc.
      */
-    public abstract renderPredictionDifference(pred: tf.Tensor, label: tf.Tensor, msg?: MsgFn): TemplateResult;
+    public abstract renderPredictionDifference(pred: tf.Tensor, label: tf.Tensor, msg?: MsgFn): Promise<TemplateResult>;
 
     /**
      * Returns a string representation of the original value for display in the feature engineering widget.

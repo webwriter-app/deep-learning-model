@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Den här filen kunde inte läsas. Försök igen eller välj en annan fil.`,
       's018f0f27bee12bb9': `Antal operationer:`,
 's02bee65dc3f21363': `Sammankoppling`,
 's06471a3c2aed9b4b': `Inmatningsfält`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Träningshastighet:`,
 's1703372e9470522b': `Lägg till formningslager`,
 's17ce2eafdc840624': `Förlustfördelning`,
+'s1aa67bb9543c2e97': `Dölj detta`,
 's1b7f4af051183fee': `Föredragen beräkningsmotor`,
 's1bb08bff53933452': `Modellversion`,
 's1c3cbd3cbaee4368': `Lägg till I/O-lager`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimension ${0}`,
 's3aba710c340e1059': `Inga funktionsdata tillgängliga`,
 's3c0b025716311430': `Maximalt antal lagerparametrar`,
-'s412b62989fc26d3a': `Visa urval`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Laddar...`,
 's4f5eeeb48a97ea9a': `Förlust`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Datasetets funktionskolumner:`,
 's66a5898632280fe2': `Förlustfunktion`,
 's6715c7a212ee37fe': `Data saknar rader.`,
-'s679b3c0fcb1bdadf': `Dölj widget`,
 's6b0e650acd025eff': `Base64-sträng`,
 's6c02f2ec8c3f52a4': `Noggrannhet`,
 's6c5b5757b7756775': `Mittvy`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Kärnstorlek`,
 'se13c154abb1c1cff': `Lägg till kombinationslager`,
 'se1c4d8107171ecb2': str`Prediktion: ${0} − etikett: ${1} = skillnad: ${2}`,
-'se2b0409cadbd0a9e': `Välj källelement`,
 'se2b49a41b39653fc': `Värdeskala`,
 'se6c8329ea1c50858': `Endast egenskapsinställningar`,
 'se7a532063ef7b740': `Linjär`,

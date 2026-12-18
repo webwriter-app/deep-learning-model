@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faili haikuweza kusomwa. Jaribu tena au uchague faili nyingine.`,
       's018f0f27bee12bb9': `Idadi ya shughuli:`,
 's02bee65dc3f21363': `Unganisha`,
 's06471a3c2aed9b4b': `Sehemu ya ingizo`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Kasi ya mafunzo:`,
 's1703372e9470522b': `Ongeza tabaka la kuunda umbo`,
 's17ce2eafdc840624': `Usambazaji wa upotevu`,
+'s1aa67bb9543c2e97': `Ficha hiki`,
 's1b7f4af051183fee': `Seva-tegemezi inayopendelewa`,
 's1bb08bff53933452': `Toleo la modeli`,
 's1c3cbd3cbaee4368': `Ongeza tabaka la I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Kipimo cha ${0}`,
 's3aba710c340e1059': `Hakuna data ya vipengele`,
 's3c0b025716311430': `Idadi ya juu ya vigezo vya tabaka`,
-'s412b62989fc26d3a': `Onyesha kilichochaguliwa`,
 's446eb2b422b286af': `Msukumo`,
 's49730f3d5751a433': `Inapakia...`,
 's4f5eeeb48a97ea9a': `Upotevu`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Safu za vipengele vya data:`,
 's66a5898632280fe2': `Chaguo la kukokotoa la upotevu`,
 's6715c7a212ee37fe': `Data haina safu.`,
-'s679b3c0fcb1bdadf': `Ficha wijeti`,
 's6b0e650acd025eff': `Mfuatano wa Base64`,
 's6c02f2ec8c3f52a4': `Usahihi`,
 's6c5b5757b7756775': `Weka mwonekano katikati`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Ukubwa wa kernel`,
 'se13c154abb1c1cff': `Ongeza tabaka changamano`,
 'se1c4d8107171ecb2': str`Utabiri: ${0} - Lebo: ${1} = Tofauti: ${2}`,
-'se2b0409cadbd0a9e': `Chagua kipengele chanzo`,
 'se2b49a41b39653fc': `Kiwango cha thamani`,
 'se6c8329ea1c50858': `Mipangilio ya vipengele tu`,
 'se7a532063ef7b740': `Laini`,

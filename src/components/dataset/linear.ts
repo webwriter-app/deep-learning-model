@@ -89,12 +89,10 @@ export default class LinearTransformation extends FeatureTransformation {
         return html`<number-output id=${id}></number-output>`
     }
 
-    public renderPredictionDifference(pred:TF.Tensor1D, label:TF.Tensor1D, msg: MsgFn = sourceMsg) {
-        return html`${until((async () => {
-            let predValue = await this.inverse(pred);
-            let labelValue = await this.inverse(label);
-            return html`${msg(str`Prediction: ${predValue} - Label: ${labelValue} = Delta: ${parseFloat(predValue) - parseFloat(labelValue)}`)}`;
-        })(), html`${msg("Visualizing Difference...")}`)}`;
+    public async renderPredictionDifference(pred:TF.Tensor1D, label:TF.Tensor1D, msg: MsgFn = sourceMsg) {
+        let predValue = await this.inverse(pred);
+        let labelValue = await this.inverse(label);
+        return html`${msg(str`Prediction: ${predValue} - Label: ${labelValue} = Delta: ${parseFloat(predValue) - parseFloat(labelValue)}`)}`;
     }
 
     public getSettingElement(changeCallback: (settings: FeatureSettings) => void, editMode: string, msg: MsgFn = sourceMsg): TemplateResult {

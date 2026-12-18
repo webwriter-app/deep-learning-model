@@ -73,19 +73,19 @@ export class ModelEditor extends LitElementWw {
         max-width: 200px;
         min-height: 20px;
         padding: 10px 15px;
-        border: 1px solid #000;
+        border: 1px solid var(--sl-color-neutral-800, CanvasText);
         border-radius: 4px;
-        background: #fff;
-        color: #000;
+        background: var(--sl-color-neutral-0, Canvas);
+        color: var(--sl-color-neutral-900, CanvasText);
     }
     ww-node[movable] {
         cursor: move;
     }
     ww-node[selected] {
-        background: #ddd;
+        background: var(--sl-color-neutral-200, #ddd);
     }
     ww-node.invalid {
-        background: #ff7;
+        background: var(--sl-color-warning-100, #ff7);
     }
     ww-node:focus-within {
         z-index: 100;
@@ -114,7 +114,7 @@ export class ModelEditor extends LitElementWw {
         width: 100px;
     }
     .invalid .content p span {
-        color: #f00;
+        color: var(--sl-color-danger-800, #990000);
     }
     .inputs, .outputs {
         position: absolute;
@@ -136,6 +136,7 @@ export class ModelEditor extends LitElementWw {
         padding: 5px 2px;
         border: 1px solid #000;
         background: #fff;
+        color: #000;
         cursor: crosshair;
         display: flex;
         align-items: center;
@@ -303,7 +304,8 @@ export class ModelEditor extends LitElementWw {
                 <div @pointerdown=${(event: Event) => event.stopPropagation()}>${layerFields(context, layer, info)}</div>
             </div>
             <div class="outputs">
-                ${info.outputs.map(port => html`<div class="port output" data-ww-port=${port.name} data-ww-link="wire" data-ww-side="right">${port.label}</div>`)}
+                ${info.outputs.map(port => html`<div class="port output" data-ww-port=${port.name} data-ww-link="wire"
+                    data-ww-side="right" aria-label="${name} · ${this.msg("Output")} ${port.label}">${port.label}</div>`)}
             </div>
         </ww-node>`;
     }

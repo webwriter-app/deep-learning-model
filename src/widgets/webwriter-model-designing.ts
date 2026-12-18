@@ -1,4 +1,5 @@
-import type { MsgFn } from "@lit/localize";
+import { checkFileSize } from "@webwriter/widget/messages/shared";
+import "@webwriter/lit/shoelace.css";
 import SlButton from "@shoelace-style/shoelace/dist/components/button/button.component.js";
 import SlButtonGroup from "@shoelace-style/shoelace/dist/components/button-group/button-group.component.js";
 import SlIcon from "@shoelace-style/shoelace/dist/components/icon/icon.component.js";
@@ -16,11 +17,10 @@ import { customElement, property, query, state } from "lit/decorators.js";
 import { localeOptions } from "../../localization/locale-options";
 import { hostStyles } from "../components/host.styles";
 import { ModelEditor } from "../components/model-editor";
-import { AiWidgetsReferenceSelect } from "../components/reference-element-select";
+import { WidgetReference } from "../components/widget-reference";
 import { analyze, exportLayers, featureSizes, importLayers, type FeatureSizes, type LayerState } from "../model/network";
 import { WebwriterFeatureEngineering } from "./webwriter-feature-engineering";
 
-type Labelled = { msg: MsgFn };
 
 /**
  * The model step of a deep learning lesson: students build a neural network from layers and wire them on a canvas.
@@ -154,36 +154,27 @@ export class WebwriterModelDesigning extends LitElementWw {
         "sl-tooltip": SlTooltip,
         "sl-input": SlInput,
         "sl-icon-button": SlIconButton,
-        "ref-select": AiWidgetsReferenceSelect
     }
 
-    static options = {
-        featureWidgetId: {type: "reference" as const, selector: "webwriter-feature-engineering", label: (widget: Labelled) => widget.msg("Feature source")},
-        editMode: {
-            type: "select" as const,
-            label: (widget: Labelled) => widget.msg("Edit permissions"),
-            options: [
-                {value: "edit", label: (widget: Labelled) => widget.msg("Edit everything")},
-                {value: "read", label: (widget: Labelled) => widget.msg("Read only")},
-                {value: "layer", label: (widget: Labelled) => widget.msg("Layer properties only")},
-                {value: "hidden", label: (widget: Labelled) => widget.msg("Hide widget")},
-            ],
-        },
-        maxModelParameters: {type: Number, min: 1, max: 1000000, step: 100, label: (widget: Labelled) => widget.msg("Max model parameters")},
-        maxLayerParameters: {type: Number, min: 1, max: 100000, step: 10, label: (widget: Labelled) => widget.msg("Max layer parameters")},
-    }
-
-    /** Delete removes the selected layer or connection. It has no button in the editor's drawer. */
-    static actions = {
-        deleteSelection: {label: (widget: Labelled) => widget.msg("Delete selected"), shortcut: ["Delete"], hidden: true},
-    }
-
-    static convertFrom = {
-        ".json": "importDesign",
-    }
-
-    static convertTo = {
-        "application/json": "exportDesign",
+    get options() {
+        return {
+            featureWidgetId: {type: "reference" as const, selector: "webwriter-feature-engineering", label: this.msg("Feature source")},
+            editMode: {
+                type: "select" as const,
+                label: this.msg("Edit permissions"),
+                options: [
+                    {value: "edit", label: this.msg("Edit everything")},
+                    {value: "read", label: this.msg("Read only")},
+                    {value: "layer", label: this.msg("Layer properties only")},
+                    {value: "hidden", label: this.msg("Hide this")},
+                ],
+            },
+            maxModelParameters: {type: "number" as const, min: 1, max: 1000000, step: 100, label: this.msg("Max model parameters")},
+            maxLayerParameters: {type: "number" as const, min: 1, max: 100000, step: 10, label: this.msg("Max layer parameters")},
+            importDesign: { type: "file" as const, accept: ".json", label: { _: "Import JSON", de: "JSON importieren" } },
+            exportDesign: { type: "button" as const, label: { _: "Export JSON", de: "JSON exportieren" } },
+            deleteSelection: { type: "button" as const, label: this.msg("Delete selected"), shortcut: ["Delete"], hidden: true},
+        }
     }
 
     readonly localize = localizer(this, localeOptions);
@@ -227,8 +218,12 @@ export class WebwriterModelDesigning extends LitElementWw {
     @state()
     private accessor hasSelection = false;
 
-    @query("#feature-select")
-    private accessor refSelect: AiWidgetsReferenceSelect;
+    private readonly features = new WidgetReference<WebwriterFeatureEngineering>(
+        this, () => this.featureWidgetId, "webwriter-feature-engineering", "change", () => {
+            const dataset = this.features.value?.getDataset().tensorDataset;
+            this.sizes = dataset ? featureSizes(dataset) : null;
+        },
+    );
 
     /**
      * Reference to the current model editor canvas
@@ -318,7 +313,8 @@ export class WebwriterModelDesigning extends LitElementWw {
     }
 
     /** Reads a JSON file with the layers of a design and returns the function that replaces the design. */
-    async importDesign(file: File) {
+    async importDesign([file]: File[]) {
+        await checkFileSize(this, file);
         let value: unknown;
         try { value = JSON.parse(await file.text()); }
         catch { throw new Error(this.msg("The file is not valid JSON.")); }
@@ -342,32 +338,6 @@ export class WebwriterModelDesigning extends LitElementWw {
      */
     getModel() {
         return exportLayers(this.layers, this.sizes, this.limits);
-    }
-
-    /**
-     * Called when the feature dataset source widget is changed.
-     * @param e Contains e.detail.id for the new widget providing the dataset
-     */
-    private _handleRefChange(e: CustomEvent) {
-        let that = this;
-        let featuresElem = that.refSelect.getRefElement() as WebwriterFeatureEngineering | null;
-        let datasetChangeListener = function () {
-            const tensorDataset = featuresElem?.getDataset().tensorDataset;
-            if (tensorDataset)
-                that.sizes = featureSizes(tensorDataset);
-        }
-
-        if (e.detail.lastRef != null)
-            e.detail.lastRef.removeEventListener("change", datasetChangeListener);
-
-        that.featureWidgetId = e.detail.id;
-        that.requestUpdate();
-        featuresElem = (that.refSelect.getRefElement() as WebwriterFeatureEngineering | null)
-        featuresElem?.addEventListener("change", datasetChangeListener);
-        if (featuresElem?.isReady && featuresElem.isReady()) {
-            datasetChangeListener()
-        }
-        this.syncDesign();
     }
 
     /**
@@ -434,9 +404,6 @@ export class WebwriterModelDesigning extends LitElementWw {
                 <sl-button variant="danger" @click=${() => this.currentCanvas.removeSelectedNode()}>${this.msg("Delete selected")}</sl-button>
             </div>
         </div>
-        <p style=${this.editMode != "hidden" ? "display:none" : ""}>${this.msg("Model Design Widget hidden from students.")}</p>
-        <div hidden>
-            <ref-select id="feature-select" elementType="webwriter-feature-engineering" elemId=${this.featureWidgetId} typeName="Features" @refchange=${this._handleRefChange} ownerId=${this.id}></ref-select>
-        </div>`
+        <p style=${this.editMode != "hidden" ? "display:none" : ""}>${this.msg("Model Design Widget hidden from students.")}</p>`
     }
 }

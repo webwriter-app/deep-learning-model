@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faylı oxumaq mümkün olmadı. Yenidən cəhd edin və ya başqa fayl seçin.`,
       's018f0f27bee12bb9': `Əməliyyatların sayı:`,
 's02bee65dc3f21363': `Birləşdirmə`,
 's06471a3c2aed9b4b': `Giriş sahəsi`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Təlim sürəti:`,
 's1703372e9470522b': `Formalaşdırma qatı əlavə et`,
 's17ce2eafdc840624': `İtki paylanması`,
+'s1aa67bb9543c2e97': `Bunu gizlət`,
 's1b7f4af051183fee': `Üstün tutulan hesablama mühiti`,
 's1bb08bff53933452': `Model versiyası`,
 's1c3cbd3cbaee4368': `Giriş/çıxış qatı əlavə et`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`${0}-cı ölçü`,
 's3aba710c340e1059': `Xüsusiyyət məlumatı yoxdur`,
 's3c0b025716311430': `Qat parametrlərinin maksimumu`,
-'s412b62989fc26d3a': `Seçimi göstər`,
 's446eb2b422b286af': `İmpuls`,
 's49730f3d5751a433': `Yüklənir...`,
 's4f5eeeb48a97ea9a': `İtki`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Verilənlər toplusunun sütunları:`,
 's66a5898632280fe2': `İtki funksiyası`,
 's6715c7a212ee37fe': `Verilərdə sətir yoxdur.`,
-'s679b3c0fcb1bdadf': `Vidceti gizlət`,
 's6b0e650acd025eff': `Base64 sətri`,
 's6c02f2ec8c3f52a4': `Dəqiqlik`,
 's6c5b5757b7756775': `Görünüşü mərkəzləşdir`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Nüvə ölçüsü`,
 'se13c154abb1c1cff': `Birləşdirici qat əlavə et`,
 'se1c4d8107171ecb2': str`${0} dəyəri - ${1} etiketi = ${2} fərq`,
-'se2b0409cadbd0a9e': `Mənbə elementini seç`,
 'se2b49a41b39653fc': `Dəyər şkalası`,
 'se6c8329ea1c50858': `Yalnız xüsusiyyət parametrləri`,
 'se7a532063ef7b740': `Xətti`,

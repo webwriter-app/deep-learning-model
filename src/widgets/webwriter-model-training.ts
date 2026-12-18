@@ -1,4 +1,6 @@
-import type { MsgFn } from "@lit/localize";
+import { render as renderValues } from "lit";
+import { plotValues } from "../components/plot-values";
+import "@webwriter/lit/shoelace.css";
 import SlButton from "@shoelace-style/shoelace/dist/components/button/button.component.js";
 import SlButtonGroup from "@shoelace-style/shoelace/dist/components/button-group/button-group.component.js";
 import SlCheckbox from "@shoelace-style/shoelace/dist/components/checkbox/checkbox.component.js";
@@ -16,7 +18,7 @@ import { customElement, property, query } from "lit/decorators.js";
 import { localeOptions } from "../../localization/locale-options";
 import styles from "../components/model-training.styles";
 import { TrainingChart } from "../components/training-chart";
-import { AiWidgetsReferenceSelect } from "../components/reference-element-select";
+import { sourceWidget } from "../components/widget-reference";
 import { WebwriterFeatureEngineering } from "./webwriter-feature-engineering";
 import { WebwriterModelDesigning } from "./webwriter-model-designing";
 
@@ -28,7 +30,6 @@ import { checkpointText, historyTable, hexToUint8, lastValue, pickCheckpoint, ui
 import { tableElement } from "../components/table-element";
 import { tableToCsv, type Table } from "../model/dataset/table";
 
-type Labelled = { msg: MsgFn };
 
 const tf = await getTF();
 /**
@@ -65,47 +66,35 @@ export class WebwriterModelTraining extends LitElementWw {
         "sl-icon-button": SlIconButton,
         "sl-checkbox": SlCheckbox,
         "sl-tooltip": SlTooltip,
-        "ref-select": AiWidgetsReferenceSelect
     }
 
-    static options = {
-        featureWidgetId: {type: "reference" as const, selector: "webwriter-feature-engineering", label: (widget: Labelled) => widget.msg("Feature source")},
-        modelWidgetId: {type: "reference" as const, selector: "webwriter-model-designing", label: (widget: Labelled) => widget.msg("Design source")},
-        editMode: {
-            type: "select" as const,
-            label: (widget: Labelled) => widget.msg("Edit permissions"),
-            options: [
-                {value: "edit", label: (widget: Labelled) => widget.msg("Edit everything")},
-                {value: "hidden", label: (widget: Labelled) => widget.msg("Hide widget")},
-            ],
-        },
-        currentBackend: {
-            type: "select" as const,
-            label: (widget: Labelled) => widget.msg("Preferred backend"),
-            options: [
-                {value: "cpu", label: (widget: Labelled) => widget.msg("CPU")},
-                {value: "webgl", label: (widget: Labelled) => widget.msg("WebGL (GPU)")},
-            ],
-        },
-        cache: {type: Boolean, label: (widget: Labelled) => widget.msg("Cache training samples")},
+    get options() {
+        return {
+            featureWidgetId: {type: "reference" as const, selector: "webwriter-feature-engineering", label: this.msg("Feature source")},
+            modelWidgetId: {type: "reference" as const, selector: "webwriter-model-designing", label: this.msg("Design source")},
+            editMode: {
+                type: "select" as const,
+                label: this.msg("Edit permissions"),
+                options: [
+                    {value: "edit", label: this.msg("Edit everything")},
+                    {value: "hidden", label: this.msg("Hide this")},
+                ],
+            },
+            currentBackend: {
+                type: "select" as const,
+                label: this.msg("Preferred backend"),
+                options: [
+                    {value: "cpu", label: this.msg("CPU")},
+                    {value: "webgl", label: this.msg("WebGL (GPU)")},
+                ],
+            },
+            cache: {type: "checkbox" as const, label: this.msg("Cache training samples")},
+            exportHistory: { type: "button" as const, label: { _: "Export CSV", de: "CSV exportieren" } },
+            exportModel: { type: "button" as const, label: { _: "Export JSON", de: "JSON exportieren" } },
+        }
     }
 
-    static signals = {
-        /**
-         * The metrics per epoch, one row each: columns "epoch", "Training Loss", "Validation Loss" and the other
-         * metrics. Empty before the first epoch and after a reset; not stored, so it covers training since the widget loaded.
-         */
-        history: {shape: "table", label: "Training history"},
-        /** The validation loss of the latest epoch, or null before the first one. */
-        loss: {shape: "number", label: "Validation loss"},
-    }
-
-    static convertTo = {
-        table: "toTable",
-        "text/csv": "exportHistory",
-        "application/json": "exportModel",
-    }
-
+    static conversions = { table: { to: "toTable" } };
     readonly localize = localizer(this, localeOptions);
     public readonly msg = this.localize.msg;
 
@@ -145,11 +134,14 @@ export class WebwriterModelTraining extends LitElementWw {
     @property({ type: String, attribute: true, reflect: true, useDefault: true })
     accessor editMode: "edit"|"hidden" = "edit";
 
-    @query('#feature-select')
-    private accessor featureSelect: AiWidgetsReferenceSelect;
+    private get features() {
+        return sourceWidget<WebwriterFeatureEngineering>(this, this.featureWidgetId, "webwriter-feature-engineering");
+    }
 
-    @query('#design-select')
-    private accessor modelSelect: AiWidgetsReferenceSelect;
+    private get design() {
+        return sourceWidget<WebwriterModelDesigning>(this, this.modelWidgetId, "webwriter-model-designing");
+    }
+
 
     @query('#start-training')
     private accessor startTrainingBtn: SlButton;
@@ -196,11 +188,15 @@ export class WebwriterModelTraining extends LitElementWw {
 
     #history = signal<Table>({columns: ["epoch"], rows: []});
 
-    /** Published for other widgets: the metrics per epoch and the latest validation loss. */
     readonly signals = {
-        history: computed(() => this.#history.get()),
-        loss: computed(() => lastValue(this.#history.get(), "Validation Loss")),
-    };
+        /**
+         * The metrics per epoch, one row each: columns "epoch", "Training Loss", "Validation Loss" and the other
+         * metrics. Empty before the first epoch and after a reset; not stored, so it covers training since the widget loaded.
+         */
+        history: {signal: computed(() => this.#history.get()), shape: "table", label: "Training history"},
+        /** The validation loss of the latest epoch, or null before the first one. */
+        loss: {signal: computed(() => lastValue(this.#history.get(), "Validation Loss")), shape: "number", label: "Validation loss"},
+    }
 
     private memoryTimer?: ReturnType<typeof setInterval>;
 
@@ -212,6 +208,8 @@ export class WebwriterModelTraining extends LitElementWw {
     connectedCallback() {
         super.connectedCallback();
         this.notifyModelVersions();
+        this.ownerDocument.addEventListener("ww-themechange", this.updateGraph);
+        if (this.hasUpdated) this.createChart();
         this.memoryTimer = setInterval(() => {
             try {
                 this.memory.innerText = (tf.memory().numBytes / 1024 / 1024).toFixed(2);
@@ -220,18 +218,25 @@ export class WebwriterModelTraining extends LitElementWw {
     }
 
     protected firstUpdated() {
-        this.chart = new TrainingChart(this.shadowRoot!.getElementById("chart") as HTMLCanvasElement);
+        this.createChart();
+    }
+
+    private createChart() {
+        if (this.chart || !this.isConnected) return;
+        this.chart = new TrainingChart(this.shadowRoot!.getElementById("chart") as HTMLCanvasElement, this.msg("Training Metrics"));
+        this.updateGraph();
     }
 
     /** This is called when the widget is removed from the UI (i.e. deleted by the user or reload) */
     async disconnectedCallback(): Promise<void> {
         super.disconnectedCallback();
+        this.ownerDocument.removeEventListener("ww-themechange", this.updateGraph);
         this.chart?.destroy();
         this.chart = undefined;
         clearInterval(this.memoryTimer);
         this.memoryTimer = undefined;
-        tf.backend().dispose();
-        tf.dispose();
+        // The TensorFlow backend is shared by the other lessons on the page.
+        if (this.currentTraining && this.isTraining) this.currentTraining.stopTraining = true;
     }
 
     get modelVersions(): Record<string, string> {
@@ -251,7 +256,7 @@ export class WebwriterModelTraining extends LitElementWw {
     toTable() {
         const {columns, rows} = this.#history.get();
         if (rows.length === 0) return null;
-        return tableElement({columns, rows});
+        return tableElement(this.ownerDocument, {columns, rows});
     }
 
     /** The history as CSV, or null before the first epoch. */
@@ -291,9 +296,13 @@ export class WebwriterModelTraining extends LitElementWw {
      */
     async buildModel() {
         this.hideError();
-        let design = this.modelSelect.getRefElement() as WebwriterModelDesigning;
+        const design = this.design;
+        if (!design) {
+            this.showError("No model design available.");
+            return null;
+        }
 
-        let featureWidget = this.featureSelect.getRefElement() as WebwriterFeatureEngineering;
+        const featureWidget = this.features;
         let dataset = featureWidget?.getDataset()?.tensorDataset;
         if (dataset == null) {
             this.showError("The feature data is not ready yet. Please wait a moment and try again.")
@@ -441,10 +450,11 @@ export class WebwriterModelTraining extends LitElementWw {
         this.startTrainingBtn.innerText = this.msg("Stop Training");
 
         if (!this.isTraining) {
+            const dataset = this.features?.getDataset().tensorDataset;
+            const model = this.design?.getModel();
+            if (!dataset || !model || !this.isConnected) return;
             this.isTraining = true;
             this.resetTrainingBtn.disabled = true;
-            let dataset = (this.featureSelect.getRefElement() as WebwriterFeatureEngineering).getDataset().tensorDataset!;
-            let model = (this.modelSelect.getRefElement() as WebwriterModelDesigning).getModel();
 
             let inputNames: Set<string> = new Set();
             for (let input_node of model.filter(l => l.type == "input"))
@@ -545,12 +555,17 @@ export class WebwriterModelTraining extends LitElementWw {
         this.momentum.style.display = this.optimizer.value == "momentum" ? "" : "none";
     }
 
-    private updateGraph() {
+    private updateGraph = () => {
         if (this.chart == null) return;
         let metrics = (this.shadowRoot!.getElementById("metrics") as SlSelect).value as string[]
         let series = Object.entries(this.losses).filter(([k]) => metrics.indexOf(k.replace("Training_","").replace("Validation_", "")) != -1);
         let best = this.insights.min_val_loss < 100 ? { index: this.insights.min_val_loss_index, value: this.insights.min_val_loss } : undefined;
-        this.chart.update(series, best);
+        const title = this.msg("Training Metrics");
+        this.chart.update(title, series, best);
+        const {columns, rows} = historyTable(Object.fromEntries(series));
+        columns[0] = this.msg("Epochs");
+        if (best && rows[best.index]) rows[best.index][0] = `${best.index + 1} ★`;
+        renderValues(plotValues(title, columns, rows), this.shadowRoot!.querySelector<HTMLElement>("#metric-values")!);
     }
 
     public render(): TemplateResult {
@@ -575,7 +590,8 @@ export class WebwriterModelTraining extends LitElementWw {
             <p id="error" role="alert" style="display:none"></p>
             <div id="training-metrics" style="display:none">
                 <div id="chart-box" part="chart"><canvas id="chart" role="img" aria-label=${this.msg("Training Metrics")}></canvas></div>
-                <sl-select id="metrics" value="Loss Accuracy" multiple clearable @sl-change=${this.updateGraph}>
+                <div id="metric-values"></div>
+                <sl-select id="metrics" aria-label=${this.msg("Training Metrics")} value="Loss Accuracy" multiple clearable @sl-change=${this.updateGraph}>
                     <sl-option value="Loss">${this.msg("Loss")}</sl-option>
                     <sl-option value="Accuracy">${this.msg("Accuracy")}</sl-option>
                     <sl-option value="R2_Score">${this.msg("R2 Score")}</sl-option>
@@ -585,10 +601,6 @@ export class WebwriterModelTraining extends LitElementWw {
                 <p style="margin:0px">${this.msg("Training Speed:")} <span id="speed">0</span>s/epoch&nbsp;&nbsp;&nbsp;&nbsp;${this.msg("Used Tensor Memory:")} <span id="memory"></span>MB</p>
             </div>
         </div>
-        <p style=${this.editMode != "hidden" ? "display:none" : ""}>${this.msg("Model Training Widget hidden from students.")}</p>
-            <div hidden>
-            <ref-select id="feature-select" typeName="Features" elemId=${this.featureWidgetId} elementType="webwriter-feature-engineering" @refchange=${(e: CustomEvent) => this.featureWidgetId = e.detail.id} ownerId=${this.id}></ref-select>
-            <ref-select id="design-select" typeName="Design" elemId=${this.modelWidgetId} elementType="webwriter-model-designing" @refchange=${(e: CustomEvent) => this.modelWidgetId = e.detail.id} ownerId=${this.id}></ref-select>
-        </div>`
+        <p style=${this.editMode != "hidden" ? "display:none" : ""}>${this.msg("Model Training Widget hidden from students.")}</p>`
     }
 }

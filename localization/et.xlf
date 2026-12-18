@@ -579,6 +579,14 @@
         <source>Model Source</source>
         <target>Mudeli allikas</target>
       </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Peida see</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Seda faili ei õnnestunud lugeda. Palun proovi uuesti või vali teine fail.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

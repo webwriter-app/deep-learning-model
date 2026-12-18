@@ -5,7 +5,12 @@ export type Sample = Record<string, string>;
 export type Table = { columns: string[]; rows: (string | number | null)[][] };
 
 /** Why a table cannot become a dataset. */
-export type TableProblem = "no-columns" | "duplicate-columns" | "no-rows" | "ragged";
+export type TableProblem = "no-columns" | "duplicate-columns" | "no-rows" | "ragged" | "too-large";
+
+/** Bound the rectangular table before filling missing cells or decoding a column store. */
+export function fitsTable(rows: number, columns: number): boolean {
+    return rows >= 0 && columns >= 0 && rows <= 100_000 && columns <= 1024 && rows * columns <= 1_000_000;
+}
 
 /** The column names of the samples in the order in which they first appear. */
 export function columnsOf(samples: Sample[]): string[] {
@@ -16,6 +21,7 @@ export function columnsOf(samples: Sample[]): string[] {
 
 /** Turns a header and rows of cells into samples. Short rows are filled up with empty values. */
 export function toSamples(header: unknown[], cells: unknown[][]): { samples: Sample[]; fields: string[] } | TableProblem {
+    if (!fitsTable(cells.length, header.length)) return "too-large";
     const fields = header.map(cell => String(cell ?? "").trim());
     if (fields.length === 0 || fields.every(field => field === "")) return "no-columns";
     if (fields.some(field => field === "") || new Set(fields).size !== fields.length) return "duplicate-columns";
@@ -29,6 +35,7 @@ export function toSamples(header: unknown[], cells: unknown[][]): { samples: Sam
 export function samplesFromJson(value: unknown): { samples: Sample[]; fields: string[] } | TableProblem {
     if (!Array.isArray(value) || !value.every(row => row !== null && typeof row === "object" && !Array.isArray(row))) return "no-columns";
     const fields = columnsOf(value as Sample[]);
+    if (!fitsTable(value.length, fields.length)) return "too-large";
     return toSamples(fields, value.map(row => fields.map(field => (row as Record<string, unknown>)[field])));
 }
 
