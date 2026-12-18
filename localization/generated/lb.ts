@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `D’Datei konnt net gelies ginn. Probéier nach eng Kéier oder wiel eng aner Datei.`,
       's018f0f27bee12bb9': `Zuel vun den Operatiounen:`,
 's02bee65dc3f21363': `Zesummesetzen`,
 's06471a3c2aed9b4b': `Inputfeld`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Trainingsgeschwindegkeet:`,
 's1703372e9470522b': `Formschicht derbäisetzen`,
 's17ce2eafdc840624': `Verloschtverdeelung`,
+'s1aa67bb9543c2e97': `Dëst verstoppen`,
 's1b7f4af051183fee': `Bevirzugt Rechenëmfeld`,
 's1bb08bff53933452': `Modellversioun`,
 's1c3cbd3cbaee4368': `Input-/Outputschicht derbäisetzen`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`${0}. Dimensioun`,
 's3aba710c340e1059': `Keng Feature-Donnéeë verfügbar`,
 's3c0b025716311430': `Maximal Schichtparameter`,
-'s412b62989fc26d3a': `Auswiel weisen`,
 's446eb2b422b286af': `Impuls`,
 's49730f3d5751a433': `Gëtt gelueden...`,
 's4f5eeeb48a97ea9a': `Verloscht`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Spalten am Datesaz:`,
 's66a5898632280fe2': `Verloschtfunktioun`,
 's6715c7a212ee37fe': `Donnéeën hunn keng Reien.`,
-'s679b3c0fcb1bdadf': `Widget verstoppen`,
 's6b0e650acd025eff': `Base64-String`,
 's6c02f2ec8c3f52a4': `Genauegkeet`,
 's6c5b5757b7756775': `Vue zentréieren`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Kernelgréisst`,
 'se13c154abb1c1cff': `Kombinatiounsschicht derbäisetzen`,
 'se1c4d8107171ecb2': str`Wäert ${0} - Label ${1} = Ënnerscheed ${2}`,
-'se2b0409cadbd0a9e': `Quellelement auswielen`,
 'se2b49a41b39653fc': `Wäertskala`,
 'se6c8329ea1c50858': `Nëmmen Feature-Astellungen`,
 'se7a532063ef7b740': `Linear`,

@@ -15,7 +15,7 @@ export class TrainingChart {
     private chart: Chart<"line">;
     private canvas: HTMLCanvasElement;
 
-    constructor(canvas: HTMLCanvasElement) {
+    constructor(canvas: HTMLCanvasElement, title: string) {
         this.canvas = canvas;
         this.chart = new Chart(canvas, {
             type: "line",
@@ -27,7 +27,7 @@ export class TrainingChart {
                 elements: { point: { radius: 0 }, line: { tension: 0.3, borderWidth: 2 } },
                 plugins: {
                     legend: { display: false },
-                    title: { display: true, text: "Training Metrics", align: "start" },
+                    title: { display: true, text: title, align: "start" },
                 },
                 scales: {
                     x: { ticks: { maxRotation: 90, autoSkip: true } },
@@ -38,16 +38,18 @@ export class TrainingChart {
     }
 
     /** Shows the given series per epoch and marks the best point, if there is one. */
-    update(series: [string, number[]][], best?: { index: number, value: number }) {
+    update(title: string, series: [string, number[]][], best?: { index: number, value: number }) {
+        this.chart.options.color = getComputedStyle(this.canvas).color;
+        if (this.chart.options.plugins?.title) this.chart.options.plugins.title.text = title;
         const colors = seriesColors(this.canvas);
         let datasets: any[] = series.map(([label, data], i) => ({ label, data, borderColor: colors[i % colors.length], backgroundColor: colors[i % colors.length] }));
         let longest = series.reduce((n, [, values]) => Math.max(n, values.length), 0);
         if (best != null && series.length > 0) {
             let data = new Array(longest).fill(null);
             data[best.index] = best.value;
-            datasets.push({ label: "Best", data, borderColor: "#FF4560", backgroundColor: "#fff", pointRadius: 6, pointBorderWidth: 2, showLine: false });
+            datasets.push({ label: "★", data, borderColor: "#FF4560", backgroundColor: "#fff", pointRadius: 6, pointBorderWidth: 2, showLine: false });
         }
-        this.chart.data.labels = Array.from({ length: longest }, (_, i) => i);
+        this.chart.data.labels = Array.from({ length: longest }, (_, i) => i + 1);
         this.chart.data.datasets = datasets;
         this.chart.update();
     }

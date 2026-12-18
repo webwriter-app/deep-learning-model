@@ -1,81 +1,36 @@
-import { css, html } from 'lit';
-import { query } from 'lit/decorators.js';
-import ImageTransformation from '../dataset/image';
-import { OutputElement } from './inference-interfaces';
-
+import { widgetMsg } from "@webwriter/lit/localize";
+import { css, html } from "lit";
+import { query } from "lit/decorators.js";
 import type * as TF from "@tensorflow/tfjs";
-import getTF from "../../model/tflib";
-const tf = await getTF();
+import { imagePixels } from "../dataset/image-pixels";
+import { OutputElement } from "./inference-interfaces";
 
 export class TensorImage extends OutputElement {
-    static scopedElements = {}
+  private readonly msg = widgetMsg(this);
+  @query("canvas") accessor image: HTMLCanvasElement;
 
   static styles = css`
-    :host {
-      position: relative;
-      display: inline-block;
-      touch-action: none;
-    }
+    :host { display: block; min-width: 0; max-width: 100%; }
     canvas {
+      box-sizing: border-box;
+      max-width: 100%;
+      height: auto;
       background: white;
-      border: 1px solid #ccc;
-      touch-action: none;
-      image-rendering: pixelated; /* Makes low-res canvas look better */
-      min-width: 200px;
-      min-height: 200px;
-    }
-    sl-button {
-      position: absolute;
-      top: 0px;
-      left: 0px;
+      border: 1px solid var(--sl-color-neutral-500);
+      image-rendering: pixelated;
     }
   `;
 
-  @query("#img")
-  accessor image: HTMLCanvasElement;
-
-  public async setTensor(tensor: TF.Tensor3D, transform: ImageTransformation) {
-      tf.tidy(() => {
-        tensor = tensor.squeeze();
-        const [height, width, channels] = tensor.shape;
-
-        const data = tensor.dataSync();
-        const imageDataArray = new Uint8ClampedArray(width * height * 4);
-        for (let i = 0; i < width * height; i++) {
-            if (channels == 4) {
-              imageDataArray[i * 4 + 0] = (data[i * channels + 0] || 0) * 255; // R
-              imageDataArray[i * 4 + 1] = (data[i * channels + 1] || 0) * 255; // G
-              imageDataArray[i * 4 + 2] = (data[i * channels + 2] || 0) * 255 // B
-              imageDataArray[i * 4 + 3] = (data[i * channels + 3] || 0) * 255 // A
-            } else if (channels == 3) {
-              imageDataArray[i * 4 + 0] = (data[i * channels + 0] || 0) * 255; // R
-              imageDataArray[i * 4 + 1] = (data[i * channels + 1] || 0) * 255; // G
-              imageDataArray[i * 4 + 2] = (data[i * channels + 2] || 0) * 255 // B
-              imageDataArray[i * 4 + 3] = 255 // A
-            } else if (channels == 2) {
-              imageDataArray[i * 4 + 0] = (data[i * channels + 0] || 0) * 255; // R
-              imageDataArray[i * 4 + 1] = (data[i * channels + 1] || 0) * 255; // G
-              imageDataArray[i * 4 + 2] = 0 // B
-              imageDataArray[i * 4 + 3] = 255 // A
-            } else if (channels == 1 || channels == null) {
-              let gray = (data[i] || 0) * 255;
-              imageDataArray[i * 4 + 0] = gray; // R
-              imageDataArray[i * 4 + 1] = gray; // G
-              imageDataArray[i * 4 + 2] = gray; // B
-              imageDataArray[i * 4 + 3] = 255; // A
-            }
-        }
-
-        const canvas = this.image;
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d')!;
-        const imageData = new ImageData(imageDataArray, width, height);
-        ctx.putImageData(imageData, 0, 0);
-      })
+  async setTensor(tensor: TF.Tensor) {
+    const pixels = imagePixels(tensor);
+    const canvas = this.image;
+    canvas.width = pixels.width;
+    canvas.height = pixels.height;
+    canvas.style.width = `${200 * pixels.width / Math.max(pixels.width, pixels.height)}px`;
+    canvas.getContext("2d")!.putImageData(pixels, 0, 0);
   }
 
   render() {
-    return html`<canvas id="img"></canvas>`;
+    return html`<canvas role="img" aria-label=${this.id.replace(/^out_/, "") || this.msg("Tensor")}></canvas>`;
   }
 }

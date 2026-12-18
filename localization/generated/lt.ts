@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Šio failo nepavyko perskaityti. Prašome pabandyti dar kartą arba pasirinkti kitą failą.`,
       's018f0f27bee12bb9': `Operacijų skaičius:`,
 's02bee65dc3f21363': `Sujungimas`,
 's06471a3c2aed9b4b': `Įvesties laukas`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Treniruočių greitis:`,
 's1703372e9470522b': `Pridėti formavimo sluoksnį`,
 's17ce2eafdc840624': `Nuostolių paskirstymas`,
+'s1aa67bb9543c2e97': `Slėpti`,
 's1b7f4af051183fee': `Pageidaujama skaičiavimo posistemė`,
 's1bb08bff53933452': `Modelio versija`,
 's1c3cbd3cbaee4368': `Pridėti įvesties/išvesties sluoksnį`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`${0}-asis matmuo`,
 's3aba710c340e1059': `Nėra duomenų apie funkcijas`,
 's3c0b025716311430': `Didžiausias sluoksnio parametrų skaičius`,
-'s412b62989fc26d3a': `Rodyti pasirinkimą`,
 's446eb2b422b286af': `Impulsas`,
 's49730f3d5751a433': `Įkeliama...`,
 's4f5eeeb48a97ea9a': `Nuostolis`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Duomenų rinkinio stulpelių savybės:`,
 's66a5898632280fe2': `Nuostolių funkcija`,
 's6715c7a212ee37fe': `Duomenys neturi eilučių.`,
-'s679b3c0fcb1bdadf': `Slėpti valdiklį`,
 's6b0e650acd025eff': `Base64 eilutė`,
 's6c02f2ec8c3f52a4': `Tikslumas`,
 's6c5b5757b7756775': `Centrinis vaizdas`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Branduolio dydis`,
 'se13c154abb1c1cff': `Pridėti kombinuotą sluoksnį`,
 'se1c4d8107171ecb2': str`Prognozė: ${0} − žyma: ${1} = skirtumas: ${2}`,
-'se2b0409cadbd0a9e': `Pasirinkite šaltinio elementą`,
 'se2b49a41b39653fc': `Vertės skalė`,
 'se6c8329ea1c50858': `Tik požymių nuostatos`,
 'se7a532063ef7b740': `Linijinis`,

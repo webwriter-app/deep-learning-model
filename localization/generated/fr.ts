@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ce fichier n'a pas pu être lu. Veuillez réessayer ou choisir un autre fichier.`,
       's018f0f27bee12bb9': `Nombre d'opérations :`,
 's02bee65dc3f21363': `Concaténation`,
 's06471a3c2aed9b4b': `Champ de saisie`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Vitesse d'entraînement :`,
 's1703372e9470522b': `Ajouter un calque de mise en forme`,
 's17ce2eafdc840624': `Répartition des pertes`,
+'s1aa67bb9543c2e97': `Masquer`,
 's1b7f4af051183fee': `Moteur de calcul préféré`,
 's1bb08bff53933452': `Version du modèle`,
 's1c3cbd3cbaee4368': `Ajouter une couche E/S`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimension ${0}`,
 's3aba710c340e1059': `Aucune donnée disponible`,
 's3c0b025716311430': `Nombre maximal de paramètres par couche`,
-'s412b62989fc26d3a': `Afficher la sélection`,
 's446eb2b422b286af': `Élan`,
 's49730f3d5751a433': `Chargement...`,
 's4f5eeeb48a97ea9a': `Perte`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Colonnes des caractéristiques de l'ensemble de données :`,
 's66a5898632280fe2': `Fonction de perte`,
 's6715c7a212ee37fe': `Les données ne contiennent aucune ligne.`,
-'s679b3c0fcb1bdadf': `Masquer le widget`,
 's6b0e650acd025eff': `Chaîne Base64`,
 's6c02f2ec8c3f52a4': `Précision`,
 's6c5b5757b7756775': `Vue centrale`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Taille du noyau`,
 'se13c154abb1c1cff': `Ajouter une couche combinatoire`,
 'se1c4d8107171ecb2': str`Prédiction : ${0} − valeur cible : ${1} = écart : ${2}`,
-'se2b0409cadbd0a9e': `Sélectionner l'élément source`,
 'se2b49a41b39653fc': `Échelle de valeurs`,
 'se6c8329ea1c50858': `Paramètres des caractéristiques uniquement`,
 'se7a532063ef7b740': `Linéaire`,

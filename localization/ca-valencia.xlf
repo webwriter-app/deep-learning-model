@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>Mètriques d’entrenament</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Amaga això</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>No s’ha pogut llegir el fitxer. Torna-ho a provar o tria un altre fitxer.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

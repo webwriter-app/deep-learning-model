@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Seda faili ei õnnestunud lugeda. Palun proovi uuesti või vali teine fail.`,
       's018f0f27bee12bb9': `Operatsioonide arv:`,
 's02bee65dc3f21363': `Ahel`,
 's06471a3c2aed9b4b': `Sisestusväli`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Treeningu kiirus:`,
 's1703372e9470522b': `Lisa kujunduskiht`,
 's17ce2eafdc840624': `Kahjude jaotamine`,
+'s1aa67bb9543c2e97': `Peida see`,
 's1b7f4af051183fee': `Eelistatud arvutuskeskkond`,
 's1bb08bff53933452': `Mudeliversioon`,
 's1c3cbd3cbaee4368': `Lisa I/O kiht`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Mõõde ${0}`,
 's3aba710c340e1059': `Andmed puuduvad`,
 's3c0b025716311430': `Kihi parameetrite suurim arv`,
-'s412b62989fc26d3a': `Näita valikut`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Laadimine...`,
 's4f5eeeb48a97ea9a': `Kaotus`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Andmekogu omaduste veerud:`,
 's66a5898632280fe2': `Kaotusfunktsioon`,
 's6715c7a212ee37fe': `Andmetel pole ridu.`,
-'s679b3c0fcb1bdadf': `Peida vidin`,
 's6b0e650acd025eff': `Base64-string`,
 's6c02f2ec8c3f52a4': `Täpsus`,
 's6c5b5757b7756775': `Keskvaade`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Tuuma suurus`,
 'se13c154abb1c1cff': `Lisa kombinatsioonikiht`,
 'se1c4d8107171ecb2': str`Prognoos: ${0} − silt: ${1} = erinevus: ${2}`,
-'se2b0409cadbd0a9e': `Vali allikaselement`,
 'se2b49a41b39653fc': `Väärtuste skaala`,
 'se6c8329ea1c50858': `Ainult tunnuste seaded`,
 'se7a532063ef7b740': `Lineaarne`,

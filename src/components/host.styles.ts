@@ -15,6 +15,12 @@ export const hostStyles = css`
     font-family: var(--ww-font-family, inherit);
     --sl-input-label-color: var(--ww-text-color, var(--sl-color-neutral-700));
   }
+  /* Leave room for the caret after inline controls in editable WebKit documents. */
+  @media screen {
+    :host(:read-write) {
+      padding-inline-end: 1ch;
+    }
+  }
   :focus-visible {
     outline: 2px solid var(--ww-theme-accent-1, var(--sl-color-primary-600, #0284c7));
     outline-offset: 2px;

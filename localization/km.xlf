@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>ម៉ែត្រការបណ្តុះបណ្តាល</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>លាក់វា</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>មិនអាចអានឯកសារនេះបានទេ។ សូមព្យាយាមម្តងទៀត ឬជ្រើសរើសឯកសារផ្សេង។</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ezin izan da fitxategia irakurri. Saiatu berriro edo aukeratu beste fitxategi bat.`,
       's018f0f27bee12bb9': `Eragiketa kopurua:`,
 's02bee65dc3f21363': `Kateatzea`,
 's06471a3c2aed9b4b': `Sarrerako eremua`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Entrenatzeko abiadura:`,
 's1703372e9470522b': `Gehitu forma aldatzeko geruza`,
 's17ce2eafdc840624': `Galeraren banaketa`,
+'s1aa67bb9543c2e97': `Ezkutatu hau`,
 's1b7f4af051183fee': `Hobetsitako kalkulu-motorra`,
 's1bb08bff53933452': `Ereduaren bertsioa`,
 's1c3cbd3cbaee4368': `Gehitu sarrerako edo irteerako geruza`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`${0}. dimentsioa`,
 's3aba710c340e1059': `Ez dago ezaugarrien daturik eskuragarri`,
 's3c0b025716311430': `Geruzaren gehieneko parametroak`,
-'s412b62989fc26d3a': `Erakutsi hautapena`,
 's446eb2b422b286af': `Momentua`,
 's49730f3d5751a433': `Kargatzen…`,
 's4f5eeeb48a97ea9a': `Galera`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Datu multzoko ezaugarrien zutabeak:`,
 's66a5898632280fe2': `Galera-funtzioa`,
 's6715c7a212ee37fe': `Datuek ez dute errenkadarik.`,
-'s679b3c0fcb1bdadf': `Ezkutatu widgeta`,
 's6b0e650acd025eff': `Base64 katea`,
 's6c02f2ec8c3f52a4': `Asmatze-tasa`,
 's6c5b5757b7756775': `Zentratu ikuspegia`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Nukleoaren tamaina`,
 'se13c154abb1c1cff': `Gehitu konbinazio-geruza`,
 'se1c4d8107171ecb2': str`Iragarpena: ${0} − etiketa: ${1} = diferentzia: ${2}`,
-'se2b0409cadbd0a9e': `Hautatu jatorrizko elementua`,
 'se2b49a41b39653fc': `Balioen eskala`,
 'se6c8329ea1c50858': `Ezaugarrien ezarpenak soilik`,
 'se7a532063ef7b740': `Lineala`,

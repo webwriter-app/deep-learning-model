@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>ਸਿਖਲਾਈ ਮਾਪਦੰਡ</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>ਇਹ ਲੁਕਾਓ</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>ਇਹ ਫ਼ਾਈਲ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਕੋਈ ਹੋਰ ਫ਼ਾਈਲ ਚੁਣੋ।</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

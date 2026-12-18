@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>လေ့ကျင့်မှု မက်ထရစ်များ</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>ဤအရာကို ဖျောက်ရန်</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>ဤဖိုင်ကို ဖတ်မရပါ။ ထပ်ကြိုးစားပါ သို့မဟုတ် အခြားဖိုင်ကို ရွေးပါ။</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

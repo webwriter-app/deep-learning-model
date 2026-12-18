@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `A fájl nem olvasható. Kérjük, próbálja meg újra, vagy válasszon egy másik fájlt.`,
       's018f0f27bee12bb9': `Műveletek száma:`,
 's02bee65dc3f21363': `Összekapcsolás`,
 's06471a3c2aed9b4b': `Beviteli mező`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Edzés sebessége:`,
 's1703372e9470522b': `Alakító réteg hozzáadása`,
 's17ce2eafdc840624': `Veszteség elosztása`,
+'s1aa67bb9543c2e97': `Elrejtés`,
 's1b7f4af051183fee': `Előnyben részesített számítási háttérrendszer`,
 's1bb08bff53933452': `Modell verzió`,
 's1c3cbd3cbaee4368': `I/O réteg hozzáadása`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`${0}. dimenzió`,
 's3aba710c340e1059': `Nincs elérhető funkcióadat`,
 's3c0b025716311430': `Rétegparaméterek maximális száma`,
-'s412b62989fc26d3a': `Kiválasztás megjelenítése`,
 's446eb2b422b286af': `Lendület`,
 's49730f3d5751a433': `Betöltés...`,
 's4f5eeeb48a97ea9a': `Veszteség`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Adatkészlet jellemző oszlopok:`,
 's66a5898632280fe2': `Veszteségfüggvény`,
 's6715c7a212ee37fe': `Az adatoknak nincsenek sorai.`,
-'s679b3c0fcb1bdadf': `Modul elrejtése`,
 's6b0e650acd025eff': `Base64 karakterlánc`,
 's6c02f2ec8c3f52a4': `Pontosság`,
 's6c5b5757b7756775': `Középső nézet`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Kernel méret`,
 'se13c154abb1c1cff': `Kombinációs réteg hozzáadása`,
 'se1c4d8107171ecb2': str`Előrejelzés: ${0} − címke: ${1} = eltérés: ${2}`,
-'se2b0409cadbd0a9e': `Forráselem kiválasztása`,
 'se2b49a41b39653fc': `Értékskála`,
 'se6c8329ea1c50858': `Csak a jellemzők beállításai`,
 'se7a532063ef7b740': `Lineáris`,

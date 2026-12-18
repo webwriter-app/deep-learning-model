@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Não foi possível ler este ficheiro. Por favor, tente novamente ou escolha um ficheiro diferente.`,
       's018f0f27bee12bb9': `Número de operações:`,
 's02bee65dc3f21363': `Concatenação`,
 's06471a3c2aed9b4b': `Campo de entrada`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Velocidade de treino:`,
 's1703372e9470522b': `Adicionar camada de modelagem`,
 's17ce2eafdc840624': `Distribuição de perdas`,
+'s1aa67bb9543c2e97': `Ocultar isto`,
 's1b7f4af051183fee': `Motor de cálculo preferido`,
 's1bb08bff53933452': `Versão do modelo`,
 's1c3cbd3cbaee4368': `Adicionar camada de E/S`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensão ${0}`,
 's3aba710c340e1059': `Não há dados disponíveis`,
 's3c0b025716311430': `Número máximo de parâmetros da camada`,
-'s412b62989fc26d3a': `Mostrar seleção`,
 's446eb2b422b286af': `Impulso`,
 's49730f3d5751a433': `A carregar...`,
 's4f5eeeb48a97ea9a': `Perda`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Colunas de características do conjunto de dados:`,
 's66a5898632280fe2': `Função de perda`,
 's6715c7a212ee37fe': `Os dados não têm linhas.`,
-'s679b3c0fcb1bdadf': `Ocultar widget`,
 's6b0e650acd025eff': `Cadeia Base64`,
 's6c02f2ec8c3f52a4': `Precisão`,
 's6c5b5757b7756775': `Vista central`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Tamanho do kernel`,
 'se13c154abb1c1cff': `Adicionar camada combinatória`,
 'se1c4d8107171ecb2': str`Previsão: ${0} − rótulo: ${1} = diferença: ${2}`,
-'se2b0409cadbd0a9e': `Selecionar elemento de origem`,
 'se2b49a41b39653fc': `Escala de valores`,
 'se6c8329ea1c50858': `Apenas definições das características`,
 'se7a532063ef7b740': `Linear`,

@@ -1,4 +1,4 @@
-import type { MsgFn } from "@lit/localize";
+import "@webwriter/lit/shoelace.css";
 import SlButton from "@shoelace-style/shoelace/dist/components/button/button.component.js";
 import SlButtonGroup from "@shoelace-style/shoelace/dist/components/button-group/button-group.component.js";
 import SlIcon from "@shoelace-style/shoelace/dist/components/icon/icon.component.js";
@@ -10,7 +10,6 @@ import { LitElementWw } from "@webwriter/lit";
 import { localizer } from "@webwriter/lit/localize";
 import { css, html, TemplateResult } from "lit";
 import { customElement, property, query } from "lit/decorators.js";
-import { until } from "lit/directives/until.js";
 import { localeOptions } from "../../localization/locale-options";
 import { ClassInput } from "../components/inference-fields/class-input";
 import { ClassTable } from "../components/inference-fields/class-output";
@@ -20,26 +19,12 @@ import { InputElement, OutputElement } from "../components/inference-fields/infe
 import { NumberInput } from "../components/inference-fields/number-input";
 import { NumberOutput } from "../components/inference-fields/number-output";
 import { hostStyles } from "../components/host.styles";
-import { AiWidgetsReferenceSelect } from "../components/reference-element-select";
+import { WidgetReference } from "../components/widget-reference";
 import { WebwriterFeatureEngineering } from "./webwriter-feature-engineering";
 import { WebwriterModelTraining } from "./webwriter-model-training";
 
 import type * as TF from "@tensorflow/tfjs";
 
-type Labelled = { msg: MsgFn };
-
-async function waitFor(condition: () => unknown, interval = 10) {
-    if (condition())
-        return;
-    return new Promise<void>((res) => {
-      let inter = setInterval(function() {
-        if (condition()) {
-          clearInterval(inter)
-          res();
-        }
-      }, interval)
-    });
-}
 
 /**
  * The try-out step of a deep learning lesson: students set their own inputs (draw an image, pick a class, move a
@@ -66,7 +51,6 @@ export class WebwriterModelPrediction extends LitElementWw {
         "sl-input":SlInput,
         "sl-icon": SlIcon,
         "sl-icon-button": SlIconButton,
-        "ref-select": AiWidgetsReferenceSelect,
         "drawing-canvas": DrawingCanvas,
         "class-table": ClassTable,
         "tensor-image": TensorImage,
@@ -134,9 +118,11 @@ export class WebwriterModelPrediction extends LitElementWw {
         }
     `]
 
-    static options = {
-        featureWidgetId: {type: "reference" as const, selector: "webwriter-feature-engineering", label: (widget: Labelled) => widget.msg("Feature source")},
-        modelWidgetId: {type: "reference" as const, selector: "webwriter-model-training", label: (widget: Labelled) => widget.msg("Model source")},
+    get options() {
+        return {
+            featureWidgetId: {type: "reference" as const, selector: "webwriter-feature-engineering", label: this.msg("Feature source")},
+            modelWidgetId: {type: "reference" as const, selector: "webwriter-model-training", label: this.msg("Model source")},
+        }
     }
 
     readonly localize = localizer(this, localeOptions);
@@ -159,11 +145,12 @@ export class WebwriterModelPrediction extends LitElementWw {
     @property({ type: String, attribute: true, reflect: true })
     private accessor selectedModelName: string;
 
-    @query("#feature-select")
-    private accessor featureSelect: AiWidgetsReferenceSelect;
-
-    @query("#model-select")
-    private accessor modelSelect: AiWidgetsReferenceSelect;
+    private readonly features = new WidgetReference<WebwriterFeatureEngineering>(
+        this, () => this.featureWidgetId, "webwriter-feature-engineering", "change", () => this.featuresChanged(),
+    );
+    private readonly training = new WidgetReference<WebwriterModelTraining>(
+        this, () => this.modelWidgetId, "webwriter-model-training", "finished", () => this.modelChanged(),
+    );
 
     @query("#epoch-select")
     private accessor modelName: SlSelect;
@@ -182,32 +169,57 @@ export class WebwriterModelPrediction extends LitElementWw {
     disconnectedCallback() {
         super.disconnectedCallback();
         clearInterval(this.predictionInterval);
+        this.revision++;
+        this.model?.dispose();
+        this.model = null;
+    }
+
+    /** A new dataset can arrive before the saved model's columns have been encoded again. */
+    private get predictionData() {
+        const model = this.model;
+        const tensorDataset = this.features.value?.getDataset().tensorDataset;
+        if (!model || !tensorDataset) return null;
+        const { featureMaps } = tensorDataset;
+        const fields = (names: string[], prefix: RegExp) => {
+            const result = [];
+            for (const id of names) {
+                const key = id.replace(prefix, "");
+                if (!Object.hasOwn(featureMaps, key) || !featureMaps[key]) return null;
+                result.push({ id, key, transform: featureMaps[key] });
+            }
+            return result;
+        };
+        const inputs = fields(model.inputNames, /^in_/);
+        const outputs = fields(model.outputNames, /^out_/);
+        if (!inputs || !outputs) return null;
+        const current = () => this.isConnected && this.model === model && this.features.value?.getDataset().tensorDataset === tensorDataset;
+        return { model, tensorDataset, inputs, outputs, current };
     }
 
     private fillWithRandomSample() {
-        if (!this.featureSelect || !this.featureSelect.getRefElement())
+        if (!this.features.value)
             return;
-        let {rawDataset} = (this.featureSelect.getRefElement() as WebwriterFeatureEngineering).getDataset()
+        let {rawDataset} = this.features.value?.getDataset() ?? {}
         if (!rawDataset)
             return;
-        this.fillWithSample(Math.floor(Math.random() * (rawDataset.validationEnd - rawDataset.length()) + rawDataset.validationEnd))
+        const count = rawDataset.length() - rawDataset.validationEnd;
+        if (count > 0) void this.fillWithSample(rawDataset.validationEnd + Math.floor(Math.random() * count));
     }
 
-    /**
-     * Sets the state of the input fields to the value of a sample.
-     * @param id The id of the sample in the dataset.
-     */
-    private async fillWithSample(id:number) {
-        if (this.model == null || !this.featureSelect || !this.featureSelect.getRefElement())
-            return;
-        let {tensorDataset} = (this.featureSelect.getRefElement() as WebwriterFeatureEngineering).getDataset()
-        if (!tensorDataset)
-            return;
-        let sample = await tensorDataset.getSample(id);
-        for (let input of this.model.inputNames) {
-            let inElem = this.shadowRoot!.getElementById(input) as InputElement;
-            let featureName = input.replace("in_","");
-            inElem.setTensor(sample[featureName], tensorDataset.featureMaps[featureName]);
+    /** Fields may be asynchronous. Keep the cloned sample alive only while they are reading it. */
+    private async fillWithSample(id: number) {
+        const data = this.predictionData;
+        if (!data) return;
+        const sample = await data.tensorDataset.getSample(id);
+        try {
+            for (const { id, key, transform } of data.inputs) {
+                if (!data.current() || !sample[key]) return;
+                const field = this.shadowRoot?.getElementById(id) as InputElement | null;
+                if (!field) return;
+                await field.setTensor(sample[key], transform);
+            }
+        } finally {
+            Object.values(sample).forEach(tensor => tensor.dispose());
         }
     }
 
@@ -223,133 +235,90 @@ export class WebwriterModelPrediction extends LitElementWw {
     }
 
     private async runPrediction() {
-        if (this.model == null || !this.featureSelect || !this.featureSelect.getRefElement())
-            return;
-
-        let {tensorDataset} = (this.featureSelect.getRefElement() as WebwriterFeatureEngineering).getDataset()
-        if (!tensorDataset)
-            return;
-        let inputs: TF.Tensor[] = [];
-        for (let input of this.model.inputNames) {
-            let inElem = this.shadowRoot!.getElementById(input) as InputElement;
-            let tensor = await inElem.getTensor(tensorDataset.featureMaps[input.replace("in_","")]);
-            inputs.push(tensor.reshape([1, ...tensor.shape]))
-            tensor.dispose();
-        }
-        let out = this.model.predict(inputs, {batchSize:1}) as TF.Tensor;
-        for (let i = 0; i < this.model.outputNames.length; i++) {
-            let output = this.model.outputNames[i];
-            let outElem = this.shadowRoot!.getElementById(output) as OutputElement;
-            await outElem.setTensor(out, tensorDataset.featureMaps[output.replace("out_","")]);
-        }
-        for (let input of inputs)
-            input.dispose();
-        out.dispose();
-    }
-
-    private modelRefChange(e:CustomEvent) {
-        this.modelWidgetId = e.detail.id;
-        this.model = null;
-
-        let that = this;
-        function modelUpdate() {
-            that.model = null;
-            that.requestUpdate();
-        }
-
-        if (e.detail.lastRef != null)
-            e.detail.lastRef.removeEventListener("finished", modelUpdate);
-        this.modelSelect.getRefElement()?.addEventListener("finished", modelUpdate);
-    }
-
-    private featureRefChange(e:CustomEvent) {
-        this.featureWidgetId = e.detail.id;
-
-        let that = this;
-        function featuresUpdate() {
-            that.requestUpdate();
-        }
-
-        if (e.detail.lastRef != null)
-            e.detail.lastRef.removeEventListener("change", featuresUpdate);
-        this.featureSelect.getRefElement()?.addEventListener("change", featuresUpdate);
-    }
-
-    private async selectedModelChange() {
-        let name = this.modelName.value as string;
-        this.selectedModelName = name;
+        const data = this.predictionData;
+        if (!data) return;
+        const inputs: TF.Tensor[] = [];
+        let outputs: TF.Tensor[] = [];
         try {
-            this.model?.dispose();
-        } catch(e) {}
-        this.model = await (this.modelSelect.getRefElement() as WebwriterModelTraining).getModel(name);
-        this.requestUpdate()
+            for (const { id, transform } of data.inputs) {
+                const field = this.shadowRoot?.getElementById(id) as InputElement | null;
+                if (!field) return;
+                const tensor = await field.getTensor(transform);
+                try {
+                    if (!data.current()) return;
+                    inputs.push(tensor.reshape([1, ...tensor.shape]));
+                } finally {
+                    tensor.dispose();
+                }
+            }
+            const result = data.model.predict(inputs, { batchSize: 1 });
+            outputs = Array.isArray(result) ? result : [result];
+            for (const [i, { id, transform }] of data.outputs.entries()) {
+                if (!data.current()) return;
+                const field = this.shadowRoot?.getElementById(id) as OutputElement | null;
+                if (field && outputs[i]) await field.setTensor(outputs[i], transform);
+            }
+        } finally {
+            inputs.forEach(tensor => tensor.dispose());
+            outputs.forEach(tensor => tensor.dispose());
+        }
     }
 
-    /**
-     * Renders the model select field allowing the user to change the model checkpoint that is used for inference.
-     */
-    private async getModelSelect() {
-        let that = this;
-        await waitFor(function() {return that.modelSelect != null && that.modelSelect.getRefElement != null && (that.modelSelect.getRefElement() as WebwriterModelTraining)?.getAvailableModels != null});
-        let models = (this.modelSelect.getRefElement() as WebwriterModelTraining).getAvailableModels();
-        if (this.model == null)
-            setTimeout(function() {
-                that.selectedModelChange();
-            })
+    private getModelSelect() {
+        const models = this.training.value?.getAvailableModels();
+        if (!models) return html`${this.msg("Loading models...")}`;
         return html`<sl-select label=${this.msg("Model version")} id="epoch-select" value=${this.selectedModelName} @sl-change=${this.selectedModelChange}>${models.map(model => html`<sl-option value=${model}>${model}</sl-option>`)}</sl-select>`;
     }
 
-    /** Renders the left input fields which the user can edit and which values are fed into the model periodically. */
-    private getFeatureInputs() {
-        if (this.model == null)
-            return html`<p>${this.msg("No Model avaiable.")}</p>`;
-        let {tensorDataset} = (this.featureSelect.getRefElement() as WebwriterFeatureEngineering).getDataset();
-        if (!tensorDataset)
-            return html``;
-        let elements = [html`<div class="input"><p>🡺 ${this.msg("Inputs")}</p></div>`];
-        for (let input of this.model.inputNames) {
-            let featureName = input.replace("in_","");
-            let transform = tensorDataset.featureMaps[featureName];
-            elements.push(html`<div class="input"><p>${featureName}</p>${transform.getInputElement(input)}</div>`);
-        }
-        return html`<div id="inputs" part="inputs">${elements}</div>`
+    private selectedModelChange() {
+        this.selectedModelName = this.modelName.value as string;
+        this.modelChanged();
     }
 
-    /** Renders the right output fields which are generated by the model output periodically. */
-    private getFeatureOutputs() {
-        if (this.model == null)
-            return html``;
-        let {tensorDataset} = (this.featureSelect.getRefElement() as WebwriterFeatureEngineering).getDataset();
-        if (!tensorDataset)
-            return html``;
-        let elements = [html`<div class="output"><p>${this.msg("Outputs")} 🡺</p></div>`];
-        for (let input of this.model.outputNames) {
-            let featureName = input.replace("out_","");
-            let transform = tensorDataset.featureMaps[featureName];
-            elements.push(html`<div class="output"><p>${featureName}</p>${transform.getOutputElement(input)}</div>`);
+    private revision = 0;
+
+    private async modelChanged() {
+        const revision = ++this.revision;
+        this.model?.dispose();
+        this.model = null;
+        this.requestUpdate();
+        const source = this.training.value;
+        if (!source) return;
+        const model = await source.getModel(this.selectedModelName || "best").catch(() => null);
+        if (revision !== this.revision || !this.isConnected) {
+            model?.dispose();
+            return;
         }
-        return html`<div id="outputs" part="outputs">${elements}</div>`
+        this.model = model;
+        this.featuresChanged();
+    }
+
+    private async featuresChanged() {
+        this.requestUpdate();
+        await this.updateComplete;
+        if (this.isConnected && this.model) this.fillWithRandomSample();
     }
 
     public render(): TemplateResult {
         if (this.selectedModelName == null || this.selectedModelName == "")
             this.selectedModelName = "best";
 
-        let that = this;
-        setTimeout(function() {
-            that.fillWithRandomSample()
-        }, 1000);
+        const data = this.predictionData;
         return html`<div id="container">
-        <div id="top">
-        ${until(this.getModelSelect(), html`${this.msg("Loading models...")}`)}
-        <sl-button @click=${this.fillWithRandomSample}>${this.msg("Show Random Test Sample")}</sl-button>
-        </div>
-        ${this.getFeatureInputs()}
-        ${this.getFeatureOutputs()}
-        </div>
-        <div hidden>
-            <ref-select id="feature-select" typeName="Features" elemId=${this.featureWidgetId} elementType="webwriter-feature-engineering" @refchange=${this.featureRefChange} ownerId=${this.id}></ref-select>
-            <ref-select id="model-select" typeName="Model" elemId=${this.modelWidgetId} elementType="webwriter-model-training" @refchange=${this.modelRefChange} ownerId=${this.id}></ref-select>
+            <div id="top">
+                ${this.getModelSelect()}
+                <sl-button ?disabled=${!data} @click=${this.fillWithRandomSample}>${this.msg("Show Random Test Sample")}</sl-button>
+            </div>
+            ${data ? html`
+                <div id="inputs" part="inputs">
+                    <div class="input"><p>🡺 ${this.msg("Inputs")}</p></div>
+                    ${data.inputs.map(({ id, key, transform }) => html`<div class="input"><p>${key}</p>${transform.getInputElement(id)}</div>`)}
+                </div>
+                <div id="outputs" part="outputs">
+                    <div class="output"><p>${this.msg("Outputs")} 🡺</p></div>
+                    ${data.outputs.map(({ id, key, transform }) => html`<div class="output"><p>${key}</p>${transform.getOutputElement(id)}</div>`)}
+                </div>
+            ` : html`<p role="status">${this.model ? this.msg("No Feature Data avaliable") : this.msg("No Model avaiable.")}</p>`}
         </div>`
     }
 }

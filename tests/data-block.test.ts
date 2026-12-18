@@ -152,6 +152,11 @@ describe("data URLs in data blocks", function () {
     const image = new ImageTransformation([url], { width: 3, height: 2, transform: "grayscale" });
     const [plain, fromUrl] = await Promise.all([image.transform(base64), image.transform(url)]);
     assert.deepEqual(fromUrl.arraySync(), plain.arraySync(), "tensor");
+    assert.deepEqual(fromUrl.shape, [2, 3, 1], "the height comes before the width");
+    assert.deepEqual(image.size(), fromUrl.shape, "the model uses the same dimensions");
+    const roundTrip = await image.transform(await image.inverse(fromUrl));
+    assert.deepEqual(roundTrip.arraySync(), fromUrl.arraySync(), "grayscale prediction image");
+    for (const tensor of [plain, fromUrl, roundTrip]) tensor.dispose();
     assert.equal(image.renderOriginalValue(url), image.renderOriginalValue(base64), "shown bytes");
     const loaded = image.getRawImage(url);
     await new Promise((resolve, reject) => { loaded.onload = resolve; loaded.onerror = reject; });

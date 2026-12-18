@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Tento soubor nelze přečíst. Zkuste to znovu nebo vyberte jiný soubor.`,
       's018f0f27bee12bb9': `Počet operací:`,
 's02bee65dc3f21363': `Zřetězení`,
 's06471a3c2aed9b4b': `Vstupní pole`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Rychlost tréninku:`,
 's1703372e9470522b': `Přidat tvarovací vrstvu`,
 's17ce2eafdc840624': `Rozložení ztrát`,
+'s1aa67bb9543c2e97': `Skrýt`,
 's1b7f4af051183fee': `Preferované výpočetní prostředí`,
 's1bb08bff53933452': `Verze modelu`,
 's1c3cbd3cbaee4368': `Přidat vrstvu I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Rozměr ${0}`,
 's3aba710c340e1059': `Žádná data o funkcích nejsou k dispozici.`,
 's3c0b025716311430': `Maximální počet parametrů vrstvy`,
-'s412b62989fc26d3a': `Zobrazit výběr`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Načítání...`,
 's4f5eeeb48a97ea9a': `Ztráta`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Sloupce vlastností datového souboru:`,
 's66a5898632280fe2': `Funkce ztráty`,
 's6715c7a212ee37fe': `Data nemají žádné řádky.`,
-'s679b3c0fcb1bdadf': `Skrýt widget`,
 's6b0e650acd025eff': `Řetězec Base64`,
 's6c02f2ec8c3f52a4': `Přesnost`,
 's6c5b5757b7756775': `Pohled na střed`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Velikost jádra`,
 'se13c154abb1c1cff': `Přidat kombinační vrstvu`,
 'se1c4d8107171ecb2': str`Predikce: ${0} − štítek: ${1} = rozdíl: ${2}`,
-'se2b0409cadbd0a9e': `Vyberte zdrojový prvek`,
 'se2b49a41b39653fc': `Hodnotová stupnice`,
 'se6c8329ea1c50858': `Pouze nastavení příznaků`,
 'se7a532063ef7b740': `Lineární`,

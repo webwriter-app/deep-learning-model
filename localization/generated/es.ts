@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `No se ha podido leer este archivo. Inténtalo de nuevo o elige otro archivo.`,
       's018f0f27bee12bb9': `Número de operaciones:`,
 's02bee65dc3f21363': `Concatenación`,
 's06471a3c2aed9b4b': `Campo de entrada`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Velocidad de entrenamiento:`,
 's1703372e9470522b': `Añadir capa de modelado`,
 's17ce2eafdc840624': `Distribución de pérdidas`,
+'s1aa67bb9543c2e97': `Ocultar`,
 's1b7f4af051183fee': `Motor de cálculo preferido`,
 's1bb08bff53933452': `Versión del modelo`,
 's1c3cbd3cbaee4368': `Añadir capa de E/S`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensión ${0}`,
 's3aba710c340e1059': `No hay datos disponibles.`,
 's3c0b025716311430': `Número máximo de parámetros por capa`,
-'s412b62989fc26d3a': `Mostrar selección`,
 's446eb2b422b286af': `Impulso`,
 's49730f3d5751a433': `Cargando...`,
 's4f5eeeb48a97ea9a': `Pérdida`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Columnas de características del conjunto de datos:`,
 's66a5898632280fe2': `Función de pérdida`,
 's6715c7a212ee37fe': `Los datos no tienen filas.`,
-'s679b3c0fcb1bdadf': `Ocultar el widget`,
 's6b0e650acd025eff': `Cadena Base64`,
 's6c02f2ec8c3f52a4': `Precisión`,
 's6c5b5757b7756775': `Vista central`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Tamaño del núcleo`,
 'se13c154abb1c1cff': `Añadir capa combinatoria`,
 'se1c4d8107171ecb2': str`Predicción: ${0} − valor objetivo: ${1} = diferencia: ${2}`,
-'se2b0409cadbd0a9e': `Seleccionar elemento fuente`,
 'se2b49a41b39653fc': `Escala de valores`,
 'se6c8329ea1c50858': `Solo ajustes de las características`,
 'se7a532063ef7b740': `Lineal`,

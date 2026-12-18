@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Datoteku nije moguće pročitati. Pokušaj ponovno ili odaberi drugu datoteku.`,
       's018f0f27bee12bb9': `Broj operacija:`,
 's02bee65dc3f21363': `Spajanje`,
 's06471a3c2aed9b4b': `Ulazno polje`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Brzina treniranja:`,
 's1703372e9470522b': `Dodaj sloj za oblikovanje`,
 's17ce2eafdc840624': `Raspodjela gubitka`,
+'s1aa67bb9543c2e97': `Sakrij ovo`,
 's1b7f4af051183fee': `Preferirani računski sistem`,
 's1bb08bff53933452': `Verzija modela`,
 's1c3cbd3cbaee4368': `Dodaj ulazni ili izlazni sloj`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimenzija ${0}`,
 's3aba710c340e1059': `Nema podataka o obilježjima`,
 's3c0b025716311430': `Najveći broj parametara sloja`,
-'s412b62989fc26d3a': `Prikaži izbor`,
 's446eb2b422b286af': `Moment`,
 's49730f3d5751a433': `Učitavanje…`,
 's4f5eeeb48a97ea9a': `Gubitak`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Kolone obilježja u skupu podataka:`,
 's66a5898632280fe2': `Funkcija gubitka`,
 's6715c7a212ee37fe': `Podaci nemaju redove.`,
-'s679b3c0fcb1bdadf': `Sakrij widget`,
 's6b0e650acd025eff': `Niz Base64`,
 's6c02f2ec8c3f52a4': `Točnost`,
 's6c5b5757b7756775': `Centriraj prikaz`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Veličina jezgre`,
 'se13c154abb1c1cff': `Dodaj kombinacijski sloj`,
 'se1c4d8107171ecb2': str`Predviđanje: ${0} − oznaka: ${1} = razlika: ${2}`,
-'se2b0409cadbd0a9e': `Odaberi izvorni element`,
 'se2b49a41b39653fc': `Skala vrijednosti`,
 'se6c8329ea1c50858': `Samo postavke obilježja`,
 'se7a532063ef7b740': `Linearna`,

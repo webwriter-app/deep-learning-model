@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Hindi mabasa ang file na ito. Subukan muli o pumili ng ibang file.`,
       's018f0f27bee12bb9': `Bilang ng mga operasyon:`,
 's02bee65dc3f21363': `Concatenation`,
 's06471a3c2aed9b4b': `Input field`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Bilis ng pagsasanay:`,
 's1703372e9470522b': `Magdagdag ng shaping layer`,
 's17ce2eafdc840624': `Distribusyon ng loss`,
+'s1aa67bb9543c2e97': `Itago ito`,
 's1b7f4af051183fee': `Mas gustong backend`,
 's1bb08bff53933452': `Bersyon ng modelo`,
 's1c3cbd3cbaee4368': `Magdagdag ng I/O layer`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensyon ${0}`,
 's3aba710c340e1059': `Walang available na feature data`,
 's3c0b025716311430': `Pinakamaraming parameter ng layer`,
-'s412b62989fc26d3a': `Ipakita ang napili`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Naglo-load...`,
 's4f5eeeb48a97ea9a': `Loss`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Mga column ng feature ng dataset:`,
 's66a5898632280fe2': `Loss function`,
 's6715c7a212ee37fe': `Walang row ang data.`,
-'s679b3c0fcb1bdadf': `Itago ang widget`,
 's6b0e650acd025eff': `Base64 string`,
 's6c02f2ec8c3f52a4': `Accuracy`,
 's6c5b5757b7756775': `Igitna ang view`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Laki ng kernel`,
 'se13c154abb1c1cff': `Magdagdag ng combinational layer`,
 'se1c4d8107171ecb2': str`Prediksyon: ${0} - Label: ${1} = Pagkakaiba: ${2}`,
-'se2b0409cadbd0a9e': `Pumili ng elementong pinagmulan`,
 'se2b49a41b39653fc': `Saklaw ng value`,
 'se6c8329ea1c50858': `Mga setting lang ng feature`,
 'se7a532063ef7b740': `Linear`,

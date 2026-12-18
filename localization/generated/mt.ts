@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Il-fajl ma setax jinqara. Erġa’ pprova jew agħżel fajl ieħor.`,
       's018f0f27bee12bb9': `Għadd ta’ operazzjonijiet:`,
 's02bee65dc3f21363': `Konkatenazzjoni`,
 's06471a3c2aed9b4b': `Qasam tad-dħul`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Veloċità tat-taħriġ:`,
 's1703372e9470522b': `Żid saff li jibdel l-għamla`,
 's17ce2eafdc840624': `Distribuzzjoni tat-telf`,
+'s1aa67bb9543c2e97': `Aħbi dan`,
 's1b7f4af051183fee': `Magna tal-komputazzjoni ppreferuta`,
 's1bb08bff53933452': `Verżjoni tal-mudell`,
 's1c3cbd3cbaee4368': `Żid saff tad-dħul jew tal-ħruġ`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensjoni ${0}`,
 's3aba710c340e1059': `Ma hemmx data dwar il-karatteristiċi`,
 's3c0b025716311430': `Għadd massimu ta’ parametri tas-saff`,
-'s412b62989fc26d3a': `Uri l-għażla`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Qed jittella’…`,
 's4f5eeeb48a97ea9a': `Telf`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Kolonni tal-karatteristiċi fis-sett tad-data:`,
 's66a5898632280fe2': `Funzjoni tat-telf`,
 's6715c7a212ee37fe': `Id-dejta m’għandhiex ringieli.`,
-'s679b3c0fcb1bdadf': `Aħbi l-widget`,
 's6b0e650acd025eff': `Sekwenza Base64`,
 's6c02f2ec8c3f52a4': `Akkuratezza`,
 's6c5b5757b7756775': `Iċċentra l-veduta`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Daqs tal-qalba`,
 'se13c154abb1c1cff': `Żid saff kombinatorju`,
 'se1c4d8107171ecb2': str`Tbassir: ${0} − tikketta: ${1} = differenza: ${2}`,
-'se2b0409cadbd0a9e': `Agħżel l-element tas-sors`,
 'se2b49a41b39653fc': `Skala tal-valuri`,
 'se6c8329ea1c50858': `Issettjar tal-karatteristiċi biss`,
 'se7a532063ef7b740': `Lineari`,

@@ -7,7 +7,7 @@ declare module "@webwriter/build/test" {
 declare module "papaparse" {
   export interface ParseResult<T> {
     data: T[];
-    errors: unknown[];
+    errors: { type: string; code: string; message: string }[];
     meta: { fields?: string[]; [key: string]: unknown };
   }
   export interface ParseConfig<T> {
@@ -16,7 +16,8 @@ declare module "papaparse" {
     complete?(results: ParseResult<T>): void;
   }
   const Papa: {
-    parse<T = Record<string, any>>(input: File | string, config: ParseConfig<T>): void;
+    parse<T = Record<string, any>>(input: string, config: ParseConfig<T>): ParseResult<T>;
+    parse<T = Record<string, any>>(input: File, config: ParseConfig<T>): void;
   };
   export default Papa;
 }

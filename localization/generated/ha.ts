@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ba a iya karanta fayil ɗin ba. Sake gwadawa ko zaɓi wani fayil.`,
       's018f0f27bee12bb9': `Adadin ayyuka:`,
 's02bee65dc3f21363': `Haɗawa`,
 's06471a3c2aed9b4b': `Filin shigarwa`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Saurin horo:`,
 's1703372e9470522b': `Ƙara layin tsara siffa`,
 's17ce2eafdc840624': `Rabon asara`,
+'s1aa67bb9543c2e97': `Ɓoye wannan`,
 's1b7f4af051183fee': `Tsarin aiki da aka fi so`,
 's1bb08bff53933452': `Sigar samfur`,
 's1c3cbd3cbaee4368': `Ƙara layin I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Girma na ${0}`,
 's3aba710c340e1059': `Babu bayanan fasali`,
 's3c0b025716311430': `Matsakaicin sigogin layi`,
-'s412b62989fc26d3a': `Nuna zaɓi`,
 's446eb2b422b286af': `Ƙarfi`,
 's49730f3d5751a433': `Ana lodawa...`,
 's4f5eeeb48a97ea9a': `Asara`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Rukunin fasalolin bayanai:`,
 's66a5898632280fe2': `Aikin asara`,
 's6715c7a212ee37fe': `Bayanan ba su da layuka.`,
-'s679b3c0fcb1bdadf': `Ɓoye widget`,
 's6b0e650acd025eff': `Rubutun Base64`,
 's6c02f2ec8c3f52a4': `Daidaito`,
 's6c5b5757b7756775': `Tsakiya kallon`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Girman kernel`,
 'se13c154abb1c1cff': `Ƙara layin haɗaɗɗiya`,
 'se1c4d8107171ecb2': str`Hasashe: ${0} - Lakabi: ${1} = Bambanci: ${2}`,
-'se2b0409cadbd0a9e': `Zaɓi ɓangaren tushe`,
 'se2b49a41b39653fc': `Ma'aunin ƙima`,
 'se6c8329ea1c50858': `Saitunan fasali kawai`,
 'se7a532063ef7b740': `Mai layi`,

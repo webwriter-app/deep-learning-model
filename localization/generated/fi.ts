@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Tätä tiedostoa ei voitu lukea. Yritä uudelleen tai valitse toinen tiedosto.`,
       's018f0f27bee12bb9': `Toimintojen lukumäärä:`,
 's02bee65dc3f21363': `Yhdistelmä`,
 's06471a3c2aed9b4b': `Syöttökenttä`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Harjoittelunopeus:`,
 's1703372e9470522b': `Lisää muotoilukerros`,
 's17ce2eafdc840624': `Tappioiden jakautuminen`,
+'s1aa67bb9543c2e97': `Piilota tämä`,
 's1b7f4af051183fee': `Ensisijainen taustajärjestelmä`,
 's1bb08bff53933452': `Malliversio`,
 's1c3cbd3cbaee4368': `Lisää I/O-kerros`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Ulottuvuus ${0}`,
 's3aba710c340e1059': `Ei ominaisuusdataa saatavilla`,
 's3c0b025716311430': `Kerroksen parametrien enimmäismäärä`,
-'s412b62989fc26d3a': `Näytä valinta`,
 's446eb2b422b286af': `Vauhti`,
 's49730f3d5751a433': `Lataa...`,
 's4f5eeeb48a97ea9a': `Tappio`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Tietojoukon ominaisuuskolumnit:`,
 's66a5898632280fe2': `Tappiofunktio`,
 's6715c7a212ee37fe': `Datiedoissa ei ole rivejä.`,
-'s679b3c0fcb1bdadf': `Piilota pienoisohjelma`,
 's6b0e650acd025eff': `Base64-merkkijono`,
 's6c02f2ec8c3f52a4': `Tarkkuus`,
 's6c5b5757b7756775': `Keskikuvaus`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Ytimen koko`,
 'se13c154abb1c1cff': `Lisää yhdistelmäkerros`,
 'se1c4d8107171ecb2': str`Ennuste: ${0} − tunniste: ${1} = erotus: ${2}`,
-'se2b0409cadbd0a9e': `Valitse lähde-elementti`,
 'se2b49a41b39653fc': `Arvotaulukko`,
 'se6c8329ea1c50858': `Vain piirre­asetukset`,
 'se7a532063ef7b740': `Lineaarinen`,

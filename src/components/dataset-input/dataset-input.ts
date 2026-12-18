@@ -2,13 +2,14 @@ import { widgetMsg } from "@webwriter/lit/localize";
 import { html } from "lit";
 
 import { LitElementWw } from "@webwriter/lit";
-import type { ParseResult } from "papaparse";
+import { state } from "lit/decorators.js";
+import { fitsTable } from "../../model/dataset/table";
 
 import SlButton from "@shoelace-style/shoelace/dist/components/button/button.component.js";
 import SlCheckbox from "@shoelace-style/shoelace/dist/components/checkbox/checkbox.component.js";
 import SlIcon from "@shoelace-style/shoelace/dist/components/icon/icon.component.js";
 import SlInput from "@shoelace-style/shoelace/dist/components/input/input.component.js";
-import "@shoelace-style/shoelace/dist/themes/light.css";
+import "@webwriter/lit/shoelace.css";
 
 import styles from "./dataset-input.styles";
 
@@ -44,15 +45,10 @@ export class DatasetInput extends LitElementWw {
       >
         <sl-icon slot="prefix" src=${file}></sl-icon>
         ${this.msg("Select Dataset")}
-        <input
-          name="fileInput"
-          id="fileInput"
-          type="file"
-          accept="text/csv, application/json, text/json, *"
-          @change=${this.handleFileInput}
-          style="display: none;"
-        />
       </sl-button>
+      <input id="fileInput" type="file" accept=".csv,.json,.parquet,text/csv,application/json,text/json"
+        @change=${this.handleFileInput} hidden />
+      ${this.error ? html`<p role="alert">${this.error}</p>` : null}
     </div>`;
   }
 
@@ -79,37 +75,18 @@ export class DatasetInput extends LitElementWw {
   }
   
 
-  async readParquetFile(file: File): Promise<Array<Record<string, any>>> {
-    const { asyncBufferFromUrl, parquetReadObjects } = await import("hyparquet");
-    let url = URL.createObjectURL(file);
-    let buffer = await asyncBufferFromUrl({ url, byteLength: file.size });
-    let data = await parquetReadObjects({ file: buffer, utf8: false });
+  async readParquetFile(file: File) {
+    const { parquetMetadataAsync, parquetReadObjects } = await import("hyparquet");
+    const buffer = await file.arrayBuffer();
+    const metadata = await parquetMetadataAsync(buffer);
+    const columns = metadata.row_groups[0]?.columns.length ?? 0;
+    if (!fitsTable(Number(metadata.num_rows), columns)) throw new Error("Dataset exceeds the table limit");
+    const data = await parquetReadObjects({ file: buffer, metadata, utf8: false });
     return data.map(entry => this.recursiveFlatten(entry, null));
   }
-  async readCSVFile(file: File): Promise<ParseResult<Record<string, any>>> {
-    const { default: Papa } = await import("papaparse");
-    return new Promise(function (res) {
-      Papa.parse(file, {
-        header: true,
-        skipEmptyLines: "greedy",
-        complete: function (results) {
-          res(results);
-        }
-      });
-    });
-  }
-  async readJSONFile(file: File): Promise<Array<Record<string, any>>> {
-    return JSON.parse(await file.text());
-  }
-
 
   triggerFileInput() {
-    const fileInput =
-      this.shadowRoot?.getElementById("fileInput") ||
-      document.getElementById("fileInput");
-    if (fileInput) {
-      fileInput.click();
-    }
+    this.shadowRoot?.getElementById("fileInput")?.click();
   }
 
   /**
@@ -144,34 +121,29 @@ export class DatasetInput extends LitElementWw {
     const fileInput = e.target as HTMLInputElement;
     const file = fileInput.files?.[0];
     if (file) {
-      this.handleFile(file);
+      fileInput.value = "";
+      void this.handleFile(file);
     }
   }
 
-  /**
-   * Handles the selected file and reads its contents and converts them into samples with keyed entries.
-   * @param file - The file to be handled.
-   */
+  @state() private accessor error = "";
+  private request = 0;
+  prepare!: (file: File, input: DatasetInput) => Promise<() => void>;
+
+  disconnectedCallback() {
+    this.request++;
+    super.disconnectedCallback();
+  }
+
+  /** The drawer and the in-widget picker validate files with the same import methods. */
   async handleFile(file: File) {
-    let data: Partial<ParseResult<Record<string, any>>> | null = null;
-    if (file.name.endsWith("parquet")) {
-      let content = await this.readParquetFile(file);
-      let fields = Object.keys(content[0]);
-      data = { data: content, errors: [], meta: { fields } };
-    } else if (file.name.endsWith("csv")) {
-      data = await this.readCSVFile(file);
-    } else if (file.name.endsWith("json")) {
-      const rows = await this.readJSONFile(file);
-      data = { data: rows, meta: { fields: Object.keys(rows[0]) }, errors: [] };
-    } else {
-      console.error("Unsupported file type:", file.type);
+    const request = ++this.request;
+    this.error = "";
+    try {
+      const apply = await this.prepare(file, this);
+      if (request === this.request && this.isConnected) apply();
+    } catch (error) {
+      if (request === this.request && this.isConnected) this.error = (error as Error).message;
     }
-    this.dispatchEvent(
-      new CustomEvent("readDataset", {
-        detail: { ...data },
-        bubbles: true,
-        composed: true,
-      })
-    );
   }
 }

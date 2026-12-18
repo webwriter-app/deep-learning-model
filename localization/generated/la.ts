@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Fasciculus legi non potuit. Iterum tenta aut alium fasciculum elige.`,
       's018f0f27bee12bb9': `Numerus operationum:`,
 's02bee65dc3f21363': `Concatenatio`,
 's06471a3c2aed9b4b': `Campus input`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Celeritas disciplinae:`,
 's1703372e9470522b': `Stratum formandi adde`,
 's17ce2eafdc840624': `Distributio damni`,
+'s1aa67bb9543c2e97': `Hoc cela`,
 's1b7f4af051183fee': `Backend praeferendus`,
 's1bb08bff53933452': `Exemplaris versio`,
 's1c3cbd3cbaee4368': `Stratum I/O adde`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensio ${0}-a`,
 's3aba710c340e1059': `Nulla data proprietatum praesto.`,
 's3c0b025716311430': `Maximum parametrorum strati`,
-'s412b62989fc26d3a': `Electionem ostende`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Oneratur...`,
 's4f5eeeb48a97ea9a': `Damnum`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Columnae proprietatum dataset:`,
 's66a5898632280fe2': `Functio damni`,
 's6715c7a212ee37fe': `Data ordines non habent.`,
-'s679b3c0fcb1bdadf': `Widget cela`,
 's6b0e650acd025eff': `Catena Base64`,
 's6c02f2ec8c3f52a4': `Accuratio`,
 's6c5b5757b7756775': `Visum centra`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Magnitudo nuclei`,
 'se13c154abb1c1cff': `Stratum combinatorium adde`,
 'se1c4d8107171ecb2': str`Praedictio: ${0} - Titulus: ${1} = Delta: ${2}`,
-'se2b0409cadbd0a9e': `Elementum fontis elige`,
 'se2b49a41b39653fc': `Scala valoris`,
 'se6c8329ea1c50858': `Solae proprietatum occasiones`,
 'se7a532063ef7b740': `Linearis`,

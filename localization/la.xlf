@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>Mensurae disciplinae</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Hoc cela</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Fasciculus legi non potuit. Iterum tenta aut alium fasciculum elige.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

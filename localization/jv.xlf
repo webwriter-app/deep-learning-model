@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>Metrik latihan</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Singidaké iki</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Berkas iki ora bisa diwaca. Coba manèh utawa pilih berkas liya.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

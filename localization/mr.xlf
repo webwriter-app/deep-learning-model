@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>प्रशिक्षण मेट्रिक्स</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>हे लपवा</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>ही फाइल वाचता आली नाही. पुन्हा प्रयत्न करा किंवा दुसरी फाइल निवडा.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

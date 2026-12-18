@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Dit bestand kon niet worden gelezen. Probeer het opnieuw of kies een ander bestand.`,
       's018f0f27bee12bb9': `Aantal bewerkingen:`,
 's02bee65dc3f21363': `Aaneenschakeling`,
 's06471a3c2aed9b4b': `Invoerveld`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Trainingssnelheid:`,
 's1703372e9470522b': `Vormlaag toevoegen`,
 's17ce2eafdc840624': `Verliesverdeling`,
+'s1aa67bb9543c2e97': `Dit verbergen`,
 's1b7f4af051183fee': `Voorkeursbackend`,
 's1bb08bff53933452': `Modelversie`,
 's1c3cbd3cbaee4368': `I/O-laag toevoegen`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensie ${0}`,
 's3aba710c340e1059': `Geen functiegegevens beschikbaar`,
 's3c0b025716311430': `Maximaal aantal laagparameters`,
-'s412b62989fc26d3a': `Selectie weergeven`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Bezig met laden...`,
 's4f5eeeb48a97ea9a': `Verlies`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Datasetkenmerkenkolommen:`,
 's66a5898632280fe2': `Verliesfunctie`,
 's6715c7a212ee37fe': `De gegevens hebben geen rijen.`,
-'s679b3c0fcb1bdadf': `Widget verbergen`,
 's6b0e650acd025eff': `Base64-tekenreeks`,
 's6c02f2ec8c3f52a4': `Nauwkeurigheid`,
 's6c5b5757b7756775': `Centrumweergave`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Kernelgrootte`,
 'se13c154abb1c1cff': `Combinatielaag toevoegen`,
 'se1c4d8107171ecb2': str`Voorspelling: ${0} − label: ${1} = verschil: ${2}`,
-'se2b0409cadbd0a9e': `Selecteer bronelement`,
 'se2b49a41b39653fc': `Waarde-schaal`,
 'se6c8329ea1c50858': `Alleen kenmerkinstellingen`,
 'se7a532063ef7b740': `Lineair`,

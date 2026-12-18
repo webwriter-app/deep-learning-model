@@ -88,7 +88,7 @@ export class Dataset {
 */
 export class TransformedDataset {
     public readonly dataset: Dataset;
-    public featureMaps: Record<string, FeatureTransformation> = {};
+    public featureMaps: Record<string, FeatureTransformation> = Object.create(null);
     private cache: Array<TensorSample> = [];
 
     /**
@@ -106,123 +106,50 @@ export class TransformedDataset {
         }
     }
 
-    /**
-     * Transforms the raw sample into a tensor sample
-     * @param sample The sample that should be transformed
-     */
-    async transformSample(sample: RawSample): Promise<TensorSample> {
-        let tensors: TensorSample = {}
-        let keys: string[] = [];
-        let promisses: Promise<TF.Tensor>[] = []
-        for (let key in sample) {
-            let transformation = this.featureMaps[key];
-            if (transformation) {
-                keys.push(key);
-                promisses.push(transformation.transform(sample[key]));
-                tensors[key] = await transformation.transform(sample[key])
+    /** Each caller owns its tensors. Cache only the fields requested so far. */
+    async transformSample(sample: RawSample, fields?: Set<string>, cacheId?: number): Promise<TensorSample> {
+        const cache = this.cache;
+        const keys = Object.keys(sample).filter(key => (!fields || fields.has(key)) && this.featureMaps[key]);
+        const values = await Promise.allSettled(keys.map(async key => {
+            const saved = cacheId === undefined ? undefined : cache[cacheId]?.[key];
+            return saved ? saved.clone() : this.featureMaps[key].transform(sample[key]);
+        }));
+        const tensors: TensorSample = Object.create(null);
+        // Wait for the other transformations even after an error so their tensors can be disposed.
+        const failed = values.find(value => value.status === "rejected");
+        if (failed) {
+            for (const value of values) if (value.status === "fulfilled") value.value.dispose();
+            throw failed.reason;
+        }
+        values.forEach((value, index) => {
+            if (value.status !== "fulfilled") return;
+            const key = keys[index];
+            tensors[key] = value.value;
+            // Do not repopulate a cache cleared during an asynchronous image transform.
+            if (cacheId !== undefined && this.cache === cache) {
+                const row = cache[cacheId] ??= Object.create(null);
+                row[key] ??= value.value.clone();
             }
-        }
-        let finished = await Promise.all(promisses);
-        for (let i = 0; i < keys.length; i++) {
-            tensors[keys[i]] = finished[i];
-        }
+        });
         return tensors;
     }
 
-    /**
-     * Transforms the raw sample into a tensor sample
-     * @param sample The sample that should be transformed
-     */
-    async transformAndFilterSample(sample: RawSample, inFields: Set<string>, outFields: Set<string>): Promise<TensorSample> {
-        let tensors: TensorSample = {}
-        let keys: string[] = [];
-        let promisses: Promise<TF.Tensor>[] = []
-        for (let key in sample) {
-            if (!inFields.has(key) && !outFields.has(key))
-                continue;
-            let transformation = this.featureMaps[key];
-            if (transformation) {
-                keys.push(key);
-                promisses.push(transformation.transform(sample[key]));
-            }
-        }
-        let finished = await Promise.all(promisses);
-        for (let i = 0; i < keys.length; i++) {
-            tensors[keys[i]] = finished[i];
-        }
-        return tensors;
+    /** The sample at a shuffled index, including any fields omitted by earlier batches. */
+    getSample(id: number, enableCache = false): Promise<TensorSample> {
+        return this.transformSample(this.dataset.getSample(id), undefined, enableCache ? id : undefined);
     }
 
-    /**
-     * Returns a sample from the dataset
-     * (note: the dataset is shuffled)
-     * @param id The id of the sample
-     */
-    async getSample(id: number, enableCache=false): Promise<TensorSample> {
-        if (enableCache) {
-            function cloneSample(sample: TensorSample) {
-                let out: TensorSample = {};
-                for (let field in sample) {
-                    out[field] = sample[field].clone();
-                }
-                return out;
-            }
-            
-            if (this.cache[id] != null) {
-                return cloneSample(this.cache[id])
-            }
-
-            let sample = this.dataset.getSample(id);
-            this.cache[id] = await this.transformSample(sample);
-            return cloneSample(this.cache[id]);
-        } else {
-            let sample = this.dataset.getSample(id);
-            return await this.transformSample(sample);
+    /** Transform each selected field once, even when it is also a training target. */
+    async getSampleAsInputsOutputs(id: number, inFields: Set<string>, outFields: Set<string>, enableCache = false) {
+        const selected = new Set([...inFields, ...outFields]);
+        const sample = await this.transformSample(this.dataset.getSample(id), selected, enableCache ? id : undefined);
+        const inputs: TensorSample = {};
+        const outputs: TensorSample = {};
+        for (const [field, tensor] of Object.entries(sample)) {
+            if (inFields.has(field)) inputs["in_" + field] = tensor;
+            if (outFields.has(field)) outputs["out_" + field] = inFields.has(field) ? tensor.clone() : tensor;
         }
-    }
-
-    /**
-     * Returns a sample from the dataset
-     * (note: the dataset is shuffled)
-     * @param id The id of the sample
-     */
-    async getSampleAsInputsOutputs(id: number, inFields: Set<string>, outFields: Set<string>, enableCache=false): Promise<{inputs:TensorSample, outputs:TensorSample}> {
-        if (enableCache) {
-            function cloneSample(sample: TensorSample) {
-                let outputs: TensorSample = {};
-                let inputs: TensorSample = {};
-                for (let field in sample) {
-                    if (inFields.has(field))
-                        inputs["in_" + field] = sample[field].clone();
-                    if (outFields.has(field))
-                        outputs["out_" + field] = sample[field].clone();
-                }
-                return {inputs, outputs};
-            }
-            
-            if (this.cache[id] != null) {
-                return cloneSample(this.cache[id])
-            }
-
-            let sample = this.dataset.getSample(id);
-            this.cache[id] = await this.transformAndFilterSample(sample, inFields, outFields);
-            return cloneSample(this.cache[id]);
-        } else {
-            function mapSample(sample: TensorSample) {
-                let outputs: TensorSample = {};
-                let inputs: TensorSample = {};
-                for (let field in sample) {
-                    if (inFields.has(field))
-                        inputs["in_" + field] = sample[field];
-                    if (outFields.has(field))
-                        outputs["out_" + field] = sample[field];
-                }
-                return {inputs, outputs};
-            }
-
-            let sample = this.dataset.getSample(id);
-            return mapSample(await this.transformAndFilterSample(sample, inFields, outFields));
-        }
+        return {inputs, outputs};
     }
 
     /**

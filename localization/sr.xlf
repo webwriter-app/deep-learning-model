@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>Metrike obučavanja</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Сакриј ово</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Датотека није могла да се прочита. Покушај поново или изабери другу датотеку.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

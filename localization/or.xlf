@@ -415,6 +415,14 @@
   <source>Training Metrics</source>
         <target>ପ୍ରଶିକ୍ଷଣ ମାପଦଣ୍ଡ</target>
 </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>ଏହା ଲୁଚାନ୍ତୁ</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>ଏହି ଫାଇଲ୍ ପଢ଼ିହେଲା ନାହିଁ। ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ କିମ୍ବା ଅନ୍ୟ ଫାଇଲ୍ ବାଛନ୍ତୁ।</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

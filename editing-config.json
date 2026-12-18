@@ -300,15 +300,7 @@
       "sw": "Uhandisi wa vipengele",
       "ha": "Tsara fasali",
       "af": "Kenmerkingenieurswese"
-    },
-    "importFormats": [
-      ".csv",
-      "text/csv",
-      ".json"
-    ],
-    "exportFormats": [
-      "text/csv"
-    ]
+    }
   },
   "./widgets/webwriter-model-designing": {
     "label": {
@@ -409,13 +401,7 @@
       "sw": "Usanifu wa modeli",
       "ha": "Tsarin samfur",
       "af": "Modelontwerp"
-    },
-    "importFormats": [
-      ".json"
-    ],
-    "exportFormats": [
-      "application/json"
-    ]
+    }
   },
   "./widgets/webwriter-model-training": {
     "label": {
@@ -516,11 +502,7 @@
       "sw": "Mafunzo ya modeli",
       "ha": "Horar da samfur",
       "af": "Modelopleiding"
-    },
-    "exportFormats": [
-      "text/csv",
-      "application/json"
-    ]
+    }
   },
   "./widgets/webwriter-model-prediction": {
     "label": {

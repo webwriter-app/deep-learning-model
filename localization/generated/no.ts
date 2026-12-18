@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Denne filen kunne ikke leses. Prøv på nytt, eller velg en annen fil.`,
       's018f0f27bee12bb9': `Antall operasjoner:`,
 's02bee65dc3f21363': `Sammenkobling`,
 's06471a3c2aed9b4b': `Inndatafelt`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Treningshastighet:`,
 's1703372e9470522b': `Legg til formingslag`,
 's17ce2eafdc840624': `Tapfordeling`,
+'s1aa67bb9543c2e97': `Skjul dette`,
 's1b7f4af051183fee': `Foretrukket beregningsmotor`,
 's1bb08bff53933452': `Modellversjon`,
 's1c3cbd3cbaee4368': `Legg til I/O-lag`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensjon ${0}`,
 's3aba710c340e1059': `Ingen funksjonsdata tilgjengelig`,
 's3c0b025716311430': `Maksimalt antall lagparametere`,
-'s412b62989fc26d3a': `Vis utvalg`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Laster...`,
 's4f5eeeb48a97ea9a': `Tap`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Dataset-funksjonskolonner:`,
 's66a5898632280fe2': `Tapfunksjon`,
 's6715c7a212ee37fe': `Dataene har ingen rader.`,
-'s679b3c0fcb1bdadf': `Skjul modul`,
 's6b0e650acd025eff': `Base64-streng`,
 's6c02f2ec8c3f52a4': `Nøyaktighet`,
 's6c5b5757b7756775': `Senterutsikt`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Kjernestørrelse`,
 'se13c154abb1c1cff': `Legg til kombinasjonslag`,
 'se1c4d8107171ecb2': str`Prediksjon: ${0} − etikett: ${1} = forskjell: ${2}`,
-'se2b0409cadbd0a9e': `Velg kildeelement`,
 'se2b49a41b39653fc': `Verdiskala`,
 'se6c8329ea1c50858': `Bare egenskapsinnstillinger`,
 'se7a532063ef7b740': `Lineær`,

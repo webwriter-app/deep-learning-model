@@ -1,4 +1,6 @@
-import { str, type MsgFn } from "@lit/localize";
+import { transaction } from "@webwriter/widget/transaction";
+import { checkFileSize } from "@webwriter/widget/messages/shared";
+import { str } from "@lit/localize";
 import SlButtonGroup from "@shoelace-style/shoelace/dist/components/button-group/button-group.component.js";
 import SlButton from "@shoelace-style/shoelace/dist/components/button/button.component.js";
 import SlInput from "@shoelace-style/shoelace/dist/components/input/input.component.js";
@@ -7,11 +9,11 @@ import SlSelect from "@shoelace-style/shoelace/dist/components/select/select.com
 import SlTabGroup from "@shoelace-style/shoelace/dist/components/tab-group/tab-group.component.js";
 import SlTab from "@shoelace-style/shoelace/dist/components/tab/tab.component.js";
 import SlTooltip from "@shoelace-style/shoelace/dist/components/tooltip/tooltip.component.js";
-import "@shoelace-style/shoelace/dist/themes/light.css";
+import "@webwriter/lit/shoelace.css";
 import { LitElementWw } from "@webwriter/lit";
 import { jsonData } from "@webwriter/lit/data";
 import { localizer } from "@webwriter/lit/localize";
-import { css, html, PropertyValues, TemplateResult } from "lit";
+import { css, html, nothing, PropertyValues, TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { localeOptions } from "../../localization/locale-options";
 import { DatasetInput } from "../components/dataset-input/dataset-input";
@@ -38,7 +40,6 @@ Uint8Array.prototype.toJSON = function () {
   return btoa(binary);
 };
 
-type Labelled = { msg: MsgFn };
 
 type FieldProp = {
   type:"Class Encoding"|"Number Encoding"|"Image Encoding"|"Ignore",
@@ -62,6 +63,16 @@ type FieldProp = {
 @customElement("webwriter-feature-engineering")
 export class WebwriterFeatureEngineering extends LitElementWw {
   static styles = [hostStyles, css`
+    .sample-count::part(form-control) {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .3em;
+    }
+    .sample-count::part(form-control-label) {
+      margin: 0;
+      font: inherit;
+    }
     .table-fields {
       width: 100%;
       display: flex;
@@ -109,6 +120,11 @@ export class WebwriterFeatureEngineering extends LitElementWw {
       position:relative;
       table-layout: fixed;
     }
+    :host div.props th {
+      text-align: start;
+      font-weight: inherit;
+      overflow-wrap: anywhere;
+    }
     :host div.props table td * {
       overflow:hidden;
       text-overflow: ellipsis;
@@ -117,8 +133,8 @@ export class WebwriterFeatureEngineering extends LitElementWw {
       white-space: nowrap;
       margin: 0px;
     }
-    :host div.props table td:nth-child(2) {
-      text-align: right;
+    :host div.props :is(th, td):nth-child(2) {
+      text-align: end;
     }
     p {
       margin:5px 0px;
@@ -162,38 +178,31 @@ export class WebwriterFeatureEngineering extends LitElementWw {
     "sl-tooltip":SlTooltip
   }
 
-  static options = {
-    editMode: {
-      type: "select" as const,
-      label: (widget: Labelled) => widget.msg("Edit permissions"),
-      options: [
-        {value: "edit", label: (widget: Labelled) => widget.msg("Edit everything")},
-        {value: "read", label: (widget: Labelled) => widget.msg("Read only")},
-        {value: "feat", label: (widget: Labelled) => widget.msg("Feature settings only")},
-        {value: "hidden", label: (widget: Labelled) => widget.msg("Hide widget")},
-      ],
-    },
+  get options() {
+    return {
+      editMode: {
+        type: "select" as const,
+        label: this.msg("Edit permissions"),
+        options: [
+          {value: "edit", label: this.msg("Edit everything")},
+          {value: "read", label: this.msg("Read only")},
+          {value: "feat", label: this.msg("Feature settings only")},
+          {value: "hidden", label: this.msg("Hide this")},
+        ],
+      },
+      importCsv: { type: "file" as const, accept: ".csv,text/csv", label: { _: "Import CSV", de: "CSV importieren" } },
+      importJson: { type: "file" as const, accept: ".json", label: { _: "Import JSON", de: "JSON importieren" } },
+      exportCsv: { type: "button" as const, label: { _: "Export CSV", de: "CSV exportieren" } },
+      deleteDataset: {
+        type: "button" as const,
+        label: this.msg("Delete dataset"),
+        confirm: this.msg("Delete this dataset?"),
+        intent: "danger" as const,
+      },
+    }
   }
 
-  static actions = {
-    deleteDataset: {
-      label: (widget: Labelled) => widget.msg("Delete dataset"),
-      confirm: (widget: Labelled) => widget.msg("Delete this dataset?"),
-      intent: "danger" as const,
-    },
-  }
-
-  static convertFrom = {
-    table: "loadTable",
-    ".csv": "importCsv",
-    "text/csv": "importCsv",
-    ".json": "importJson",
-  }
-
-  static convertTo = {
-    table: "toTable",
-    "text/csv": "exportCsv",
-  }
+  static conversions = { table: { from: "loadTable", to: "toTable" } };
 
   readonly localize = localizer(this, localeOptions);
   public readonly msg = this.localize.msg;
@@ -263,7 +272,14 @@ export class WebwriterFeatureEngineering extends LitElementWw {
     this._triggerChanged();
   }
 
+  disconnectedCallback() {
+    this.tensorDataset?.clearCache();
+    super.disconnectedCallback();
+  }
+
   private syncSamples() {
+    this.tensorDataset?.clearCache();
+    this.tensorDataset = null;
     const { samples, fieldProps } = this.#data.get();
     this.samples = Array.isArray(samples) ? samples : null;
     this.storedFieldProps = fieldProps ?? {};
@@ -275,21 +291,29 @@ export class WebwriterFeatureEngineering extends LitElementWw {
     this.#data.set({samples, fieldProps});
   }
 
-  /**
-   * Called when a new dataset is provided
-   * @param data The dataset
-   * @param errors Possible errors from loading the dataset
-   * @param meta Should at least contain a list of feature column names in meta.fields
-   */
-  private handleDataset(data: Array<Record<string, string>>, errors: Array<unknown>, meta: { fields: string[] }) {
-    this.samples = data;
-    this.rawDataset = new Dataset(this.samples);
-    this.fieldProps = Object.fromEntries(meta.fields.map((field: string): [string, FieldProp] => [field, {type: "Ignore", settings: null}]));
-    this.updateTensorDataset();
-    this._triggerChanged();
-  }
+  /** Apply picker and drop imports in one undo step if the original empty widget is still editable. */
+  private prepareDataset = async (file: File, input: DatasetInput) => {
+    const suffix = file.name.split(".").pop()?.toLowerCase();
+    let apply: () => void;
+    if (suffix === "csv") apply = await this.importCsv([file]);
+    else if (suffix === "json") apply = await this.importJson([file]);
+    else if (suffix === "parquet") {
+      await checkFileSize(this, file, 8);
+      const rows = await input.readParquetFile(file).catch(() => null);
+      if (!rows) throw new Error(this.msg("This file could not be read. Please try again or choose a different file."));
+      const dataset = samplesFromJson(rows);
+      if (typeof dataset === "string") throw new Error(this.problem(dataset));
+      apply = () => this.replaceDataset(dataset.samples, dataset.fields);
+    } else {
+      throw new Error(this.msg("This file could not be read. Please try again or choose a different file.") + " (.csv, .json, .parquet)");
+    }
+    return () => {
+      if (this.samples == null && (this.editMode === "edit" || this.isContentEditable)) transaction(this, apply);
+    };
+  };
 
   deleteDataset() {
+    this.tensorDataset?.clearCache();
     this.storedFieldProps = {};
     this.saveSamples(null, {});
     this.samples = null;
@@ -312,6 +336,7 @@ export class WebwriterFeatureEngineering extends LitElementWw {
 
   private problem(code: TableProblem) {
     switch (code) {
+      case "too-large": return this.msg("This file could not be read. Please try again or choose a different file.") + " (≤ 100000 × 1024, ≤ 1000000)";
       case "no-columns": return this.msg("The data has no columns.");
       case "duplicate-columns": return this.msg("The column names are empty or not unique.");
       case "no-rows": return this.msg("The data has no rows.");
@@ -330,21 +355,25 @@ export class WebwriterFeatureEngineering extends LitElementWw {
   /** The dataset as a table with the samples, or null without a dataset. */
   toTable() {
     if (!this.samples?.length) return null;
-    return tableElement(samplesToTable(this.samples));
+    return tableElement(this.ownerDocument, samplesToTable(this.samples));
   }
 
   /** Reads a CSV file with a header row and returns the function that replaces the dataset. */
-  async importCsv(file: File) {
+  async importCsv([file]: File[]) {
+    await checkFileSize(this, file);
     const {default: Papa} = await import("papaparse");
     const text = await file.text();
-    const cells = await new Promise<string[][]>(resolve => Papa.parse<string[]>(text, {skipEmptyLines: "greedy", complete: results => resolve(results.data)}));
+    const parsed = Papa.parse<string[]>(text, {skipEmptyLines: "greedy"});
+    if (parsed.errors.some(error => error.type === "Quotes")) throw new Error(this.msg("This file could not be read. Please try again or choose a different file."));
+    const cells = parsed.data;
     const result = cells.length > 0 ? toSamples(cells[0], cells.slice(1)) : "no-columns";
     if (typeof result === "string") throw new Error(this.problem(result));
     return () => this.replaceDataset(result.samples, result.fields);
   }
 
   /** Reads a JSON file with an array of objects and returns the function that replaces the dataset. */
-  async importJson(file: File) {
+  async importJson([file]: File[]) {
+    await checkFileSize(this, file);
     let value: unknown;
     try { value = JSON.parse(await file.text()); }
     catch { throw new Error(this.msg("The file is not valid JSON.")); }
@@ -447,11 +476,8 @@ export class WebwriterFeatureEngineering extends LitElementWw {
   }
 
   private renderSelectDataset() {
-    return html`
-      <dataset-input
-        @readDataset=${(e: CustomEvent) => this.handleDataset(e.detail.data, e.detail.errors, e.detail.meta)}
-      ></dataset-input>
-    `
+    if (this.editMode !== "edit" && !this.isContentEditable) return html`<p>${this.msg("The data has no rows.")}</p>`;
+    return html`<dataset-input .prepare=${this.prepareDataset}></dataset-input>`;
   }
 
   private renderTableHeader(dataset: Dataset) {
@@ -468,26 +494,37 @@ export class WebwriterFeatureEngineering extends LitElementWw {
     if (fieldName == "")
       return html`<div class="props"><p>${this.msg("Choose a column to format it")}</p></div>`
 
-    if (this.fieldProps[fieldName].type == "Ignore") {
-      let rows = samples.slice(0, 10).map(
-        (v) => html`<tr><td><p>${JSON.stringify(v[fieldName])}</p></td></tr>`
-      )
-      return html`<div class="props" part="table"><table><thead><td>${fieldName}</td><td>${this.msg("Tensor")}</td></thead><tbody>${rows}</tbody></table></div>`
-    } else {
-      let Transformation = getFeatureTransformation(this.fieldProps[fieldName].type).constructor;
-      try {
-        let transformation = new Transformation(samples.map(v => v[fieldName]), this.fieldProps[fieldName].settings)
-        let rows = samples.slice(0, 10).map(
-          (v) => {
-            const value = v[fieldName];
-            const displayValue = transformation.renderOriginalValue(value);
-            return html`<tr><td><p>${displayValue}</p></td><td><p>${transformation.renderTransformedValue(value, this.msg)}</p></td></tr>`
-          }
-        )
-        return html`<div class="settings">${transformation.getSettingElement((settings: FeatureSettings) => { this.handleFeatureSettingsChange(settings) }, this.editMode, this.msg)}</div><div class="props" part="table"><table><thead><td>${fieldName}</td><td>${this.msg("Tensor")}</td></thead><tbody>${rows}</tbody></table></div>`
-      } catch (e) {
-        return html`<p style="background: red">${this.msg("This Transformation is not applicable for the values")}</p><div class="props" part="table"><table><thead><td>${fieldName}</td><td>${this.msg("Tensor")}</td></thead></table></div>`
-      }
+    const field = this.fieldProps[fieldName];
+    const preview = samples.slice(0, 10);
+    const table = (rows: TemplateResult[]) => html`
+      <div class="props" part="table">
+        <table aria-label=${fieldName}>
+          <thead><tr>
+            <th scope="col">${fieldName}</th>
+            ${field.type === "Ignore" ? nothing : html`<th scope="col">${this.msg("Tensor")}</th>`}
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+    if (field.type === "Ignore") {
+      return table(preview.map(sample => html`<tr><td><p>${JSON.stringify(sample[fieldName])}</p></td></tr>`));
+    }
+    const Transformation = getFeatureTransformation(field.type).constructor;
+    try {
+      const transformation = new Transformation(samples.map(sample => sample[fieldName]), field.settings);
+      const rows = preview.map(sample => {
+        const value = sample[fieldName];
+        return html`<tr>
+          <td><p>${transformation.renderOriginalValue(value)}</p></td>
+          <td><p>${transformation.renderTransformedValue(value, this.msg)}</p></td>
+        </tr>`;
+      });
+      const settings = transformation.getSettingElement(
+        (next: FeatureSettings) => this.handleFeatureSettingsChange(next), this.editMode, this.msg
+      );
+      return html`<div class="settings">${settings}</div>${table(rows)}`;
+    } catch {
+      return html`<p role="status">${this.msg("This Transformation is not applicable for the values")}</p>${table([])}`;
     }
   }
 
@@ -549,7 +586,7 @@ export class WebwriterFeatureEngineering extends LitElementWw {
       return html`
       <p style=${this.editMode != "hidden" ? "display:none" : ""}>${this.msg("Feature Engineering Widget hidden from students.")}</p>
       <div id="content" style=${this.editMode == "hidden" ? "display:none" : ""}>
-        <p>${this.msg("Dataset using")} <sl-input type="number" min="1" max=${String(samples.length)} value=${this.limit} @sl-change=${this.handleLimitChange} style="display:inline-block" ?disabled=${this.editMode != "edit"}></sl-input> ${this.msg(str`of ${samples.length} Samples`)}</p>
+        <p><sl-input class="sample-count" label=${this.msg("Dataset using")} type="number" min="1" max=${String(samples.length)} value=${this.limit} @sl-change=${this.handleLimitChange} style="display:inline-block" ?disabled=${this.editMode != "edit"}></sl-input> ${this.msg(str`of ${samples.length} Samples`)}</p>
         ${this.renderTableHeader(this.rawDataset)}
         ${this.renderFieldTypeSelector(this.activeHeader)}
         ${this.renderFieldValues(samples, this.activeHeader)}

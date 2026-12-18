@@ -23,6 +23,8 @@ export class ClassTable extends OutputElement {
     }
     .class {
         width: 30px;
+        text-align: start;
+        font-weight: inherit;
     }
     canvas {
       background: white;
@@ -36,7 +38,7 @@ export class ClassTable extends OutputElement {
 
   public async setTensor(tensor: TF.Tensor, transform: ClassTransformation) {
     let probs = tf.tidy(() => {
-      return tensor.clipByValue(0,1).squeeze().arraySync() as number[];
+      return tensor.clipByValue(0,1).flatten().arraySync() as number[];
     })
     let entries: { prob: number; clazz: string }[] = [];
     let classes = transform.getClasses();
@@ -48,9 +50,11 @@ export class ClassTable extends OutputElement {
 
     let rows: TemplateResult[] = [];
     for (let e of entries) {
-        rows.push(html`<tr><td class="class">${e.clazz}</td><td><sl-progress-bar value=${e.prob * 100} title=${e.clazz + " (" + (e.prob * 100).toFixed(1) + "%)"}></sl-progress-bar></td></tr>`)
+        const percent = (e.prob * 100).toFixed(1);
+        rows.push(html`<tr><th class="class" scope="row">${e.clazz}</th><td><sl-progress-bar label=${e.clazz}
+            value=${percent} title="${e.clazz} (${percent}%)"></sl-progress-bar></td></tr>`)
     }
-    this.table = html`<table>${rows}</table>`
+    this.table = html`<table aria-label=${this.id.replace(/^out_/, "")}><tbody>${rows}</tbody></table>`
     this.requestUpdate();
   }
 

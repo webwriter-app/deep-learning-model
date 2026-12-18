@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Berkas iki ora bisa diwaca. Coba manèh utawa pilih berkas liya.`,
       's018f0f27bee12bb9': `Cacah operasi:`,
 's02bee65dc3f21363': `Concatenation`,
 's06471a3c2aed9b4b': `Kolom input`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Kacepetan latihan:`,
 's1703372e9470522b': `Tambah layer pambentuk`,
 's17ce2eafdc840624': `Distribusi rugi`,
+'s1aa67bb9543c2e97': `Singidaké iki`,
 's1b7f4af051183fee': `Backend sing disenengi`,
 's1bb08bff53933452': `Versi model`,
 's1c3cbd3cbaee4368': `Tambah layer I/O`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensi kaping ${0}`,
 's3aba710c340e1059': `Data fitur ora kasedhiya`,
 's3c0b025716311430': `Parameter layer maksimal`,
-'s412b62989fc26d3a': `Tuduhna pilihan`,
 's446eb2b422b286af': `Momentum`,
 's49730f3d5751a433': `Lagi dimuat...`,
 's4f5eeeb48a97ea9a': `Rugi`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Kolom fitur set data:`,
 's66a5898632280fe2': `Fungsi rugi`,
 's6715c7a212ee37fe': `Data ora duwe larik.`,
-'s679b3c0fcb1bdadf': `Dhelikna widget`,
 's6b0e650acd025eff': `String Base64`,
 's6c02f2ec8c3f52a4': `Akurasi`,
 's6c5b5757b7756775': `Tengahang tampilan`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Ukuran kernel`,
 'se13c154abb1c1cff': `Tambah layer kombinasi`,
 'se1c4d8107171ecb2': str`Prediksi: ${0} - Label: ${1} = Beda: ${2}`,
-'se2b0409cadbd0a9e': `Pilih unsur sumber`,
 'se2b49a41b39653fc': `Skala nilai`,
 'se6c8329ea1c50858': `Mung setelan fitur`,
 'se7a532063ef7b740': `Linear`,

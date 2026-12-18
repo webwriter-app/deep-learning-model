@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ekki tókst að lesa skrána. Reyndu aftur eða veldu aðra skrá.`,
       's018f0f27bee12bb9': `Fjöldi aðgerða:`,
 's02bee65dc3f21363': `Samtenging`,
 's06471a3c2aed9b4b': `Inntakssvæði`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Þjálfunarhraði:`,
 's1703372e9470522b': `Bæta við formunarlagi`,
 's17ce2eafdc840624': `Tapdreifing`,
+'s1aa67bb9543c2e97': `Fela þetta`,
 's1b7f4af051183fee': `Valinn bakendi`,
 's1bb08bff53933452': `Útgáfa líkans`,
 's1c3cbd3cbaee4368': `Bæta við inntaks-/úttakslagi`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`${0}. vídd`,
 's3aba710c340e1059': `Engin eiginleikagögn tiltæk.`,
 's3c0b025716311430': `Hámarksfjöldi færibreyta lags`,
-'s412b62989fc26d3a': `Sýna val`,
 's446eb2b422b286af': `Skriðþungi`,
 's49730f3d5751a433': `Hleð...`,
 's4f5eeeb48a97ea9a': `Tap`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Eiginleikadálkar gagnasafns:`,
 's66a5898632280fe2': `Tapfall`,
 's6715c7a212ee37fe': `Gögnin hafa engar raðir.`,
-'s679b3c0fcb1bdadf': `Fela græju`,
 's6b0e650acd025eff': `Base64-strengur`,
 's6c02f2ec8c3f52a4': `Nákvæmni`,
 's6c5b5757b7756775': `Miðja sýn`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Kjarnastærð`,
 'se13c154abb1c1cff': `Bæta við samsetningarlagi`,
 'se1c4d8107171ecb2': str`Spá: ${0} - Merking: ${1} = Mismunur: ${2}`,
-'se2b0409cadbd0a9e': `Veldu upprunaeiningu`,
 'se2b49a41b39653fc': `Gildiskvarði`,
 'se6c8329ea1c50858': `Aðeins eiginleikastillingar`,
 'se7a532063ef7b740': `Línulegur`,

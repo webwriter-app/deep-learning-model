@@ -75,6 +75,6 @@ export class ClassInput extends OutputElement {
   }
 
   render() {
-    return html`<sl-select id="input" ?multiple=${this.multi} value=${this.classes[0]}>${this.classes.map(c => html`<sl-option value=${c}>${c}</sl-option>`)}</sl-select>`;
+    return html`<sl-select id="input" aria-label=${this.id.replace(/^in_/, "")} ?multiple=${this.multi} value=${this.classes[0]}>${this.classes.map(c => html`<sl-option value=${c}>${c}</sl-option>`)}</sl-select>`;
   }
 }

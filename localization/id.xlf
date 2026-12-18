@@ -579,6 +579,14 @@
         <source>Model Source</source>
         <target>Sumber Model</target>
       </trans-unit>
+      <trans-unit id="s1aa67bb9543c2e97">
+        <source>Hide this</source>
+        <target>Sembunyikan ini</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>File ini tidak dapat dibaca. Silakan coba lagi atau pilih file lain.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

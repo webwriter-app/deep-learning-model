@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Skedari nuk u lexua dot. Provo përsëri ose zgjidh një skedar tjetër.`,
       's018f0f27bee12bb9': `Numri i veprimeve:`,
 's02bee65dc3f21363': `Bashkimi`,
 's06471a3c2aed9b4b': `Fusha e hyrjes`,
@@ -21,6 +22,7 @@
 's15371f7ebfb1ad5e': `Shpejtësia e trajnimit:`,
 's1703372e9470522b': `Shto shtresë formësimi`,
 's17ce2eafdc840624': `Shpërndarja e humbjes`,
+'s1aa67bb9543c2e97': `Fshihe këtë`,
 's1b7f4af051183fee': `Prapavija e preferuar`,
 's1bb08bff53933452': `Versioni i modelit`,
 's1c3cbd3cbaee4368': `Shto shtresën hyrje/dalje`,
@@ -40,7 +42,6 @@
 's38ddf839c081bbaf': str`Dimensioni i ${0}‑të`,
 's3aba710c340e1059': `Nuk ka të dhëna veçorish.`,
 's3c0b025716311430': `Numri maksimal i parametrave të shtresës`,
-'s412b62989fc26d3a': `Shfaq përzgjedhjen`,
 's446eb2b422b286af': `Impulsi`,
 's49730f3d5751a433': `Po ngarkohet...`,
 's4f5eeeb48a97ea9a': `Humbja`,
@@ -65,7 +66,6 @@
 's6610206d0ad97d60': `Kolonat e veçorive të grupit të të dhënave:`,
 's66a5898632280fe2': `Funksioni i humbjes`,
 's6715c7a212ee37fe': `Të dhënat nuk kanë rreshta.`,
-'s679b3c0fcb1bdadf': `Fshihe widget-in`,
 's6b0e650acd025eff': `Varg Base64`,
 's6c02f2ec8c3f52a4': `Saktësia`,
 's6c5b5757b7756775': `Qendërzo pamjen`,
@@ -129,7 +129,6 @@
 'sdde16b9126492f79': `Madhësia e kernelit`,
 'se13c154abb1c1cff': `Shto shtresë kombinimi`,
 'se1c4d8107171ecb2': str`Parashikimi: ${0} - Etiketa: ${1} = Delta: ${2}`,
-'se2b0409cadbd0a9e': `Zgjidh elementin burimor`,
 'se2b49a41b39653fc': `Shkalla e vlerës`,
 'se6c8329ea1c50858': `Vetëm cilësimet e veçorive`,
 'se7a532063ef7b740': `Lineare`,
